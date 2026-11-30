@@ -134,7 +134,7 @@ function VoiceWide() {
       <Arrow marker={m} d="M476 116 H504" i={2} />
       <Box note="calendar" x={506} y={90} w={102} label="Calendar" sub="real free slots" accent i={3} />
 
-      <Arrow marker={m} d="M557 142 V190 H540" i={3} />
+      <Arrow marker={m} d="M557 142 V216 H542" i={3} />
       <Box note="invite" x={412} y={190} label="Invite" sub="to the form's email" i={4} />
       <Arrow marker={m} d="M412 216 H384" i={4} />
       <Box note="summary" x={254} y={190} label="Call Summary" sub="lead row + transcript" i={5} />
@@ -195,7 +195,7 @@ function PricingWide() {
       <Arrow marker={m} d="M476 116 H504" i={2} />
       <Box note="pricing" x={506} y={90} w={102} label="Pricing" sub="deterministic" accent i={3} />
 
-      <Arrow marker={m} d="M557 142 V190 H540" i={3} />
+      <Arrow marker={m} d="M557 142 V216 H542" i={3} />
       <Box note="review" x={412} y={190} label="Review" sub="comps + photos + price" i={4} />
       <Arrow marker={m} d="M412 216 H384" i={4} />
       <Box note="approval" x={254} y={190} label="Approval" sub="separate decision" i={5} />
@@ -283,7 +283,7 @@ function FinanceWide() {
       />
       <Arrow marker={m} d="M508 208 H536" i={5} />
       <Box note="gates" x={538} y={180} w={70} h={56} label="Gates" sub="must pass" i={5} />
-      <Arrow marker={m} d="M573 236 V270 H508" i={6} />
+      <Arrow marker={m} d="M573 236 V274 H510" i={6} />
       <Box note="rollover" x={368} y={252} w={140} h={44} label="Monthly Rollover" sub="one menu action" i={6} />
       <Arrow marker={m} d="M368 274 H290 V148" i={7} />
       <text x={200} y={286} fontSize={9.5} fill="var(--muted-foreground)">
@@ -375,7 +375,7 @@ function EmbeddedWide() {
       <Arrow marker={m} d="M476 116 H504" i={2} />
       <Box note="po-approval" x={506} y={90} w={102} label="Approval" sub="never your own" accent i={3} />
 
-      <Arrow marker={m} d="M557 142 V190 H540" i={3} />
+      <Arrow marker={m} d="M557 142 V216 H542" i={3} />
       <Box note="shipment" x={412} y={190} label="Shipment" sub="ship date + tracking" i={4} />
       <Arrow marker={m} d="M412 216 H384" i={4} />
       <Box note="receiving" x={254} y={190} label="Receiving" sub="by the 3PL's count" i={5} />
