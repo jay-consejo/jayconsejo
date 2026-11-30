@@ -3,8 +3,9 @@
 import type { ReactNode } from "react";
 import { CircleCheck, Clock, CloudOff, Mail, MicOff, PhoneOff, RotateCcw } from "lucide-react";
 import type { CallState, Lead } from "@/lib/sofia-call-client";
+import { siteConfig } from "@/lib/site-config";
 
-const JAY_EMAIL = "consejo.jay@gmail.com";
+const JAY_EMAIL = siteConfig.email;
 
 type EndState = Extract<CallState, { phase: "ended" | "busy" | "fallback" | "refused" }>;
 

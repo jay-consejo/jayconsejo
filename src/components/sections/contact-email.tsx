@@ -1,7 +1,8 @@
 import { Mail } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
+import { siteConfig } from "@/lib/site-config";
 
-export const JAY_EMAIL = "consejo.jay@gmail.com";
+export const JAY_EMAIL = siteConfig.email;
 const MAILTO = `mailto:${JAY_EMAIL}?subject=${encodeURIComponent("Project inquiry")}`;
 
 const steps = ["You Email", "Short Call", "Project Brief"];

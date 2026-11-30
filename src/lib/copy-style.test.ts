@@ -62,6 +62,12 @@ describe("wording", () => {
   });
 });
 
+describe("contact", () => {
+  it("shows no personal mailbox", () => {
+    assert.deepEqual(hits(/@(gmail|yahoo|outlook|hotmail)\.com/i), []);
+  });
+});
+
 describe("labels", () => {
   it("are never tracked all-caps", () => {
     const literal = /["'`][^"'`\n]*\buppercase\b[^"'`\n]*["'`]/g;

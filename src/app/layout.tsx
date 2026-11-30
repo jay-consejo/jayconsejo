@@ -74,6 +74,7 @@ const personSchema = {
     "@type": "PostalAddress",
     addressCountry: "Philippines",
   },
+  email: siteConfig.email,
   sameAs: [siteConfig.social.linkedin, siteConfig.social.github],
   knowsAbout: [
     "Artificial Intelligence",
@@ -92,6 +93,7 @@ const professionalServiceSchema = {
   "@type": "ProfessionalService",
   name: `${siteConfig.name}, AI, Web & Systems Builder`,
   provider: { "@type": "Person", name: siteConfig.name, url: siteConfig.url },
+  email: siteConfig.email,
   areaServed: ["Philippines", "Global (remote)"],
   serviceType: [
     "AI Integration",

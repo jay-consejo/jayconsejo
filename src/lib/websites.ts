@@ -3,6 +3,8 @@
  * home services). No prices here: every business gets its own quote after it replies.
  */
 
+import { siteConfig } from "./site-config.ts";
+
 export type SampleSite = {
   slug: string;
   name: string;
@@ -99,7 +101,7 @@ export const faq: { q: string; a: string }[] = [
 ];
 
 /** The business inbox shown on /websites. */
-export const WEBSITES_EMAIL = "hello@jayconsejo.com";
+export const WEBSITES_EMAIL = siteConfig.email;
 
 /** Prefilled so a reply from a phone takes one tap and three lines. */
 export function websitesMailto(email: string = WEBSITES_EMAIL): string {

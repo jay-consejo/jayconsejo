@@ -6,7 +6,12 @@ import { ContactEmail } from "@/components/sections/contact-email";
 import { SectionHeading } from "@/components/section-heading";
 import { DrawingIndex } from "@/components/work/drawing-index";
 import { ProductList } from "@/components/work/product-list";
+import type { Metadata } from "next";
 import { SOFIA_ONLINE } from "@/lib/sofia-switch";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (

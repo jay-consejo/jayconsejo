@@ -6,6 +6,8 @@ export const siteConfig = {
   description:
     "Jay Consejo builds internal tools, finance and ops systems, and AI products for small companies. 3 client systems in production, 3 products shipped. Based in Manila, working with teams in the US and the Philippines.",
   url: "https://jayconsejo.com",
+  /** The one public contact address, used everywhere on the site. */
+  email: "hello@jayconsejo.com",
   /** The company behind the services (footer, privacy page). Never add its tax ids. */
   legalEntity: "GIGATT 888 LLC",
   legalEntityState: "Wyoming",
