@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { faq, included, sampleSites, steps, websitesMailto } from "./websites.ts";
+import { faq, included, sampleSites, steps, WEBSITES_EMAIL, websitesMailto } from "./websites.ts";
 
 const allCopy = () =>
   [
@@ -29,6 +29,11 @@ describe("websites page copy", () => {
     assert.match(qs, /owns the domain/);
     assert.match(qs, /cancel/);
     assert.match(faq.find((f) => /domain/.test(f.q))!.a, /^You do\./);
+  });
+
+  it("sends visitors to the business inbox on jayconsejo.com", () => {
+    assert.equal(WEBSITES_EMAIL, "hello@jayconsejo.com");
+    assert.ok(websitesMailto().startsWith("mailto:hello@jayconsejo.com?"));
   });
 
   it("builds a mailto with the subject and prompts encoded", () => {

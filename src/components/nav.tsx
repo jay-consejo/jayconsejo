@@ -6,14 +6,13 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { JAY_EMAIL } from "@/components/sections/contact-email";
 import { websitesMailto } from "@/lib/websites";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
   // /websites asks visitors to email; the default CTA leads to the homepage call form.
   const onWebsites = usePathname() === "/websites";
-  const cta = onWebsites ? { href: websitesMailto(JAY_EMAIL), label: "Email Jay" } : { href: siteConfig.ctaHref, label: siteConfig.ctaLabel };
+  const cta = onWebsites ? { href: websitesMailto(), label: "Email Jay" } : { href: siteConfig.ctaHref, label: siteConfig.ctaLabel };
 
   return (
     <header className="fixed top-0 z-50 w-full border-b border-border-subtle/60 bg-background/75 backdrop-blur-md">

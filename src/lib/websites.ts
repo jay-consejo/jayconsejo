@@ -98,8 +98,11 @@ export const faq: { q: string; a: string }[] = [
   },
 ];
 
+/** The business inbox shown on /websites. */
+export const WEBSITES_EMAIL = "hello@jayconsejo.com";
+
 /** Prefilled so a reply from a phone takes one tap and three lines. */
-export function websitesMailto(email: string): string {
+export function websitesMailto(email: string = WEBSITES_EMAIL): string {
   const subject = "Website for my business";
   const body = "Business name:\nWhat you do and where:\nCurrent website (if any):\n";
   return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight, Check, Mail } from "lucide-react";
-import { JAY_EMAIL } from "@/components/sections/contact-email";
 import { siteConfig } from "@/lib/site-config";
-import { faq, included, sampleSites, steps, websitesMailto } from "@/lib/websites";
+import { faq, included, sampleSites, steps, WEBSITES_EMAIL, websitesMailto } from "@/lib/websites";
 
 const title = "Websites for HVAC, Plumbing & Home Services";
 const description =
@@ -30,7 +29,7 @@ const schema = {
   audience: { "@type": "BusinessAudience", audienceType: "Local service businesses" },
 };
 
-const mailto = websitesMailto(JAY_EMAIL);
+const mailto = websitesMailto();
 const eyebrow = "text-xs font-medium tracking-[0.22em] text-accent-text uppercase";
 const h2 = "mt-4 font-display text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl";
 const primaryCta =
@@ -200,7 +199,7 @@ export default function WebsitesPage() {
             <Mail className="size-5" aria-hidden />
             Email Jay
           </a>
-          <p className="mt-4 text-sm break-all text-text-secondary">{JAY_EMAIL}</p>
+          <p className="mt-4 text-sm break-all text-text-secondary">{WEBSITES_EMAIL}</p>
         </div>
       </section>
     </>
