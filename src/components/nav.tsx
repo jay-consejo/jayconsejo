@@ -15,7 +15,7 @@ export function Nav() {
   const cta = onWebsites ? { href: websitesMailto(), label: "Email Jay" } : { href: siteConfig.ctaHref, label: siteConfig.ctaLabel };
 
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-border-subtle/60 bg-background/75 backdrop-blur-md">
+    <header className="fixed top-0 z-50 w-full border-b border-border bg-background">
       <nav className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6">
         <Link
           href="/"
@@ -42,7 +42,7 @@ export function Nav() {
           <li>
             <a
               href={cta.href}
-              className="inline-flex min-h-11 items-center rounded-full bg-accent-gold px-5 py-2 text-sm font-semibold text-primary-foreground transition-all hover:bg-accent-light hover:shadow-[0_0_24px_var(--accent-dim)]"
+              className="inline-flex min-h-11 items-center rounded-sm bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-accent-light"
             >
               {cta.label}
             </a>
@@ -66,7 +66,7 @@ export function Nav() {
       {open && (
         <div
           id="mobile-menu"
-          className="border-t border-border-subtle/60 bg-background px-6 py-6 md:hidden"
+          className="border-t border-border bg-background px-6 py-6 md:hidden"
         >
           <ul className="flex flex-col gap-2">
             {siteConfig.nav.map((item) => (
@@ -74,7 +74,7 @@ export function Nav() {
                 <a
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="inline-flex min-h-11 min-w-11 items-center justify-center text-base font-medium text-text-secondary transition-colors hover:text-foreground"
+                  className="inline-flex min-h-11 min-w-11 items-center text-base font-medium text-text-secondary transition-colors hover:text-foreground"
                 >
                   {item.label}
                 </a>
@@ -84,12 +84,12 @@ export function Nav() {
               <a
                 href={cta.href}
                 onClick={() => setOpen(false)}
-                className="inline-flex min-h-11 items-center rounded-full bg-accent-gold px-5 py-2.5 text-sm font-semibold text-primary-foreground"
+                className="inline-flex min-h-11 items-center rounded-sm bg-primary px-5 text-sm font-semibold text-primary-foreground"
               >
                 {cta.label}
               </a>
             </li>
-            <li className="pt-4 border-t border-border-subtle/60">
+            <li className="border-t border-border pt-4">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium text-text-secondary">
                   Theme

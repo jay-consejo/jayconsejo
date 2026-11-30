@@ -1,22 +1,35 @@
 import { Hero } from "@/components/sections/hero";
-import { TrustSignals } from "@/components/sections/trust-signals";
 import { Process } from "@/components/sections/process";
-import { Work } from "@/components/sections/work";
 import { About } from "@/components/sections/about";
-import { TrackRecord } from "@/components/sections/track-record";
 import { Contact } from "@/components/sections/contact";
 import { ContactEmail } from "@/components/sections/contact-email";
+import { SectionHeading } from "@/components/section-heading";
+import { DrawingIndex } from "@/components/work/drawing-index";
+import { ProductList } from "@/components/work/product-list";
 import { SOFIA_ONLINE } from "@/lib/sofia-switch";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <TrustSignals />
+      <section id="projects" aria-labelledby="projects-title" className="border-t border-border px-6 py-20 md:py-28">
+        <div className="mx-auto max-w-6xl">
+          <SectionHeading
+            id="projects-title"
+            title="Three Client Systems"
+            intro="Each one runs a real business. Open a system to see its drawing and the reasons behind it."
+          />
+          <DrawingIndex />
+        </div>
+      </section>
+      <section id="products" aria-labelledby="products-title" className="border-t border-border px-6 py-20 md:py-28">
+        <div className="mx-auto max-w-6xl">
+          <SectionHeading id="products-title" title="Products of My Own" intro="Things I build and run for myself." />
+          <ProductList />
+        </div>
+      </section>
       <Process />
-      <Work />
       <About />
-      <TrackRecord />
       {SOFIA_ONLINE ? <Contact /> : <ContactEmail />}
     </>
   );

@@ -2,9 +2,9 @@ export const siteConfig = {
   name: "Jay Consejo",
   logo: "JDC",
   jobTitle: "AI, Web & Systems Builder",
-  title: "Jay Consejo — AI, Web Apps & Systems Builder",
+  title: "Jay Consejo | AI, Web Apps & Systems Builder",
   description:
-    "Jay Consejo — ships internal tools, finance & ops systems, and AI products in weeks, not quarters. 3 client systems in production, 6 products shipped. Manila-based, works globally.",
+    "Jay Consejo builds internal tools, finance and ops systems, and AI products for small companies, each shipped in weeks. 3 client systems in production, 6 products shipped. Based in Manila, working with teams in the US and the Philippines.",
   url: "https://jayconsejo.com",
   /** The company behind the services (footer, privacy page). Never add its tax ids. */
   legalEntity: "GIGATT 888 LLC",
@@ -36,11 +36,10 @@ export const siteConfig = {
   ],
   nav: [
     { label: "Work", href: "/#projects" },
-    { label: "Process", href: "/#process" },
-    { label: "About", href: "/#about" },
     { label: "Websites", href: "/websites" },
+    { label: "About", href: "/#about" },
   ],
-  ctaLabel: "Let's Talk",
+  ctaLabel: "Book a Call",
   ctaHref: "/#contact",
   social: {
     linkedin: "https://www.linkedin.com/in/jayconsejo/",

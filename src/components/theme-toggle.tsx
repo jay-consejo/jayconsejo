@@ -24,7 +24,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     <button
       type="button"
       onClick={() => setTheme(next)}
-      className={`inline-flex size-11 items-center justify-center rounded-full border border-border-subtle text-foreground transition-colors hover:bg-surface ${className}`}
+      className={`inline-flex size-11 items-center justify-center rounded-sm border border-border text-foreground transition-colors hover:border-accent-gold ${className}`}
       aria-label={`Switch to ${next} mode`}
     >
       {isDark ? <Moon className="size-5" /> : <Sun className="size-5" />}

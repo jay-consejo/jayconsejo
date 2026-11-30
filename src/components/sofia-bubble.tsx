@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Mic } from "lucide-react";
 import { useSofiaState, type SofiaStatus } from "@/components/sofia-state";
 
@@ -12,6 +12,7 @@ const NO_CALL_PATHS = new Set(["/websites"]);
 export function SofiaBubble() {
   const { status } = useSofiaState();
   const pathname = usePathname();
+  const router = useRouter();
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
@@ -23,7 +24,8 @@ export function SofiaBubble() {
     );
     observer.observe(contact);
     return () => observer.disconnect();
-  }, []);
+    // Re-run after client-side navigation: the form only exists on the home page.
+  }, [pathname]);
 
   // Hidden during a call and once it has ended, so it never sits on top of the call card.
   if (HIDDEN_WHEN.has(status) || NO_CALL_PATHS.has(pathname)) {
@@ -32,7 +34,11 @@ export function SofiaBubble() {
 
   function openContact() {
     const contact = document.getElementById("contact");
-    if (!contact) return;
+    // Pages without the form (case studies, /work) send the visitor to the home page's form.
+    if (!contact) {
+      router.push("/#contact");
+      return;
+    }
     contact.scrollIntoView({ behavior: "smooth", block: "start" });
     window.setTimeout(() => {
       const nameInput = document.getElementById("name") as HTMLInputElement | null;
@@ -46,13 +52,9 @@ export function SofiaBubble() {
       onClick={openContact}
       aria-label="Talk to Sofia, Jay's AI Executive Assistant"
       data-hidden={hidden || undefined}
-      className="group fixed right-5 bottom-5 z-50 inline-flex size-14 items-center justify-center rounded-full bg-accent-gold text-primary-foreground shadow-lg shadow-black/20 transition-all hover:bg-accent-light hover:shadow-[0_0_32px_var(--accent-dim)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[hidden]:pointer-events-none data-[hidden]:translate-y-3 data-[hidden]:opacity-0 md:right-8 md:bottom-8"
+      className="fixed right-5 bottom-5 z-50 inline-flex size-14 items-center justify-center rounded-sm bg-primary text-primary-foreground shadow-md shadow-black/25 transition-all hover:bg-accent-light data-[hidden]:pointer-events-none data-[hidden]:translate-y-3 data-[hidden]:opacity-0 md:right-8 md:bottom-8"
     >
-      <span
-        aria-hidden
-        className="absolute inset-0 rounded-full bg-accent-gold opacity-40 transition-all group-hover:opacity-0 motion-safe:animate-ping"
-      />
-      <Mic className="relative size-6" />
+      <Mic className="size-6" aria-hidden />
       <span className="sr-only">Talk to Sofia</span>
     </button>
   );

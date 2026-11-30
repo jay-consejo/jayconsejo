@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { WorkGrid } from "@/components/work-card";
-import { clientWork, productWork } from "@/lib/work";
+import { SectionHeading } from "@/components/section-heading";
+import { DrawingIndex } from "@/components/work/drawing-index";
+import { ProductList } from "@/components/work/product-list";
 import { siteConfig } from "@/lib/site-config";
 import { BOOK_CALL_LINE } from "@/lib/sofia-switch";
 
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Client systems in production and products shipped end-to-end — internal tools, finance & ops systems, and AI products by Jay Consejo.",
+    "Client systems in production and products built end to end by Jay Consejo: internal tools, finance and ops systems, and AI products.",
   alternates: { canonical: `${siteConfig.url}/work` },
 };
 
@@ -17,43 +18,31 @@ export default function WorkIndexPage() {
     <div className="px-6 pt-32 pb-24 md:pb-32">
       <div className="mx-auto max-w-6xl">
         <div className="max-w-2xl">
-          <p className="text-xs font-medium tracking-[0.22em] text-accent-gold/80 uppercase">
-            Work
-          </p>
-          <h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl">
+          <h1 className="font-wide text-4xl leading-tight font-light tracking-tight text-foreground sm:text-5xl">
             Systems that ship, then keep running.
           </h1>
-          <p className="mt-5 text-lg text-text-secondary">
-            Client engagements are written up without names or numbers — the
-            problem, what got built, and how it stays correct. Products are mine.
+          <p className="mt-5 text-lg leading-relaxed text-text-secondary">
+            Client work is written up without names: the problem, what got built, and how it stays correct. The
+            products are my own.
           </p>
         </div>
 
-        <div className="mt-16 space-y-16">
-          <div>
-            <p className="text-xs font-medium tracking-[0.18em] text-text-secondary uppercase">
-              Client systems
-            </p>
-            <WorkGrid items={clientWork} />
-          </div>
-          <div>
-            <p className="text-xs font-medium tracking-[0.18em] text-text-secondary uppercase">
-              Products
-            </p>
-            <WorkGrid items={productWork} />
-          </div>
-        </div>
+        <section aria-labelledby="client-title" className="mt-16">
+          <SectionHeading id="client-title" title="Client Systems" />
+          <DrawingIndex />
+        </section>
 
-        <div className="mt-20 rounded-2xl border border-accent-gold/30 bg-accent-dim/60 p-8 text-center md:p-12">
-          <h2 className="font-display text-2xl font-semibold text-foreground sm:text-3xl">
-            Need something like this?
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-text-secondary">
-            {BOOK_CALL_LINE}
-          </p>
+        <section aria-labelledby="products-title" className="mt-20">
+          <SectionHeading id="products-title" title="Products" />
+          <ProductList />
+        </section>
+
+        <div className="mt-20 max-w-3xl rounded-sm border border-border bg-card p-8 md:p-10">
+          <h2 className="font-wide text-2xl font-light text-foreground sm:text-3xl">Need Something Like This?</h2>
+          <p className="mt-3 max-w-xl text-text-secondary">{BOOK_CALL_LINE}</p>
           <Link
             href="/#contact"
-            className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-accent-gold px-7 py-3 text-base font-semibold text-primary-foreground transition-all hover:bg-accent-light hover:shadow-[0_0_32px_var(--accent-dim)]"
+            className="mt-6 inline-flex min-h-12 items-center justify-center rounded-sm bg-primary px-6 text-base font-semibold text-primary-foreground transition-colors hover:bg-accent-light"
           >
             Book a Call
           </Link>

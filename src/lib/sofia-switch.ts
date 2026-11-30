@@ -10,4 +10,4 @@ export const BOOK_CALL_LINE = SOFIA_ONLINE
   : "Book a short call. Email me and I'll reply within 24 hours.";
 
 /** How the first call happens, in the Process section's Discover step. */
-export const FIRST_CALL_LINE = SOFIA_ONLINE ? "My AI Assistant runs the initial call." : "We start with a short call.";
+export const FIRST_CALL_LINE = SOFIA_ONLINE ? "Sofia, my AI assistant, runs the first call." : "We start with a short call.";

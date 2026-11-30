@@ -10,6 +10,7 @@ import { CountrySelect } from "@/components/country-select";
 import { useSofiaState, type SofiaStatus } from "@/components/sofia-state";
 import { useSofiaCall } from "@/components/use-sofia-call";
 import { JAY_EMAIL } from "@/components/sections/contact-email";
+import { SectionHeading } from "@/components/section-heading";
 import type { CallState } from "@/lib/sofia-call-client";
 
 // Loaded on first use, so the call screen doesn't add to the homepage bundle.
@@ -28,10 +29,10 @@ const STATUS_FOR: Record<CallState["phase"], SofiaStatus> = {
 };
 
 const timelineSteps = [
-  "You submit",
+  "You Submit",
   "Talk to Sofia",
-  "Project brief",
-  "Meeting with Jay",
+  "Project Brief",
+  "Meeting With Jay",
 ];
 
 type Lead = { name: string; whatsapp: string; email: string };
@@ -78,12 +79,12 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
   const call = useSofiaCall((s) => {
     if (s.phase === "refused") {
       if (s.status === 409) {
-        setServerMessage(s.message || "We already have your info — Jay will reach out within 24 hours.");
+        setServerMessage(s.message || "We already have your info. Jay will reach out within 24 hours.");
         setStatus("already_contacted");
         return;
       }
       setErrorMsg(
-        s.status === 429 ? "Too many attempts — please wait a few minutes." : s.message || "Please check your info.",
+        s.status === 429 ? "Too many attempts. Please wait a few minutes." : s.message || "Please check your info.",
       );
     }
     setStatus(STATUS_FOR[s.phase]);
@@ -108,33 +109,23 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
   }
 
   return (
-    <section
-      id="contact"
-      className="relative overflow-hidden px-6 py-24 md:py-32"
-    >
-      <div aria-hidden className="glow-top pointer-events-none absolute inset-0 -z-10" />
-      <div className="mx-auto max-w-3xl">
-        <div className="text-center">
-          <p className="text-xs font-medium tracking-[0.22em] text-accent-gold/80 uppercase">
-            Let&apos;s Talk
-          </p>
-          <h2 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl md:text-5xl">
-            Let&apos;s make something real.
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-text-secondary">
-            Tell my AI Assistant about your project, right here on this page.
-          </p>
-        </div>
+    <section id="contact" aria-labelledby="contact-title" className="border-t border-border px-6 py-20 md:py-28">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading
+          id="contact-title"
+          title="Book a Call"
+          intro="Tell Sofia, my AI assistant, about your project right here on this page. She asks a few questions and books a time with me."
+        />
 
         <div
-          className={`mt-12 rounded-2xl border border-border-subtle/80 bg-card/60 md:p-10 ${callPhase === "talking" ? "p-5" : "p-8"}`}
+          className={`mt-10 max-w-3xl rounded-sm border border-border bg-card md:p-10 ${callPhase === "talking" ? "p-5" : "p-8"}`}
         >
           {callPhase && lead ? (
             <SofiaCall call={call} lead={lead} onRetry={() => call.start(lead)} />
           ) : status === "already_contacted" ? (
             <div className="space-y-4 py-4 text-center">
               <CheckCircle2 className="mx-auto size-12 text-accent-gold" aria-hidden />
-              <h3 className="font-display text-2xl font-semibold text-foreground">We already have your info</h3>
+              <h3 className="font-wide text-2xl font-light text-foreground">We Already Have Your Info</h3>
               <p className="text-text-secondary">{serverMessage ?? "Jay will reach out within 24 hours."}</p>
               <p className="text-xs text-text-secondary/70">
                 If something urgent came up, reply to the invite email.
@@ -145,7 +136,7 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
               {status === "error" && errorMsg && (
                 <div
                   role="alert"
-                  className="rounded-lg border border-destructive/40 bg-destructive/8 px-4 py-3 text-sm text-destructive"
+                  className="rounded-sm border border-destructive/40 bg-destructive/8 px-4 py-3 text-sm text-destructive"
                 >
                   {errorMsg}
                 </div>
@@ -153,7 +144,7 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
               <div>
                 <label
                   htmlFor="name"
-                  className="text-xs font-medium tracking-[0.12em] text-text-secondary uppercase"
+                  className="text-sm font-medium text-foreground"
                 >
                   Your Name
                 </label>
@@ -169,7 +160,7 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
                   aria-invalid={errors.name ? true : undefined}
                   aria-describedby={errors.name ? "name-error" : undefined}
                   placeholder="e.g. Maria Santos"
-                  className="mt-2 flex h-12 w-full rounded-lg border border-border bg-background px-4 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus-visible:border-accent-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold/30 aria-[invalid=true]:border-destructive/70 aria-[invalid=true]:focus-visible:ring-destructive/30"
+                  className="mt-2 flex h-12 w-full rounded-sm border border-input-line bg-background px-4 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus-visible:border-accent-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold/30 aria-[invalid=true]:border-destructive/70 aria-[invalid=true]:focus-visible:ring-destructive/30"
                 />
                 {errors.name && (
                   <p id="name-error" className="mt-1.5 text-xs text-destructive">
@@ -181,7 +172,7 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
                 <div>
                   <label
                     htmlFor="whatsapp"
-                    className="text-xs font-medium tracking-[0.12em] text-text-secondary uppercase"
+                    className="text-sm font-medium text-foreground"
                   >
                     WhatsApp Number
                   </label>
@@ -207,7 +198,7 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
                 <div>
                   <label
                     htmlFor="email"
-                    className="text-xs font-medium tracking-[0.12em] text-text-secondary uppercase"
+                    className="text-sm font-medium text-foreground"
                   >
                     Email
                   </label>
@@ -222,7 +213,7 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
                     aria-invalid={errors.email ? true : undefined}
                     aria-describedby={errors.email ? "email-error" : undefined}
                     placeholder="maria@company.com"
-                    className="mt-2 flex h-12 w-full rounded-lg border border-border bg-background px-4 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus-visible:border-accent-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold/30 aria-[invalid=true]:border-destructive/70 aria-[invalid=true]:focus-visible:ring-destructive/30"
+                    className="mt-2 flex h-12 w-full rounded-sm border border-input-line bg-background px-4 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus-visible:border-accent-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold/30 aria-[invalid=true]:border-destructive/70 aria-[invalid=true]:focus-visible:ring-destructive/30"
                   />
                   {errors.email && (
                     <p id="email-error" className="mt-1.5 text-xs text-destructive">
@@ -232,8 +223,8 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
                 </div>
               </div>
 
-              <div className="flex gap-3 rounded-xl border border-border-subtle bg-surface/60 p-4">
-                <Mail className="mt-0.5 size-5 shrink-0 text-accent-gold" />
+              <div className="flex gap-3 rounded-sm border border-border bg-surface p-4">
+                <Mail className="mt-0.5 size-5 shrink-0 text-accent-text" aria-hidden />
                 <div>
                   <FormNote />
                   <p className="mt-2 text-sm leading-relaxed text-text-secondary">
@@ -244,9 +235,9 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
 
               <button
                 type="submit"
-                className="inline-flex h-12 w-full items-center justify-center rounded-full bg-accent-gold px-6 text-sm font-semibold text-primary-foreground transition-all hover:bg-accent-light hover:shadow-[0_0_32px_var(--accent-dim)]"
+                className="inline-flex h-12 w-full items-center justify-center rounded-sm bg-primary px-6 text-base font-semibold text-primary-foreground transition-colors hover:bg-accent-light"
               >
-                Talk to My AI Assistant
+                Talk to Sofia
               </button>
               <p className="text-center text-sm text-text-secondary">
                 No mic right now? Email me at{" "}
@@ -271,9 +262,8 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
 function FormNote() {
   return (
     <p className="text-sm leading-relaxed text-text-secondary">
-      Submit, and my{" "}
-      <strong className="text-foreground">AI Executive Assistant</strong>{" "}
-      will pick up right here in your browser. A short brief — no pitch — so I walk in ready.
+      Submit, and <strong className="text-foreground">Sofia</strong>, my AI assistant, picks up right here in your
+      browser. She takes a short brief so I come to our call ready.
     </p>
   );
 }
@@ -281,27 +271,23 @@ function FormNote() {
 /** The four steps under the card, marking where the visitor is. */
 function ProgressStrip({ current }: { current: number }) {
   return (
-    <ol className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-2">
+    <ol className="mt-8 flex max-w-3xl flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
       {timelineSteps.map((label, i) => (
         <li
           key={label}
           aria-current={i === current ? "step" : undefined}
-          className={`flex items-center gap-3 text-xs font-medium tracking-[0.08em] uppercase ${i === current ? "text-foreground" : "text-text-secondary"}`}
+          className={`flex items-center gap-3 text-sm ${i === current ? "font-semibold text-foreground" : "text-text-secondary"}`}
         >
           <span className="flex items-center gap-2">
             <span
               aria-hidden
-              className={`size-2 rounded-full border-2 ${
+              className={`size-2 border-2 ${
                 i <= current ? "border-accent-gold bg-accent-gold" : "border-border"
-              } ${i === current ? "ring-3 ring-accent-dim" : ""}`}
+              }`}
             />
             {label}
           </span>
-          {i < timelineSteps.length - 1 && (
-            <span className="hidden text-muted-foreground sm:inline" aria-hidden>
-              →
-            </span>
-          )}
+          {i < timelineSteps.length - 1 && <span className="hidden h-px w-6 bg-border sm:inline-block" aria-hidden />}
         </li>
       ))}
     </ol>

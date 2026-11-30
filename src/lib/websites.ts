@@ -41,7 +41,7 @@ export const sampleSites: SampleSite[] = [
 
 export const included: { title: string; items: string[] }[] = [
   {
-    title: "The site",
+    title: "The Site",
     items: [
       "Pages for the services you offer and the areas you cover",
       "A call button that's always one tap away on a phone",
@@ -51,7 +51,7 @@ export const included: { title: string; items: string[] }[] = [
     ],
   },
   {
-    title: "Ongoing maintenance",
+    title: "Ongoing Maintenance",
     items: [
       "Hosting, kept running",
       "Edits when you need them: hours, photos, services, offers",
@@ -62,9 +62,9 @@ export const included: { title: string; items: string[] }[] = [
 ];
 
 export const steps: { title: string; body: string }[] = [
-  { title: "Free preview", body: "Send your business name. I build a first look at your homepage." },
-  { title: "You approve", body: "Tell me what to change. Nothing goes live until you're happy with it." },
-  { title: "Live in days", body: "Your site goes up, and I keep it running and up to date." },
+  { title: "Free Preview", body: "Send your business name. I build a first look at your homepage." },
+  { title: "You Approve", body: "Tell me what to change. Nothing goes live until you're happy with it." },
+  { title: "Live in Days", body: "Your site goes up, and I keep it running and up to date." },
 ];
 
 export const faq: { q: string; a: string }[] = [

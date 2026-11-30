@@ -3,7 +3,8 @@ const R2 = "https://pub-f0ac1ec148884b718fc28632174966a4.r2.dev";
 export type CaseMedia =
   /** `poster` is a frame from the video itself, shown until it plays (and when it can't). */
   | { kind: "video"; src: string; poster: string; alt: string }
-  | { kind: "gradient"; gradient: string; label: string }
+  /** No public demo yet: the row shows the name on a plain sheet. */
+  | { kind: "none"; label: string }
   | { kind: "svg"; diagram: "pricing" | "finance" | "embedded"; alt: string };
 
 export type CaseStudy = {
@@ -21,6 +22,12 @@ export type CaseStudy = {
   media: CaseMedia;
   role?: string;
   runsOn?: string;
+  /** Client cases: one line for the drawing index. */
+  brief?: string;
+  /** Client cases: who it was for, anonymised. */
+  client?: string;
+  /** Client cases: the outcome label whose value leads the drawing index. */
+  keyOutcome?: string;
   summary?: string;
   sections?: { heading: string; body: string[] }[];
   outcomes?: { label: string; value: string }[];
@@ -41,7 +48,7 @@ export const work: CaseStudy[] = [
     tag: "Internal Tool, Retail",
     title: "Resale Pricing Engine",
     oneLiner:
-      "Internal pricing tool for a pre-loved resale retailer. Staff upload an item and photos; the system pulls comparable listings, grades condition from the images, and recommends a peso price — with review, approval, batch runs, and cost tracking built in.",
+      "Internal pricing tool for a pre-loved resale retailer. Staff upload an item and photos; the system pulls comparable listings, grades condition from the images, and recommends a peso price. Review, approval, batch runs and cost tracking are built in.",
     stack: ["Next.js 15", "Cloudflare Workers", "D1 + Drizzle", "R2", "Playwright"],
     span: { from: "2026-07", to: "2026-09" },
     status: "handed-over",
@@ -49,6 +56,9 @@ export const work: CaseStudy[] = [
     published: true,
     role: "Sole Builder",
     runsOn: "Cloudflare Workers",
+    brief: "Prices one-off items from live comparables and a photo-based condition read.",
+    client: "Resale retailer, Philippines",
+    keyOutcome: "Floats in Money Math",
     media: {
       kind: "svg",
       diagram: "pricing",
@@ -75,13 +85,13 @@ export const work: CaseStudy[] = [
         body: [
           "An intake form takes the item's details and photos. The system gathers comparable listings, reads condition from the photos, and hands both to a deterministic pricing engine that produces the recommendation and the reasoning behind it.",
           "A review screen shows the comparables, the photo-based condition read, and the proposed price side by side. Approval is a separate step with its own decision bar. Exports go out with a history log so any price can be traced back.",
-          "Batch mode prices an entire intake in one run. An admin area tracks service balances and spend per run, and a match-quality view shows how good the comparable matches actually are, so the team can tune categories over time.",
+          "Batch mode prices an entire intake in one run. An admin area tracks service balances and spend per run, and a match-quality view shows how good the comparable matches really are, so the team can tune categories over time.",
         ],
       },
       {
         heading: "Architecture",
         body: [
-          "The codebase is layered — domain, ports, adapters, services, app — and the layering is machine-enforced: an ESLint boundary rule fails the build if a route imports a database module directly. Vendor SDKs live in adapters only, bound at a single composition root.",
+          "The codebase is layered (domain, ports, adapters, services, app), and the layering is machine-enforced: an ESLint boundary rule fails the build if a route imports a database module directly. Vendor SDKs live in adapters only, bound at a single composition root.",
           "Money is stored and computed as integer centavos. The pricing figures come from pure domain code, never from a language model; models only read photos. Fields marked private are excluded from export paths by construction, not filtered out afterwards.",
           "Deployed to Cloudflare Workers through the OpenNext adapter, with D1 for data and private R2 buckets behind signed URLs for photos. One verify command runs boundary lint, typecheck, unit tests, and Playwright end-to-end before anything merges.",
         ],
@@ -122,6 +132,9 @@ export const work: CaseStudy[] = [
     published: true,
     role: "Systems & Finance Consultant",
     runsOn: "Google Workspace",
+    brief: "Orders, courier cash and a double-entry monthly close, in Google Sheets.",
+    client: "D2C brand, Metro Manila",
+    keyOutcome: "Decisions Recorded",
     media: {
       kind: "svg",
       diagram: "finance",
@@ -133,7 +146,7 @@ export const work: CaseStudy[] = [
       {
         heading: "Context",
         body: [
-          "A direct-to-consumer brand in Metro Manila takes orders through Shopify, social DMs, and a marketplace. Most orders are cash-on-delivery through couriers and riders; the rest are prepaid through a payment gateway. A small team — owner, operations lead, admin — runs everything.",
+          "A direct-to-consumer brand in Metro Manila takes orders through Shopify, social DMs, and a marketplace. Most orders are cash-on-delivery through couriers and riders; the rest are prepaid through a payment gateway. A small team of three (owner, operations lead, admin) runs everything.",
         ],
       },
       {
@@ -167,7 +180,7 @@ export const work: CaseStudy[] = [
     notes: [
       {
         title: "Why Sheets, Not SaaS",
-        body: "The owner can read every formula, edit any tab, and pays nothing per seat. For a team of three, an auditable spreadsheet beats a black box — as long as the automation and the gates are real.",
+        body: "The owner can read every formula, edit any tab, and pays nothing per seat. For a team of three, an auditable spreadsheet beats a black box, as long as the automation and the gates are real.",
       },
       {
         title: "Why Two Books, Not Three",
@@ -193,6 +206,9 @@ export const work: CaseStudy[] = [
     published: true,
     role: "Inventory Lead (Embedded)",
     runsOn: "Railway",
+    brief: "A reorder tool that shows its working, and an inbox that clears its own noise.",
+    client: "Personal-care brand, US",
+    keyOutcome: "Noise Tickets Closed",
     media: {
       kind: "svg",
       diagram: "embedded",
@@ -282,7 +298,7 @@ export const work: CaseStudy[] = [
     tag: "AI News Platform",
     title: "Decoded Daily News",
     oneLiner:
-      "Personalized daily news for professionals. 40+ sources, multi-step summarization, delivered 6 AM. Gemini→Vertex→Groq→Claude cascade keeps cost low.",
+      "Personalized daily news for professionals. 40+ sources, multi-step summarization, delivered at 6 AM. A cascade from Gemini to Vertex, Groq and Claude keeps the cost low.",
     stack: ["Python", "FastAPI", "Supabase", "Multi-LLM", "SendGrid"],
     span: { from: "2026-01" },
     status: "shipped",
@@ -308,16 +324,12 @@ export const work: CaseStudy[] = [
     tag: "Autonomous Dev Substrate",
     title: "ATHENA",
     oneLiner:
-      "Self-hosted multi-agent dev substrate. 18 agents across 3 teams, autonomous planner → coder → reviewer pipeline. Runs as a peer node in the ALEX constellation — takes sprint tickets, opens PRs.",
+      "A self-hosted team of 18 AI agents in 3 groups. For each sprint ticket a planner, a coder and a reviewer take turns, and the result is a pull request.",
     stack: ["Codex GPT-5.5", "DeepSeek", "Claude Opus", "Ollama", "18 Agents"],
     span: { from: "2026-04" },
     status: "in-flight",
     published: false,
-    media: {
-      kind: "gradient",
-      gradient: "linear-gradient(135deg, #2e1a1a 0%, #1a1a2e 100%)",
-      label: "ATHENA",
-    },
+    media: { kind: "none", label: "ATHENA" },
   },
 ];
 

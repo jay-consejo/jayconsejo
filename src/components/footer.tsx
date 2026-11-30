@@ -39,7 +39,7 @@ export function Footer() {
             {siteConfig.logo}
           </Link>
           <p className="text-center text-sm text-text-secondary md:text-left">
-            &copy; {new Date().getFullYear()} {siteConfig.name} · {siteConfig.legalEntity}. All rights reserved.
+            &copy; {new Date().getFullYear()} {siteConfig.name}, {siteConfig.legalEntity}. All rights reserved.
           </p>
         </div>
 

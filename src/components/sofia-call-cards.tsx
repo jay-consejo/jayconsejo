@@ -29,7 +29,7 @@ export function CallCards({ state, lead, startedAt, lengthSec, onRetry }: Props)
         <Badge>
           <CircleCheck className="size-6.5" />
         </Badge>
-        <h3 className="font-display text-2xl font-semibold text-foreground">Thanks, {lead.name}!</h3>
+        <h3 className="font-wide text-2xl font-light text-foreground">Thanks, {lead.name}!</h3>
         <p className="mx-auto mt-2.5 max-w-lg text-text-secondary">
           Jay has your brief and will reach out within 24 hours. Booked a time? The invite is on its way to{" "}
           {lead.email}.
@@ -67,7 +67,7 @@ export function CallCards({ state, lead, startedAt, lengthSec, onRetry }: Props)
             <b className="font-medium text-foreground">Allow</b>.
           </li>
           <li>
-            Press <b className="font-medium text-foreground">Try again</b>.
+            Press <b className="font-medium text-foreground">Try Again</b>.
           </li>
         </ol>
         <span className="mt-2.5 block text-xs">
@@ -111,21 +111,21 @@ function Fallback({
   return (
     <div role="alert" className="py-2 text-center">
       <Badge>{icon}</Badge>
-      <h3 className="font-display text-2xl font-semibold text-foreground">{title}</h3>
+      <h3 className="font-wide text-2xl font-light text-foreground">{title}</h3>
       <div className="mx-auto mt-2.5 max-w-lg text-text-secondary">{children}</div>
       {onRetry && (
         <div className="mt-5.5 flex justify-center">
           <button
             type="button"
             onClick={onRetry}
-            className="inline-flex h-12 min-w-45 items-center justify-center gap-2 rounded-full bg-accent-gold px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-accent-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
+            className="inline-flex h-12 min-w-45 items-center justify-center gap-2 rounded-sm bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-accent-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
           >
             <RotateCcw className="size-5" aria-hidden />
-            Try again
+            Try Again
           </button>
         </div>
       )}
-      <div className="mt-6 flex gap-3 rounded-xl border border-border-subtle bg-surface/60 p-4 text-left">
+      <div className="mt-6 flex gap-3 rounded-sm border border-border bg-surface p-4 text-left">
         <Mail className="mt-0.5 size-5 flex-none text-accent-gold" aria-hidden />
         <p className="text-sm text-text-secondary">
           {leave} <EmailLink />.
@@ -137,7 +137,7 @@ function Fallback({
 
 function Badge({ children }: { children: ReactNode }) {
   return (
-    <div aria-hidden className="mx-auto mb-4 grid size-14 place-items-center rounded-full bg-accent-dim text-accent-gold">
+    <div aria-hidden className="mx-auto mb-4 grid size-14 place-items-center rounded-sm bg-accent-dim text-accent-text">
       {children}
     </div>
   );

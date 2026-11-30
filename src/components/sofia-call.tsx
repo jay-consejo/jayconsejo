@@ -43,7 +43,7 @@ function Progress({ phase }: { phase: "signing" | "mic" | "connecting" }) {
   return (
     <div role="status" className="py-2">
       <div className="text-center">
-        <h3 className="font-display text-2xl font-semibold text-accent-text">
+        <h3 className="font-wide text-2xl font-light text-accent-text">
           {current === 0 ? "Preparing your call…" : "Almost there…"}
         </h3>
         <p className="mt-2.5 text-text-secondary">
@@ -109,17 +109,17 @@ function LiveCall({
   return (
     <div>
       <div className="flex items-center gap-3 border-b border-border pb-4">
-        <div aria-hidden className="grid size-11 flex-none place-items-center rounded-full bg-accent-dim font-display text-2xl leading-none font-semibold text-accent-text">
+        <div aria-hidden className="grid size-11 flex-none place-items-center rounded-sm bg-accent-dim font-wide text-2xl leading-none font-light text-accent-text">
           S
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="font-display text-xl leading-tight font-semibold text-foreground">Sofia</h3>
+          <h3 className="text-xl leading-tight font-semibold text-foreground">Sofia</h3>
           <p className="text-sm text-text-secondary">Jay&apos;s AI assistant</p>
         </div>
-        <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.12em] text-text-secondary uppercase">
+        <p className="inline-flex items-center gap-2 text-sm font-medium text-text-secondary">
           <span aria-hidden className="sofia-rec size-2 rounded-full bg-accent-gold" />
           <span className="sr-only">Call time</span>
-          <time dateTime={`PT${elapsed}S`} className="tracking-[0.04em] text-foreground tabular-nums">
+          <time dateTime={`PT${elapsed}S`} className="text-foreground tabular-nums">
             {formatLength(elapsed)}
           </time>
         </p>
@@ -140,7 +140,7 @@ function LiveCall({
       </div>
 
       {state.muted && (
-        <div role="status" className="mb-3.5 flex items-center gap-2.5 rounded-lg bg-accent-dim px-3.5 py-2.5 text-sm text-foreground">
+        <div role="status" className="mb-3.5 flex items-center gap-2.5 rounded-sm bg-accent-dim px-3.5 py-2.5 text-sm text-foreground">
           <MicOff className="size-5 flex-none text-accent-gold" aria-hidden />
           You&apos;re muted. Sofia can&apos;t hear you.
         </div>
@@ -151,7 +151,7 @@ function LiveCall({
         onClick={() => setShowTranscript((v) => !v)}
         aria-expanded={showTranscript}
         aria-controls="sofia-transcript"
-        className="-ml-1 inline-flex h-11 items-center gap-2 rounded-full px-1 text-sm font-medium text-text-secondary transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
+        className="-ml-1 inline-flex h-11 items-center gap-2 rounded-sm px-1 text-sm font-medium text-text-secondary transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
       >
         {showTranscript ? <CaptionsOff className="size-5" aria-hidden /> : <Captions className="size-5" aria-hidden />}
         {showTranscript ? "Hide transcript" : "Show transcript"}
@@ -165,7 +165,7 @@ function LiveCall({
         <button
           type="button"
           onClick={() => onMute(!state.muted)}
-          className={`inline-flex h-12 items-center justify-center gap-2 rounded-full border px-6 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text sm:min-w-40 ${
+          className={`inline-flex h-12 items-center justify-center gap-2 rounded-sm border px-6 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text sm:min-w-40 ${
             state.muted
               ? "border-accent-gold bg-surface text-accent-text"
               : "border-border text-foreground hover:border-accent-gold"
@@ -177,10 +177,10 @@ function LiveCall({
         <button
           type="button"
           onClick={onHangup}
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-destructive px-6 text-sm font-semibold text-background transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text sm:min-w-40"
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-sm bg-destructive px-6 text-sm font-semibold text-background transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text sm:min-w-40"
         >
           <PhoneOff className="size-5" aria-hidden />
-          Hang up
+          Hang Up
         </button>
       </div>
       <p className="mt-3.5 text-center text-xs text-text-secondary sm:text-left">Recorded so Jay can follow up.</p>
@@ -219,11 +219,11 @@ function Transcript({ captions }: { captions: Caption[] }) {
       }}
       tabIndex={0}
       aria-label="Live transcript"
-      className="sofia-captions grid max-h-75 gap-3.5 overflow-y-auto rounded-lg pt-2 pr-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-text"
+      className="sofia-captions grid max-h-75 gap-3.5 overflow-y-auto rounded-sm pt-2 pr-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-text"
     >
       {captions.map((c) => (
         <li key={c.id} className="grid gap-0.5 text-base leading-relaxed sm:gap-3">
-          <span className={`pt-1 text-xs font-semibold tracking-[0.14em] uppercase ${c.role === "assistant" ? "text-accent-text" : "text-text-secondary"}`}>
+          <span className={`pt-0.5 text-sm font-semibold ${c.role === "assistant" ? "text-accent-text" : "text-text-secondary"}`}>
             {c.role === "assistant" ? "Sofia" : "You"}
           </span>
           <span

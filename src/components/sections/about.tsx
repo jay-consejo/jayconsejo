@@ -1,75 +1,66 @@
 import Image from "next/image";
+import { SectionHeading } from "@/components/section-heading";
+import { siteConfig } from "@/lib/site-config";
 
-const skills = [
-  { label: "AI / LLMs", highlight: true },
-  { label: "Next.js", highlight: true },
-  { label: "Google Apps Script", highlight: true },
-  { label: "Web3", highlight: true },
-  { label: "React", highlight: false },
-  { label: "TypeScript", highlight: false },
-  { label: "Python", highlight: false },
-  { label: "Solidity", highlight: false },
-  { label: "Cloudflare Workers", highlight: false },
-  { label: "D1 / SQLite", highlight: false },
-  { label: "Drizzle", highlight: false },
-  { label: "Playwright", highlight: false },
-  { label: "Shopify APIs", highlight: false },
-  { label: "Vercel AI SDK", highlight: false },
-  { label: "Anthropic", highlight: false },
-  { label: "Supabase", highlight: false },
-  { label: "PostgreSQL", highlight: false },
-  { label: "Tailwind CSS", highlight: false },
-  { label: "tRPC", highlight: false },
-  { label: "n8n", highlight: false },
-  { label: "Vercel", highlight: false },
-  { label: "Railway", highlight: false },
-  { label: "Cloudflare", highlight: false },
+const capabilities = [
+  { group: "Systems", items: "Next.js, React, TypeScript, Python, FastAPI, tRPC" },
+  { group: "AI & Voice", items: "Anthropic, Vercel AI SDK, Amazon Nova Sonic, multi-model cascades" },
+  { group: "Finance & Ops", items: "Google Sheets and Apps Script, Shopify APIs, double-entry books" },
+  { group: "Infrastructure", items: "Cloudflare Workers, D1 and R2, Vercel, Railway, Supabase, PostgreSQL, Playwright" },
 ];
 
 export function About() {
   return (
-    <section id="about" className="px-6 py-24 md:py-32">
-      <div className="mx-auto max-w-6xl">
-        <div className="grid items-start gap-12 md:grid-cols-[280px_1fr] md:gap-16">
-          <div className="relative mx-auto aspect-[280/340] w-full max-w-[280px] overflow-hidden rounded-2xl border border-border-subtle md:mx-0">
+    <section id="about" aria-labelledby="about-title" className="border-t border-border px-6 py-20 md:py-28">
+      <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-12 md:gap-14">
+        <div className="md:col-span-4">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-xs overflow-hidden rounded-sm border border-border md:mx-0">
             <Image
-              src="/assets/portraits/jay-formal.jpg"
-              alt="Jay Consejo"
+              src="/assets/portraits/jay-blokc.webp"
+              alt="Jay Consejo at a co-working space"
               fill
-              sizes="(min-width: 768px) 280px, 100vw"
-              priority
+              sizes="(min-width: 768px) 320px, 100vw"
               className="object-cover"
             />
           </div>
+        </div>
 
-          <div>
-            <p className="text-xs font-medium tracking-[0.22em] text-accent-gold/80 uppercase">
-              About
+        <div className="md:col-span-8">
+          <SectionHeading id="about-title" title="The Short Version" />
+          <div className="mt-6 max-w-prose space-y-4 text-lg leading-relaxed text-text-secondary">
+            <p>
+              I came to software through business: a BBA from PUP, then years running marketing and partnerships in
+              Web3. I&apos;m as comfortable in a chart of accounts as in a codebase, and I build what makes business
+              sense.
             </p>
-            <h2 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
-              The short version
-            </h2>
-            <p className="mt-6 text-lg leading-relaxed text-text-secondary">
-              Full-stack builder and AI-first founder. Years in Web3 events, marketing, and partnerships — The BLOKC, Hiraya Network, Superteam PH — before going all-in on AI software.
+            <p>
+              I work alone, with {siteConfig.stats.agents} AI agents doing the checking and the grunt work. You talk to
+              me, and the person you talk to writes the code.
             </p>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              No CS background. Business route — BBA from PUP, years running marketing in Web3. I build products that make business sense, not science projects — and I&apos;m as comfortable inside a chart of accounts as inside a codebase.
-            </p>
+          </div>
 
-            <div className="mt-8 flex flex-wrap gap-2">
-              {skills.map((s) => (
-                <span
-                  key={s.label}
-                  className={
-                    s.highlight
-                      ? "rounded-full border border-accent-gold/40 bg-accent-dim px-3 py-1.5 text-xs font-medium text-accent-gold"
-                      : "rounded-full border border-border-subtle bg-surface/60 px-3 py-1.5 text-xs font-medium text-text-secondary"
-                  }
-                >
-                  {s.label}
-                </span>
-              ))}
-            </div>
+          <dl className="mt-10 divide-y divide-border border-y border-border">
+            {capabilities.map((c) => (
+              <div key={c.group} className="grid gap-1 py-4 sm:grid-cols-4 sm:gap-6">
+                <dt className="font-semibold text-foreground">{c.group}</dt>
+                <dd className="m-0 text-text-secondary sm:col-span-3">{c.items}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-start">
+            <Image
+              src="/assets/portraits/jay-solana.webp"
+              alt="Jay Consejo speaking at a Solana event in the Philippines"
+              width={160}
+              height={120}
+              className="aspect-[4/3] w-40 rounded-sm border border-border object-cover"
+            />
+            <p className="max-w-prose leading-relaxed text-text-secondary">
+              Before AI software I spent years in Web3 with The BLOKC, Hiraya Network and Superteam PH, organizing
+              Solana events and leading the Blockchain Campus Conference, which took Web3 education to students across
+              Luzon, Visayas and Mindanao.
+            </p>
           </div>
         </div>
       </div>

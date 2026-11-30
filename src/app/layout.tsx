@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.title,
-    template: `%s — ${siteConfig.name}`,
+    template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   keywords: [...siteConfig.keywords],
@@ -69,7 +69,7 @@ const personSchema = {
   url: siteConfig.url,
   image: `${siteConfig.url}/opengraph-image`,
   description:
-    "Ships AI workflows, web apps, and systems in weeks, not quarters.",
+    "Builds AI workflows, web apps and business systems for small companies, each shipped in weeks.",
   address: {
     "@type": "PostalAddress",
     addressCountry: "Philippines",
@@ -90,7 +90,7 @@ const personSchema = {
 const professionalServiceSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: `${siteConfig.name} — AI, Web & Systems`,
+  name: `${siteConfig.name}, AI, Web & Systems Builder`,
   provider: { "@type": "Person", name: siteConfig.name, url: siteConfig.url },
   areaServed: ["Philippines", "Global (remote)"],
   serviceType: [
