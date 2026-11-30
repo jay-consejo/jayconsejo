@@ -20,6 +20,8 @@ export type CaseStudy = {
   consent?: "none" | "verbal" | "written";
   published: boolean;
   media: CaseMedia;
+  /** Products: the live site, when there is one. */
+  url?: string;
   role?: string;
   runsOn?: string;
   /** Client cases: one line for the drawing index. */
@@ -175,7 +177,7 @@ export const work: CaseStudy[] = [
       { label: "Sessions", value: "126" },
       { label: "Decisions Recorded", value: "334" },
       { label: "Root-Cause Analyses", value: "28" },
-      { label: "Monthly Closes", value: "4" },
+      { label: "Monthly Closes", value: "3" },
     ],
     notes: [
       {
@@ -293,30 +295,18 @@ export const work: CaseStudy[] = [
     media: { kind: "video", src: `${R2}/murmura-ad-final.mp4`, poster: "/work/posters/murmura.webp", alt: "Murmura Studio showreel" },
   },
   {
-    slug: "decoded-daily-news",
+    slug: "daily-decoded",
     kind: "product",
-    tag: "AI News Platform",
-    title: "Decoded Daily News",
+    tag: "AI News Brief",
+    title: "Daily Decoded",
+    url: "https://dailydecoded.news",
     oneLiner:
-      "Personalized daily news for professionals. 40+ sources, multi-step summarization, delivered at 6 AM. A cascade from Gemini to Vertex, Groq and Claude keeps the cost low.",
+      "A daily news brief. It scans 20+ trusted sources and sends 10 stories, each with why it matters to you, at the time you pick. A cascade from Gemini to Vertex, Groq and Claude keeps the cost low.",
     stack: ["Python", "FastAPI", "Supabase", "Multi-LLM", "SendGrid"],
     span: { from: "2026-01" },
     status: "shipped",
     published: false,
-    media: { kind: "video", src: `${R2}/ddn-ad-final.mp4`, poster: "/work/posters/decoded-daily-news.webp", alt: "Decoded Daily News showreel" },
-  },
-  {
-    slug: "provly",
-    kind: "product",
-    tag: "Web3 Campaign Platform",
-    title: "Provly",
-    oneLiner:
-      "On-chain campaign verification on Base. Brands post campaigns, creators submit proof, smart contracts pay out with ECDSA verification.",
-    stack: ["Next.js 14", "Solidity", "Base", "tRPC", "Wagmi"],
-    span: { from: "2025-11" },
-    status: "shipped",
-    published: false,
-    media: { kind: "video", src: `${R2}/provly-broadcast-bloom-v4-15s.mp4`, poster: "/work/posters/provly.webp", alt: "Provly showreel" },
+    media: { kind: "video", src: `${R2}/ddn-ad-final.mp4`, poster: "/work/posters/decoded-daily-news.webp", alt: "Daily Decoded showreel" },
   },
   {
     slug: "athena",

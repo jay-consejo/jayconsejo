@@ -19,7 +19,21 @@ export function ProductList() {
             )}
           </div>
           <div className="md:col-span-7 lg:col-span-8">
-            <h3 className="text-xl font-semibold text-foreground">{p.title}</h3>
+            <h3 className="text-xl font-semibold text-foreground">
+              {p.url ? (
+                <a
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-border underline-offset-4 transition-colors hover:decoration-accent-gold"
+                >
+                  {p.title}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ) : (
+                p.title
+              )}
+            </h3>
             <p className="font-narrow mt-1 text-sm text-text-secondary">{p.tag}</p>
             <p className="mt-3 max-w-prose leading-relaxed text-text-secondary">{p.oneLiner}</p>
             <p className="font-narrow mt-3 text-sm text-text-secondary">Built with {p.stack.join(", ")}</p>
