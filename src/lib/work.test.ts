@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { siteConfig } from "./site-config.ts";
-import { clientWork, publishedWork } from "./work.ts";
+import { clientWork, productWork, publishedWork } from "./work.ts";
 
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 
@@ -17,6 +17,14 @@ describe("headline numbers", () => {
     assert.match(siteConfig.description, new RegExp(`\\b${n} client systems in production\\b`));
     const processCopy = readFileSync(new URL("../components/sections/process.tsx", import.meta.url), "utf8");
     assert.match(processCopy, new RegExp(`\\b${WORDS[n]} client systems shipped\\b`));
+  });
+});
+
+describe("product count", () => {
+  it("counts the shipped products, and the description repeats it", () => {
+    const shipped = productWork.filter((w) => w.status === "shipped").length;
+    assert.equal(siteConfig.stats.products, shipped);
+    assert.match(siteConfig.description, new RegExp(`\\b${shipped} products shipped\\b`));
   });
 });
 
