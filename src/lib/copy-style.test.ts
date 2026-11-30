@@ -5,11 +5,12 @@ import { describe, it } from "node:test";
 import { siteConfig } from "./site-config.ts";
 import { STATUS_LABEL, work } from "./work.ts";
 import { included, steps } from "./websites.ts";
+import { drawings } from "./drawings.ts";
 
 // House copy style: Title Case for names and labels, plain punctuation, no stock phrases.
 
 const SRC = new URL("..", import.meta.url).pathname;
-const COPY_MODULES = ["lib/work.ts", "lib/site-config.ts", "lib/websites.ts", "lib/privacy-copy.ts", "lib/sofia-switch.ts", "lib/sofia-call-copy.ts"];
+const COPY_MODULES = ["lib/work.ts", "lib/drawings.ts", "lib/site-config.ts", "lib/websites.ts", "lib/privacy-copy.ts", "lib/sofia-switch.ts", "lib/sofia-call-copy.ts"];
 
 function tsxFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -109,6 +110,11 @@ describe("Title Case", () => {
     ]);
     const bad = labels.filter((l) => l && titleCaseErrors(l).length);
     assert.deepEqual(bad, []);
+  });
+
+  it("is used for drawing note titles", () => {
+    const titles = Object.values(drawings).flatMap((d) => Object.values(d.notes).map((n) => n.title));
+    assert.deepEqual(titles.filter((t) => titleCaseErrors(t).length), []);
   });
 
   it("is used for status labels, nav, buttons and websites card titles", () => {

@@ -1,5 +1,5 @@
-import type { DiagramId } from "@/components/work/case-diagram";
-import { formatSpan, type CaseStudy } from "@/lib/work";
+import type { DiagramId } from "../components/work/case-diagram.tsx";
+import { formatSpan, type CaseStudy } from "./work.ts";
 
 export type DrawingNote = { title: string; body: string };
 
