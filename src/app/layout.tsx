@@ -79,6 +79,7 @@ const personSchema = {
     "Artificial Intelligence",
     "AI Agent Development",
     "Next.js",
+    "Web3",
     "Full-Stack Development",
     "System Architecture",
     "Google Apps Script",

@@ -2,6 +2,8 @@ import Image from "next/image";
 import { SectionHeading } from "@/components/section-heading";
 import { siteConfig } from "@/lib/site-config";
 
+const R2 = "https://pub-f0ac1ec148884b718fc28632174966a4.r2.dev";
+
 const capabilities = [
   { group: "Systems", items: "Next.js, React, TypeScript, Python, FastAPI, tRPC" },
   { group: "AI & Voice", items: "Anthropic, Vercel AI SDK, Amazon Nova Sonic, multi-model cascades" },
@@ -29,8 +31,8 @@ export function About() {
           <SectionHeading id="about-title" title="The Short Version" />
           <div className="mt-6 max-w-prose space-y-4 text-lg leading-relaxed text-text-secondary">
             <p>
-              I came to software through business: a BBA from PUP, then years running marketing, partnerships and
-              events. I&apos;m as comfortable in a chart of accounts as in a codebase, and I build what makes business
+              I came to software through business: a BBA from PUP, then years running marketing and partnerships in
+              Web3. I&apos;m as comfortable in a chart of accounts as in a codebase, and I build what makes business
               sense.
             </p>
             <p>
@@ -47,6 +49,33 @@ export function About() {
               </div>
             ))}
           </dl>
+
+          <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-start">
+            <Image
+              src="/assets/portraits/jay-solana.webp"
+              alt="Jay Consejo speaking at a Solana event in the Philippines"
+              width={160}
+              height={120}
+              className="aspect-[4/3] w-40 rounded-sm border border-border object-cover"
+            />
+            <p className="max-w-prose leading-relaxed text-text-secondary">
+              Before AI software I spent years in Web3 with The BLOKC, Hiraya Network and Superteam PH, organizing
+              Solana events and leading the Blockchain Campus Conference, which took Web3 education to students across
+              Luzon, Visayas and Mindanao.
+            </p>
+          </div>
+
+          <figure className="mt-8 overflow-hidden rounded-sm border border-border bg-card">
+            <video controls playsInline preload="metadata" poster={`${R2}/bcc-2025-poster.jpg`} className="aspect-video w-full bg-background">
+              <source src={`${R2}/bcc-2025-event.mp4`} type="video/mp4" />
+            </video>
+            <figcaption className="p-5">
+              <p className="font-semibold text-foreground">Blockchain Campus Conference</p>
+              <p className="mt-1 text-sm text-text-secondary">
+                Event recap, 1:16. I led the conference as its Head.
+              </p>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
