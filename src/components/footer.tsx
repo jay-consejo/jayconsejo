@@ -34,25 +34,31 @@ export function Footer() {
         <div className="flex flex-col items-center gap-2 md:items-start">
           <Link
             href="/"
-            className="font-display text-xl font-semibold tracking-tight text-accent-gold"
+            className="inline-flex min-h-11 min-w-11 items-center font-display text-xl font-semibold tracking-tight text-accent-gold"
           >
             {siteConfig.logo}
           </Link>
-          <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+          <p className="text-center text-sm text-text-secondary md:text-left">
+            &copy; {new Date().getFullYear()} {siteConfig.name} · {siteConfig.legalEntity}. All rights reserved.
           </p>
         </div>
 
-        <nav className="flex items-center gap-6">
+        <nav className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
           <Link
             href="/work"
-            className="text-sm text-text-secondary transition-colors hover:text-foreground"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center text-sm text-text-secondary transition-colors hover:text-foreground"
           >
             Work
           </Link>
           <Link
+            href="/websites"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center text-sm text-text-secondary transition-colors hover:text-foreground"
+          >
+            Websites
+          </Link>
+          <Link
             href="/privacy"
-            className="text-sm text-text-secondary transition-colors hover:text-foreground"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center text-sm text-text-secondary transition-colors hover:text-foreground"
           >
             Privacy
           </Link>
@@ -60,7 +66,7 @@ export function Footer() {
             href={siteConfig.social.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-text-secondary transition-colors hover:text-accent-gold"
+            className="inline-flex size-11 items-center justify-center text-text-secondary transition-colors hover:text-accent-gold"
             aria-label="LinkedIn"
           >
             <LinkedInIcon className="size-5" />
@@ -69,7 +75,7 @@ export function Footer() {
             href={siteConfig.social.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-text-secondary transition-colors hover:text-accent-gold"
+            className="inline-flex size-11 items-center justify-center text-text-secondary transition-colors hover:text-accent-gold"
             aria-label="GitHub"
           >
             <GitHubIcon className="size-5" />

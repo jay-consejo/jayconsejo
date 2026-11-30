@@ -1,28 +1,13 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 
-const suffixes = [
-  "actually work.",
-  "save 20+ hours a week.",
-  "ship in weeks, not quarters.",
-  "turn into revenue.",
-];
-const longestSuffix = suffixes.reduce((a, b) => (b.length > a.length ? b : a));
-
 export function Hero() {
   return (
     <section
       id="hero"
       className="relative flex min-h-[92vh] items-center justify-center overflow-hidden px-6 pt-28 pb-20"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 20%, rgba(200, 168, 126, 0.12) 0%, transparent 55%)",
-        }}
-      />
+      <div aria-hidden className="glow-hero pointer-events-none absolute inset-0 -z-10" />
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 opacity-[0.015]"
@@ -38,16 +23,7 @@ export function Hero() {
         </p>
         <h1 className="font-display text-[2rem] font-semibold leading-[1.15] tracking-tight text-balance text-foreground sm:text-5xl md:text-6xl lg:text-[4rem]">
           AI, web apps, and systems that{" "}
-          <span className="cycle-wrap font-display italic text-accent-gold">
-            <span className="cycle-sizer" aria-hidden="true">
-              {longestSuffix}
-            </span>
-            {suffixes.map((text, i) => (
-              <span key={text} className={`cycle-item cycle-${i + 1}`}>
-                {text}
-              </span>
-            ))}
-          </span>
+          <span className="font-display italic text-accent-gold">actually work.</span>
         </h1>
         <p className="mx-auto mt-7 max-w-2xl text-base leading-relaxed text-text-secondary sm:mt-8 sm:text-lg md:text-xl">
           Internal tools, finance &amp; ops systems, and AI products — built end-to-end by one builder and an {siteConfig.stats.agents}-agent team. {siteConfig.stats.clientSystems} client systems in production, {siteConfig.stats.products} products shipped.

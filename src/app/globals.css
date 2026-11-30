@@ -149,58 +149,27 @@
   * {
     @apply border-border outline-ring/50;
   }
+  /* A ring that clears 3:1 in both themes; components with their own focus style override it. */
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
+  }
   body {
     @apply bg-background text-foreground;
     overflow-x: hidden;
   }
   html {
-    @apply scroll-smooth font-sans;
+    @apply scroll-smooth font-sans motion-reduce:scroll-auto;
     scroll-padding-top: 5rem;
   }
 }
 
-/* Rotating H1 suffix — anchor stays, suffix fades through 4 variants.
-   All variants render at first paint so Googlebot indexes every suffix. */
-.cycle-wrap {
-  position: relative;
-  display: inline-block;
-  vertical-align: baseline;
-  min-height: 1.1em;
+/* Soft gold light behind a section's top edge (hero, contact). Follows the theme's accent. */
+.glow-hero {
+  background: radial-gradient(circle at 50% 20%, color-mix(in oklab, var(--accent-gold) 12%, transparent) 0%, transparent 55%);
 }
-.cycle-sizer {
-  visibility: hidden;
-  white-space: normal;
-}
-.cycle-item {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  text-align: center;
-  white-space: normal;
-  opacity: 0;
-  animation: cycle-suffix 12s infinite both;
-}
-.cycle-item.cycle-1 { animation-delay: 0s; }
-.cycle-item.cycle-2 { animation-delay: 3s; }
-.cycle-item.cycle-3 { animation-delay: 6s; }
-.cycle-item.cycle-4 { animation-delay: 9s; }
-
-@keyframes cycle-suffix {
-  0%   { opacity: 0; transform: translateY(0.3em); }
-  3%   { opacity: 1; transform: translateY(0); }
-  22%  { opacity: 1; transform: translateY(0); }
-  25%  { opacity: 0; transform: translateY(-0.3em); }
-  100% { opacity: 0; transform: translateY(-0.3em); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cycle-item { animation: none; }
-  .cycle-item.cycle-1 { opacity: 1; position: relative; }
-  .cycle-item.cycle-2,
-  .cycle-item.cycle-3,
-  .cycle-item.cycle-4 { display: none; }
-  .cycle-sizer { display: none; }
+.glow-top {
+  background: radial-gradient(circle at 50% 0%, color-mix(in oklab, var(--accent-gold) 10%, transparent) 0%, transparent 55%);
 }
 
 /* react-phone-number-input — theme overrides to match form fields */

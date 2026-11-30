@@ -1,24 +1,13 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CaseDiagram } from "@/components/work/case-diagram";
+import { ProductVideo } from "@/components/work/product-video";
 import type { CaseStudy } from "@/lib/work";
 
 function Media({ item, wide }: { item: CaseStudy; wide: boolean }) {
   const m = item.media;
   if (m.kind === "video") {
-    return (
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-label={m.alt}
-        className="aspect-video w-full bg-black object-cover"
-      >
-        <source src={m.src} type="video/mp4" />
-      </video>
-    );
+    return <ProductVideo src={m.src} poster={m.poster} alt={m.alt} />;
   }
   if (m.kind === "svg") {
     return (

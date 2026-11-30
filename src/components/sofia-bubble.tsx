@@ -1,13 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Mic } from "lucide-react";
 import { useSofiaState, type SofiaStatus } from "@/components/sofia-state";
 
 const HIDDEN_WHEN = new Set<SofiaStatus>(["connecting", "talking", "locked", "already_contacted", "busy", "fallback"]);
+/** Pages where the call isn't offered yet: /websites asks visitors to email instead. */
+const NO_CALL_PATHS = new Set(["/websites"]);
 
 export function SofiaBubble() {
   const { status } = useSofiaState();
+  const pathname = usePathname();
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
@@ -22,7 +26,7 @@ export function SofiaBubble() {
   }, []);
 
   // Hidden during a call and once it has ended, so it never sits on top of the call card.
-  if (HIDDEN_WHEN.has(status)) {
+  if (HIDDEN_WHEN.has(status) || NO_CALL_PATHS.has(pathname)) {
     return null;
   }
 

@@ -9,14 +9,7 @@ const steps = ["You email", "Short call", "Project brief"];
 export function ContactEmail() {
   return (
     <section id="contact" className="relative overflow-hidden px-6 py-24 md:py-32">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 0%, rgba(200, 168, 126, 0.10) 0%, transparent 55%)",
-        }}
-      />
+      <div aria-hidden className="glow-top pointer-events-none absolute inset-0 -z-10" />
       <div className="mx-auto max-w-3xl">
         <div className="text-center">
           <p className="text-xs font-medium tracking-[0.22em] text-accent-gold/80 uppercase">

@@ -9,6 +9,7 @@ import "react-phone-number-input/style.css";
 import { CountrySelect } from "@/components/country-select";
 import { useSofiaState, type SofiaStatus } from "@/components/sofia-state";
 import { useSofiaCall } from "@/components/use-sofia-call";
+import { JAY_EMAIL } from "@/components/sections/contact-email";
 import type { CallState } from "@/lib/sofia-call-client";
 
 // Loaded on first use, so the call screen doesn't add to the homepage bundle.
@@ -111,14 +112,7 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
       id="contact"
       className="relative overflow-hidden px-6 py-24 md:py-32"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 0%, rgba(200, 168, 126, 0.10) 0%, transparent 55%)",
-        }}
-      />
+      <div aria-hidden className="glow-top pointer-events-none absolute inset-0 -z-10" />
       <div className="mx-auto max-w-3xl">
         <div className="text-center">
           <p className="text-xs font-medium tracking-[0.22em] text-accent-gold/80 uppercase">
@@ -151,7 +145,7 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
               {status === "error" && errorMsg && (
                 <div
                   role="alert"
-                  className="rounded-lg border border-red-500/40 bg-red-500/8 px-4 py-3 text-sm text-red-400"
+                  className="rounded-lg border border-destructive/40 bg-destructive/8 px-4 py-3 text-sm text-destructive"
                 >
                   {errorMsg}
                 </div>
@@ -175,10 +169,10 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
                   aria-invalid={errors.name ? true : undefined}
                   aria-describedby={errors.name ? "name-error" : undefined}
                   placeholder="e.g. Maria Santos"
-                  className="mt-2 flex h-12 w-full rounded-lg border border-border bg-background px-4 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus-visible:border-accent-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold/30 aria-[invalid=true]:border-red-500/70 aria-[invalid=true]:focus-visible:ring-red-500/30"
+                  className="mt-2 flex h-12 w-full rounded-lg border border-border bg-background px-4 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus-visible:border-accent-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold/30 aria-[invalid=true]:border-destructive/70 aria-[invalid=true]:focus-visible:ring-destructive/30"
                 />
                 {errors.name && (
-                  <p id="name-error" className="mt-1.5 text-xs text-red-500">
+                  <p id="name-error" className="mt-1.5 text-xs text-destructive">
                     {errors.name}
                   </p>
                 )}
@@ -205,7 +199,7 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
                     className={`jc-phone-input mt-2${errors.whatsapp ? " is-invalid" : ""}`}
                   />
                   {errors.whatsapp && (
-                    <p id="whatsapp-error" className="mt-1.5 text-xs text-red-500">
+                    <p id="whatsapp-error" className="mt-1.5 text-xs text-destructive">
                       {errors.whatsapp}
                     </p>
                   )}
@@ -228,10 +222,10 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
                     aria-invalid={errors.email ? true : undefined}
                     aria-describedby={errors.email ? "email-error" : undefined}
                     placeholder="maria@company.com"
-                    className="mt-2 flex h-12 w-full rounded-lg border border-border bg-background px-4 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus-visible:border-accent-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold/30 aria-[invalid=true]:border-red-500/70 aria-[invalid=true]:focus-visible:ring-red-500/30"
+                    className="mt-2 flex h-12 w-full rounded-lg border border-border bg-background px-4 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus-visible:border-accent-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold/30 aria-[invalid=true]:border-destructive/70 aria-[invalid=true]:focus-visible:ring-destructive/30"
                   />
                   {errors.email && (
-                    <p id="email-error" className="mt-1.5 text-xs text-red-500">
+                    <p id="email-error" className="mt-1.5 text-xs text-destructive">
                       {errors.email}
                     </p>
                   )}
@@ -254,6 +248,16 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
               >
                 Talk to My AI Assistant
               </button>
+              <p className="text-center text-sm text-text-secondary">
+                No mic right now? Email me at{" "}
+                <a
+                  href={`mailto:${JAY_EMAIL}?subject=${encodeURIComponent("Project inquiry")}`}
+                  className="font-medium whitespace-nowrap text-accent-text underline-offset-3 hover:underline"
+                >
+                  {JAY_EMAIL}
+                </a>
+                .
+              </p>
             </form>
           )}
         </div>

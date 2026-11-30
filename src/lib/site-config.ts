@@ -6,6 +6,9 @@ export const siteConfig = {
   description:
     "Jay Consejo — ships internal tools, finance & ops systems, and AI products in weeks, not quarters. 3 client systems in production, 6 products shipped. Manila-based, works globally.",
   url: "https://jayconsejo.com",
+  /** The company behind the services (footer, privacy page). Never add its tax ids. */
+  legalEntity: "GIGATT 888 LLC",
+  legalEntityState: "Wyoming",
   /** Single source for every headline number on the site. */
   stats: {
     clientSystems: 3,
@@ -35,6 +38,7 @@ export const siteConfig = {
     { label: "Work", href: "/#projects" },
     { label: "Process", href: "/#process" },
     { label: "About", href: "/#about" },
+    { label: "Websites", href: "/websites" },
   ],
   ctaLabel: "Let's Talk",
   ctaHref: "/#contact",

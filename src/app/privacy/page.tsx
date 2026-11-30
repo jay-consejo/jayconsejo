@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { JAY_EMAIL } from "@/components/sections/contact-email";
 import { privacyCopy } from "@/lib/privacy-copy";
 import { SOFIA_ONLINE } from "@/lib/sofia-switch";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -25,10 +26,19 @@ export default function PrivacyPage() {
       <div className="mx-auto max-w-3xl">
         <h1 className="text-3xl font-bold tracking-tight">Privacy Policy</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Last updated: October 2026
+          Last updated: November 2026
         </p>
 
         <div className="mt-8 space-y-8 text-muted-foreground">
+          <section>
+            <h2 className="text-xl font-semibold text-foreground">Who We Are</h2>
+            <p className="mt-2">
+              This site and its services are run by {siteConfig.name} through{" "}
+              {siteConfig.legalEntity}, a {siteConfig.legalEntityState} limited liability
+              company. &ldquo;We&rdquo; and &ldquo;us&rdquo; in this policy mean both.
+            </p>
+          </section>
+
           <section>
             <h2 className="text-xl font-semibold text-foreground">
               Information We Collect

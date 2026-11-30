@@ -1,7 +1,8 @@
 const R2 = "https://pub-f0ac1ec148884b718fc28632174966a4.r2.dev";
 
 export type CaseMedia =
-  | { kind: "video"; src: string; alt: string }
+  /** `poster` is a frame from the video itself, shown until it plays (and when it can't). */
+  | { kind: "video"; src: string; poster: string; alt: string }
   | { kind: "gradient"; gradient: string; label: string }
   | { kind: "svg"; diagram: "pricing" | "finance" | "embedded"; alt: string };
 
@@ -273,7 +274,7 @@ export const work: CaseStudy[] = [
     span: { from: "2026-02" },
     status: "shipped",
     published: false,
-    media: { kind: "video", src: `${R2}/murmura-ad-final.mp4`, alt: "Murmura Studio showreel" },
+    media: { kind: "video", src: `${R2}/murmura-ad-final.mp4`, poster: "/work/posters/murmura.webp", alt: "Murmura Studio showreel" },
   },
   {
     slug: "decoded-daily-news",
@@ -286,7 +287,7 @@ export const work: CaseStudy[] = [
     span: { from: "2026-01" },
     status: "shipped",
     published: false,
-    media: { kind: "video", src: `${R2}/ddn-ad-final.mp4`, alt: "Decoded Daily News showreel" },
+    media: { kind: "video", src: `${R2}/ddn-ad-final.mp4`, poster: "/work/posters/decoded-daily-news.webp", alt: "Decoded Daily News showreel" },
   },
   {
     slug: "provly",
@@ -299,7 +300,7 @@ export const work: CaseStudy[] = [
     span: { from: "2025-11" },
     status: "shipped",
     published: false,
-    media: { kind: "video", src: `${R2}/provly-broadcast-bloom-v4-15s.mp4`, alt: "Provly showreel" },
+    media: { kind: "video", src: `${R2}/provly-broadcast-bloom-v4-15s.mp4`, poster: "/work/posters/provly.webp", alt: "Provly showreel" },
   },
   {
     slug: "athena",
