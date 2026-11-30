@@ -114,7 +114,7 @@ export const work: CaseStudy[] = [
       },
       {
         title: "Why Workers and D1",
-        body: "A single-region SME tool doesn't need a fleet. Edge hosting with an embedded database keeps the monthly bill near zero and the ops surface tiny for the team that now owns it.",
+        body: "A single-region SME tool doesn't need a fleet. Edge hosting with an embedded database keeps the monthly bill near zero and the ops surface tiny.",
       },
     ],
   },

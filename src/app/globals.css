@@ -224,11 +224,15 @@
 .jc-phone-input .PhoneInputCountryIcon--border {
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 14%, transparent);
 }
+/* Fills the field's height so the whole left end is one 44px-tall target. */
 .jc-country-trigger {
   display: inline-flex;
+  align-self: stretch;
   align-items: center;
   gap: 0.4rem;
-  padding: 0 0.25rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
   background: transparent;
   border: 0;
   color: var(--foreground);
@@ -350,6 +354,7 @@
 }
 .jc-phone-input .PhoneInputInput {
   flex: 1;
+  align-self: stretch;
   background: transparent;
   border: 0;
   outline: none;
