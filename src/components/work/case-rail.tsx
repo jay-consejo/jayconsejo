@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BOOK_CALL_LINE } from "@/lib/sofia-switch";
-import { STATUS_LABEL, formatSpan, toId, type CaseStudy } from "@/lib/work";
+import { formatSpan, toId, type CaseStudy } from "@/lib/work";
 
 function Card({
   title,
@@ -65,8 +65,6 @@ export function CaseRail({ item }: { item: CaseStudy }) {
           )}
           <dt className="text-text-secondary">Dates</dt>
           <dd className="text-foreground">{formatSpan(item.span)}</dd>
-          <dt className="text-text-secondary">Status</dt>
-          <dd className="text-foreground">{STATUS_LABEL[item.status]}</dd>
           {item.runsOn && (
             <>
               <dt className="text-text-secondary">Runs On</dt>

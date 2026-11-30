@@ -16,7 +16,7 @@ const steps = [
     body: `I write it with a team of ${siteConfig.stats.agents} AI agents that test, review and deploy every change.`,
   },
   {
-    title: "Hand Over",
+    title: "Launch",
     body: "It goes live on Vercel, Cloudflare or Railway, or inside your Google Workspace when Sheets is the right tool, with guides your team can run it from.",
   },
 ];

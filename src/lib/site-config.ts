@@ -4,7 +4,7 @@ export const siteConfig = {
   jobTitle: "AI, Web & Systems Builder",
   title: "Jay Consejo | AI, Web Apps & Systems Builder",
   description:
-    "Jay Consejo builds internal tools, finance and ops systems, and AI products for small companies, each shipped in weeks. 3 client systems in production, 6 products shipped. Based in Manila, working with teams in the US and the Philippines.",
+    "Jay Consejo builds internal tools, finance and ops systems, and AI products for small companies. 3 client systems in production, 6 products shipped. Based in Manila, working with teams in the US and the Philippines.",
   url: "https://jayconsejo.com",
   /** The company behind the services (footer, privacy page). Never add its tax ids. */
   legalEntity: "GIGATT 888 LLC",

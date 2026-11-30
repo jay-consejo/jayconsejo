@@ -28,8 +28,7 @@ function Box({ x, y, w = 128, h = 52, label, sub, accent, i = 0, fs = 12, note }
         rx={2}
         fill="var(--card)"
         stroke="var(--accent-gold)"
-        strokeWidth={accent ? 1.75 : 1}
-        strokeOpacity={accent ? 1 : 0.75}
+        strokeWidth={accent ? 1.5 : 1}
       />
       <text
         x={x + w / 2}
@@ -69,7 +68,6 @@ function Arrow({ d, i = 0, marker }: Stagger & { d: string; marker: string }) {
       fill="none"
       stroke="var(--accent-gold)"
       strokeWidth={1.25}
-      strokeOpacity={0.8}
       markerEnd={`url(#${marker})`}
     />
   );
@@ -157,7 +155,7 @@ function PricingWide() {
 function PricingTall() {
   const m = "arrow-pricing-t";
   return (
-    <Frame marker={m} title={PRICING_TITLE} w={320} h={554}>
+    <Frame marker={m} title={PRICING_TITLE} w={320} h={566}>
       <Box note="intake" x={30} y={46} w={260} h={44} label="Item + Photos" sub="staff intake form" i={0} />
       <Arrow marker={m} d="M160 90 V106" i={0} />
       <Box note="comps" x={30} y={108} w={260} h={44} label="Comparables" sub="live listings" i={1} />
@@ -172,10 +170,10 @@ function PricingTall() {
       <Arrow marker={m} d="M160 400 V416" i={5} />
       <Box note="export" x={30} y={418} w={260} h={44} label="Export" sub="private fields excluded" accent i={6} />
 
-      <Box note="batch" x={30} y={484} w={84} h={32} fs={10} label="Batch Runs" i={7} />
-      <Box note="cost" x={118} y={484} w={84} h={32} fs={10} label="Cost Dashboard" i={8} />
-      <Box note="match" x={206} y={484} w={84} h={32} fs={10} label="Match Quality" i={9} />
-      <text x={290} y={538} textAnchor="end" fontSize={9.5} fill="var(--muted-foreground)">
+      <Box note="batch" x={30} y={484} w={84} h={44} fs={10} label="Batch Runs" i={7} />
+      <Box note="cost" x={118} y={484} w={84} h={44} fs={10} label="Cost Dashboard" i={8} />
+      <Box note="match" x={206} y={484} w={84} h={44} fs={10} label="Match Quality" i={9} />
+      <text x={290} y={550} textAnchor="end" fontSize={9.5} fill="var(--muted-foreground)">
         Workers, D1, R2
       </text>
     </Frame>
@@ -242,7 +240,7 @@ function FinanceWide() {
 function FinanceTall() {
   const m = "arrow-finance-t";
   return (
-    <Frame marker={m} title={FINANCE_TITLE} w={320} h={518}>
+    <Frame marker={m} title={FINANCE_TITLE} w={320} h={522}>
       <Box note="shopify" x={30} y={46} w={126} h={44} label="Shopify" sub="webhook intake" i={0} />
       <Box note="manual" x={164} y={46} w={126} h={44} label="Manual Entry" sub="DMs, marketplace" i={1} />
       <Arrow marker={m} d="M93 90 V98 H136 V106" i={0} />
@@ -279,13 +277,13 @@ function FinanceTall() {
         i={4}
       />
       <Arrow marker={m} d="M160 292 V310" i={4} />
-      <Box note="gates" x={30} y={312} w={260} h={40} label="Gates" sub="must pass" i={5} />
-      <Arrow marker={m} d="M160 352 V370" i={5} />
-      <Box note="report" x={30} y={372} w={260} h={44} label="Close Report" sub="balance-checked PDF" i={6} />
-      <Arrow marker={m} d="M160 416 V434" i={6} />
+      <Box note="gates" x={30} y={312} w={260} h={44} label="Gates" sub="must pass" i={5} />
+      <Arrow marker={m} d="M160 356 V374" i={5} />
+      <Box note="report" x={30} y={376} w={260} h={44} label="Close Report" sub="balance-checked PDF" i={6} />
+      <Arrow marker={m} d="M160 420 V438" i={6} />
       <Box
         x={30}
-        y={436}
+        y={440}
         w={260}
         h={44}
         note="rollover" label="Monthly Rollover"
@@ -293,8 +291,8 @@ function FinanceTall() {
         i={7}
       />
       {/* Loop back up the left gutter into the ops book — the month restarts. */}
-      <Arrow marker={m} d="M30 458 H14 V132 H28" i={7} />
-      <text x={290} y={502} textAnchor="end" fontSize={9.5} fill="var(--muted-foreground)">
+      <Arrow marker={m} d="M30 462 H14 V132 H28" i={7} />
+      <text x={290} y={506} textAnchor="end" fontSize={9.5} fill="var(--muted-foreground)">
         Sheets, Apps Script, Python gates
       </text>
     </Frame>
@@ -338,7 +336,7 @@ function EmbeddedWide() {
 function EmbeddedTall() {
   const m = "arrow-embedded-t";
   return (
-    <Frame marker={m} title={EMBEDDED_TITLE} w={320} h={554}>
+    <Frame marker={m} title={EMBEDDED_TITLE} w={320} h={566}>
       <Box note="feed" x={30} y={46} w={260} h={44} label="3PL Stock Feed" sub="every 30 minutes" i={0} />
       <Arrow marker={m} d="M160 90 V106" i={0} />
       <Box note="reorder" x={30} y={108} w={260} h={44} label="Reorder Check" sub="every step shown" i={1} />
@@ -353,10 +351,10 @@ function EmbeddedTall() {
       <Arrow marker={m} d="M160 400 V416" i={5} />
       <Box note="paid" x={30} y={418} w={260} h={44} label="Paid & Closed" sub="follow-ups tracked" accent i={6} />
 
-      <Box note="inbox" x={30} y={484} w={84} h={32} fs={10} label="Support Inbox" i={7} />
-      <Box note="kb" x={118} y={484} w={84} h={32} fs={10} label="Knowledge Base" i={8} />
-      <Box note="audit" x={206} y={484} w={84} h={32} fs={10} label="Accessibility" i={9} />
-      <text x={290} y={538} textAnchor="end" fontSize={9.5} fill="var(--muted-foreground)">
+      <Box note="inbox" x={30} y={484} w={84} h={44} fs={10} label="Support Inbox" i={7} />
+      <Box note="kb" x={118} y={484} w={84} h={44} fs={10} label="Knowledge Base" i={8} />
+      <Box note="audit" x={206} y={484} w={84} h={44} fs={10} label="Accessibility" i={9} />
+      <text x={290} y={550} textAnchor="end" fontSize={9.5} fill="var(--muted-foreground)">
         FastAPI, React, Railway
       </text>
     </Frame>

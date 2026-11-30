@@ -65,7 +65,7 @@ export const work: CaseStudy[] = [
       alt: "Flow: item and photos, comparable listings, condition read, deterministic pricing engine, review, approval, export",
     },
     summary:
-      "A six-week build that turned pricing from a per-person judgment call into a repeatable, auditable workflow, then handed the whole thing to the client's team.",
+      "A six-week build that turned pricing from a per-person judgment call into a repeatable, auditable workflow.",
     sections: [
       {
         heading: "Context",
@@ -141,7 +141,7 @@ export const work: CaseStudy[] = [
       alt: "Flow: Shopify webhook and manual entry into the ops book, remittance and cash sync, live management view, close gates, monthly rollover",
     },
     summary:
-      "A setup-plus-retainer engagement: I designed the books, automated the intake and reconciliation, and ran the weekly audit and monthly close as the brand's finance and systems consultant before handing the system over to the team.",
+      "A setup-plus-retainer engagement: I designed the books, automated the intake and reconciliation, and ran the weekly audit and monthly close as the brand's finance and systems consultant.",
     sections: [
       {
         heading: "Context",

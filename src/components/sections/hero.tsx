@@ -19,8 +19,7 @@ export function Hero() {
             I build the systems small companies run on.
           </h1>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-text-secondary">
-            Pricing engines, monthly books and inventory tools, built end to end in weeks and handed over with the
-            reasoning written down.
+            Pricing engines, monthly books and inventory tools, built end to end with the reasoning written down.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link

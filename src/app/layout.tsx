@@ -69,7 +69,7 @@ const personSchema = {
   url: siteConfig.url,
   image: `${siteConfig.url}/opengraph-image`,
   description:
-    "Builds AI workflows, web apps and business systems for small companies, each shipped in weeks.",
+    "Builds AI workflows, web apps and business systems for small companies.",
   address: {
     "@type": "PostalAddress",
     addressCountry: "Philippines",

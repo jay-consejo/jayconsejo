@@ -391,15 +391,13 @@
 }
 .drawing [data-note]:hover rect,
 .drawing [data-note]:focus-visible rect {
-  stroke: var(--accent-light);
-  stroke-opacity: 1;
+  stroke: var(--figure);
   stroke-width: 2;
 }
 .drawing [data-note][aria-pressed="true"] rect {
   fill: var(--accent-dim);
   stroke: var(--figure);
-  stroke-opacity: 1;
-  stroke-width: 2;
+  stroke-width: 2.5;
 }
 .toc-link::before {
   content: "";
