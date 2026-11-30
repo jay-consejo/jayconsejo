@@ -14,6 +14,51 @@ export type Drawing = {
  * Facts come from the case study itself (lib/work.ts); nothing here names a client.
  */
 export const drawings: Record<DiagramId, Drawing> = {
+  voice: {
+    defaultNote: "sofia",
+    notes: {
+      form: {
+        title: "She Knows Who's Calling",
+        body: "A short form comes first: name, email, WhatsApp and what the caller needs. Sofia greets them by name and confirms those details instead of asking for them again.",
+      },
+      sofia: {
+        title: "Why Speech to Speech",
+        body: "Amazon Nova Sonic hears and speaks in one model, with no separate transcribe, think and speak chain. Her reply starts about 1.3 seconds after the caller stops talking.",
+      },
+      brief: {
+        title: "Answers From a Written Brief",
+        body: "What Sofia says about services, process and price ranges comes from a written knowledge base. She never names a client, and a question outside the brief goes to Jay.",
+      },
+      calendar: {
+        title: "Books Only Real Free Slots",
+        body: "During the call she reads the calendar's open times and books the one the caller picks. When a day is full, she offers the next open times instead of guessing.",
+      },
+      invite: {
+        title: "One Invite, One Address",
+        body: "The meeting invite goes only to the email on the form, so nobody can book a meeting into someone else's inbox.",
+      },
+      summary: {
+        title: "A Summary in the Lead Sheet",
+        body: "After the call, a second model writes a short summary and the lead's details into a sheet, next to the transcript, kept for 12 months. That model keeps no copy of the data.",
+      },
+      owner: {
+        title: "Ready Before the Meeting",
+        body: "By the time the meeting starts, the owner has the caller's details, what they need and the full transcript, so the first human call skips the basics.",
+      },
+      disclosure: {
+        title: "She Says She's an AI",
+        body: "Every call opens with Sofia saying she's an AI assistant and that the call is recorded. A caller who would rather not talk to her gets an email follow-up instead.",
+      },
+      interrupt: {
+        title: "Talk Over Her Any Time",
+        body: "If the caller starts speaking, she stops and listens, the way a person would.",
+      },
+      cap: {
+        title: "A Daily Spending Cap",
+        body: "A breaker stops new calls once the day's call minutes reach a set limit, and the site says the line is unavailable until the next day. Running costs can't run away.",
+      },
+    },
+  },
   pricing: {
     defaultNote: "pricing",
     notes: {

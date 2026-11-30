@@ -1,4 +1,4 @@
-export type DiagramId = "pricing" | "finance" | "embedded";
+export type DiagramId = "voice" | "pricing" | "finance" | "embedded";
 
 type Stagger = { i?: number };
 type BoxProps = Stagger & {
@@ -116,6 +116,67 @@ function Frame({
       </text>
       {children}
     </svg>
+  );
+}
+
+const VOICE_TITLE = "Call to Booked Meeting";
+
+/** Same geometry as the pricing flow: the call itself up top, what happens after it below. */
+function VoiceWide() {
+  const m = "arrow-voice-w";
+  return (
+    <Frame marker={m} title={VOICE_TITLE} w={640} h={360}>
+      <Box note="form" x={32} y={90} label="Website Form" sub="name, email, the need" i={0} />
+      <Arrow marker={m} d="M160 116 H188" i={0} />
+      <Box note="sofia" x={190} y={90} label="Sofia" sub="speech to speech" accent i={1} />
+      <Arrow marker={m} d="M318 116 H346" i={1} />
+      <Box note="brief" x={348} y={90} label="What She Knows" sub="a written brief only" i={2} />
+      <Arrow marker={m} d="M476 116 H504" i={2} />
+      <Box note="calendar" x={506} y={90} w={102} label="Calendar" sub="real free slots" accent i={3} />
+
+      <Arrow marker={m} d="M557 142 V190 H540" i={3} />
+      <Box note="invite" x={412} y={190} label="Invite" sub="to the form's email" i={4} />
+      <Arrow marker={m} d="M412 216 H384" i={4} />
+      <Box note="summary" x={254} y={190} label="Call Summary" sub="lead row + transcript" i={5} />
+      <Arrow marker={m} d="M254 216 H226" i={5} />
+      <Box note="owner" x={96} y={190} label="Owner" sub="ready for the meeting" accent i={6} />
+
+      <Box note="disclosure" x={32} y={282} w={150} h={44} label="Says She's an AI" sub="and that it's recorded" i={7} />
+      <Box note="interrupt" x={198} y={282} w={150} h={44} label="Talk Over Her" sub="she stops and listens" i={8} />
+      <Box note="cap" x={364} y={282} w={150} h={44} label="Daily Cap" sub="call minutes per day" i={9} />
+      <text x={608} y={348} textAnchor="end" fontSize={9.5} fill="var(--muted-foreground)">
+        Nova Sonic, Lightsail, Apps Script
+      </text>
+    </Frame>
+  );
+}
+
+/** Same seven steps as the wide layout, stacked so they fit a 375px screen. */
+function VoiceTall() {
+  const m = "arrow-voice-t";
+  return (
+    <Frame marker={m} title={VOICE_TITLE} w={320} h={566}>
+      <Box note="form" x={30} y={46} w={260} h={44} label="Website Form" sub="name, email, the need" i={0} />
+      <Arrow marker={m} d="M160 90 V106" i={0} />
+      <Box note="sofia" x={30} y={108} w={260} h={44} label="Sofia" sub="speech to speech" accent i={1} />
+      <Arrow marker={m} d="M160 152 V168" i={1} />
+      <Box note="brief" x={30} y={170} w={260} h={44} label="What She Knows" sub="a written brief only" i={2} />
+      <Arrow marker={m} d="M160 214 V230" i={2} />
+      <Box note="calendar" x={30} y={232} w={260} h={44} label="Calendar" sub="real free slots" accent i={3} />
+      <Arrow marker={m} d="M160 276 V292" i={3} />
+      <Box note="invite" x={30} y={294} w={260} h={44} label="Invite" sub="to the form's email" i={4} />
+      <Arrow marker={m} d="M160 338 V354" i={4} />
+      <Box note="summary" x={30} y={356} w={260} h={44} label="Call Summary" sub="lead row + transcript" i={5} />
+      <Arrow marker={m} d="M160 400 V416" i={5} />
+      <Box note="owner" x={30} y={418} w={260} h={44} label="Owner" sub="ready for the meeting" accent i={6} />
+
+      <Box note="disclosure" x={30} y={484} w={84} h={44} fs={10} label="Says It's AI" i={7} />
+      <Box note="interrupt" x={118} y={484} w={84} h={44} fs={10} label="Talk Over Her" i={8} />
+      <Box note="cap" x={206} y={484} w={84} h={44} fs={10} label="Daily Cap" i={9} />
+      <text x={290} y={550} textAnchor="end" fontSize={9.5} fill="var(--muted-foreground)">
+        Nova Sonic, Lightsail, Apps Script
+      </text>
+    </Frame>
   );
 }
 
@@ -362,11 +423,13 @@ function EmbeddedTall() {
 }
 
 const WIDE: Record<DiagramId, () => React.JSX.Element> = {
+  voice: VoiceWide,
   pricing: PricingWide,
   finance: FinanceWide,
   embedded: EmbeddedWide,
 };
 const TALL: Record<DiagramId, () => React.JSX.Element> = {
+  voice: VoiceTall,
   pricing: PricingTall,
   finance: FinanceTall,
   embedded: EmbeddedTall,

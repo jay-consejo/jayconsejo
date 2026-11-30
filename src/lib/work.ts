@@ -3,6 +3,8 @@ const R2 = "https://pub-f0ac1ec148884b718fc28632174966a4.r2.dev";
 export type CaseMedia =
   /** `poster` is a frame from the video itself, shown until it plays (and when it can't). */
   | { kind: "video"; src: string; poster: string; alt: string }
+  /** A still from the live product. */
+  | { kind: "image"; src: string; alt: string }
   /** No public demo yet: the row shows the name on a plain sheet. */
   | { kind: "none"; label: string }
   | { kind: "svg"; diagram: "pricing" | "finance" | "embedded"; alt: string };
@@ -60,14 +62,14 @@ export const work: CaseStudy[] = [
     runsOn: "Cloudflare Workers",
     brief: "Prices one-off items from live comparables and a photo-based condition read.",
     client: "Resale retailer, Philippines",
-    keyOutcome: "Floats in Money Math",
+    keyOutcome: "Items Priced and Signed Off",
     media: {
       kind: "svg",
       diagram: "pricing",
       alt: "Flow: item and photos, comparable listings, condition read, deterministic pricing engine, review, approval, export",
     },
     summary:
-      "A six-week build that turned pricing from a per-person judgment call into a repeatable, auditable workflow.",
+      "A six-week build that turned pricing from a per-person judgment call into a repeatable, auditable workflow. By late October it held 1,423 items, 663 of them priced and signed off.",
     sections: [
       {
         heading: "Context",
@@ -101,8 +103,8 @@ export const work: CaseStudy[] = [
     ],
     outcomes: [
       { label: "Build Time", value: "6 weeks" },
-      { label: "Commits", value: "100+" },
-      { label: "Lint-Enforced Layers", value: "5" },
+      { label: "Items Priced and Signed Off", value: "663" },
+      { label: "AI Cost per Item", value: "7¢" },
       { label: "Floats in Money Math", value: "0" },
     ],
     notes: [
@@ -126,17 +128,17 @@ export const work: CaseStudy[] = [
     tag: "Finance & Ops System, E-commerce",
     title: "E-commerce Finance & Ops OS",
     oneLiner:
-      "Operations and finance operating system for a Metro Manila D2C brand, built on Google Sheets + Apps Script. Shopify orders land automatically, COD and courier remittances reconcile against the cash book, and a double-entry ledger closes every month behind audit gates.",
-    stack: ["Google Sheets", "Apps Script", "Shopify webhooks", "Python audit gates", "Double-entry GL"],
-    span: { from: "2026-04", to: "2026-10" },
-    status: "handed-over",
+      "Operations and finance operating system for a Metro Manila D2C brand, built on Google Sheets + Apps Script. Shopify orders land automatically, COD and courier remittances reconcile against the cash book, and a double-entry ledger closes every month behind audit gates. The same rules now run in a web app the team uses every day.",
+    stack: ["Google Sheets", "Apps Script", "Shopify webhooks", "Python audit gates", "FastAPI", "React 19"],
+    span: { from: "2026-04" },
+    status: "active",
     consent: "written",
     published: true,
     role: "Systems & Finance Consultant",
-    runsOn: "Google Workspace",
-    brief: "Orders, courier cash and a double-entry monthly close, in Google Sheets.",
+    runsOn: "Sheets, Now a Web App",
+    brief: "Orders, courier cash and a double-entry monthly close, proven in Google Sheets, now a web app.",
     client: "D2C brand, Metro Manila",
-    keyOutcome: "Decisions Recorded",
+    keyOutcome: "Unbooked Orders Found",
     media: {
       kind: "svg",
       diagram: "finance",
@@ -169,13 +171,21 @@ export const work: CaseStudy[] = [
         heading: "How It Stays Correct",
         body: [
           "A set of named audit gates runs every working session: the trial balance must balance, cross-book references must resolve, no orphan rows, one platform order ID per order, and only genuinely open orders may carry across months. A gate that can't read the current book fails loudly rather than reporting green.",
+          "The gates earn their keep at month end. At the July close they caught 138 delivered orders that had never reached the accounts, and those orders were booked before the report went out.",
           "Every material decision is an ADR and every bug gets a root-cause entry, so the rules the books run on are written down, not remembered. New Apps Script is rehearsed against a grid-capable fake of the workbook before it's deployed. Conflicts are flagged, never overwritten.",
+        ],
+      },
+      {
+        heading: "From Sheets to a Web App",
+        body: [
+          "Once the rules were proven in Sheets, I moved the books into a web app built for the team: orders, courier cash remittances, cash, inventory and the double-entry ledger in one place, with module access set per person, two-factor sign-in and a 49-article help centre.",
+          "Seven months of books, May to November 2026, were replayed from the Sheets into the app in one transaction. The trial balance nets to 0.00 at every month end, and each remaining difference from the Sheets is named and accepted. Orders went live in the app on November 27, and from December 1 the team stopped using Sheets for money work. A test checks that no customer data is written to the server logs.",
         ],
       },
     ],
     outcomes: [
-      { label: "Sessions", value: "126" },
-      { label: "Decisions Recorded", value: "334" },
+      { label: "Unbooked Orders Found", value: "138" },
+      { label: "Months Moved Off Sheets", value: "7" },
       { label: "Root-Cause Analyses", value: "28" },
       { label: "Monthly Closes", value: "3" },
     ],
@@ -210,7 +220,7 @@ export const work: CaseStudy[] = [
     runsOn: "Railway",
     brief: "A reorder tool that shows its working, and an inbox that clears its own noise.",
     client: "Personal-care brand, US",
-    keyOutcome: "Noise Tickets Closed",
+    keyOutcome: "No-Work Tickets Closed",
     media: {
       kind: "svg",
       diagram: "embedded",
@@ -245,7 +255,8 @@ export const work: CaseStudy[] = [
       {
         heading: "Support and Accessibility",
         body: [
-          "870 open tickets that needed no work (ad-platform approvals and receipts, good-review alerts, deleted comments, spam) were labelled and closed in one pass. Nothing was sent to anyone, and every ticket can be reopened. Four rules now close the same noise as it arrives. The first overnight check closed 13, all correct, with no customer ticket touched.",
+          "Sorting all 11,086 open tickets first showed that about 1 in 3 wasn't customer service at all.",
+          "870 open tickets that needed no work (ad-platform approvals and receipts, good-review alerts, deleted comments, spam) were labelled and closed in one pass. Nothing was sent to anyone, and every ticket can be reopened. Four rules now close the same noise as it arrives. The first overnight check closed 13, all correct, with no customer ticket touched. By the next morning, 889 no-work tickets were closed.",
           "Automatic answers to product questions are built and tested, but not switched on. On 59 practice tickets the answer rules were right every time, and the one-question check caught every email that asked more than one thing. An answer goes out by itself only when it passes every check: one approved topic, one question, no existing order, the whole answer in approved facts, and nothing sensitive.",
           "A support knowledge base the team owns instead of renting: 39 articles built from the brand's own website, a search, and an Ask box that answers only with passages from those articles and says so when the answer isn't there. It found the right article for 20 of 20 test questions and refused 10 of 10 off-topic ones. A new-starter course (5 stages, 19 lessons, 84 questions) lets supervisors follow each learner's progress.",
           "An accessibility audit of a flagship product page against WCAG 2.2 AA found 18 issues. Three were critical, all in the buying path, inside third-party widgets that didn't work by keyboard or screen reader. The CEO got a summary. The developers got a report with a fix, code and a \"done when\" test for every finding, plus a six-week fix plan.",
@@ -262,9 +273,9 @@ export const work: CaseStudy[] = [
     ],
     outcomes: [
       { label: "Embedded", value: "2 weeks" },
-      { label: "Noise Tickets Closed", value: "870" },
+      { label: "No-Work Tickets Closed", value: "889" },
       { label: "Ask-Box Test Answers", value: "20/20" },
-      { label: "Automated Checks Passed", value: "1,964" },
+      { label: "Open Tickets That Weren't Support", value: "1 in 3" },
     ],
     notes: [
       {
@@ -307,6 +318,20 @@ export const work: CaseStudy[] = [
     status: "shipped",
     published: false,
     media: { kind: "video", src: `${R2}/ddn-ad-final.mp4`, poster: "/work/posters/decoded-daily-news.webp", alt: "Daily Decoded showreel" },
+  },
+  {
+    slug: "sanaioke",
+    kind: "product",
+    tag: "Party Karaoke",
+    title: "sanaioke",
+    url: "https://sanaioke.com",
+    oneLiner:
+      "Party karaoke with nothing to download. Guests scan a code and queue songs from their own phones, even while someone is singing, every song ends with a score, and a host cheers each singer on.",
+    stack: ["Next.js", "Cloudflare Workers", "Supabase Realtime", "Better Auth", "YouTube Player"],
+    span: { from: "2026-10" },
+    status: "shipped",
+    published: false,
+    media: { kind: "image", src: "/work/posters/sanaioke.webp", alt: "The sanaioke home page: Pila na. Kanta na! Party karaoke with nothing to download." },
   },
   {
     slug: "athena",

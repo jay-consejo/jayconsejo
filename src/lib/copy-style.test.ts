@@ -6,11 +6,12 @@ import { siteConfig } from "./site-config.ts";
 import { STATUS_LABEL, work } from "./work.ts";
 import { included, steps } from "./websites.ts";
 import { drawings } from "./drawings.ts";
+import { heroJobs } from "./hero-jobs.ts";
 
 // House copy style: Title Case for names and labels, plain punctuation, no stock phrases.
 
 const SRC = new URL("..", import.meta.url).pathname;
-const COPY_MODULES = ["lib/work.ts", "lib/drawings.ts", "lib/site-config.ts", "lib/websites.ts", "lib/privacy-copy.ts", "lib/sofia-switch.ts", "lib/sofia-call-copy.ts"];
+const COPY_MODULES = ["lib/work.ts", "lib/drawings.ts", "lib/hero-jobs.ts", "lib/site-config.ts", "lib/websites.ts", "lib/privacy-copy.ts", "lib/sofia-switch.ts", "lib/sofia-call-copy.ts"];
 
 function tsxFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -72,6 +73,9 @@ describe("labels", () => {
   });
 });
 
+/** Brand names spelled in lowercase on purpose. */
+const BRAND_SPELLINGS = new Set(["sanaioke"]);
+
 const MINOR = new Set(["a", "an", "the", "and", "but", "or", "for", "nor", "of", "on", "in", "to", "at", "by", "as", "per", "via", "vs"]);
 
 /** Chicago-style Title Case check. Returns the offending words. */
@@ -79,7 +83,7 @@ export function titleCaseErrors(text: string): string[] {
   const words = text.split(/\s+/).filter(Boolean);
   return words.filter((raw, i) => {
     const w = raw.replace(/^[("'‘“]+|[)"'’”,.:;!?]+$/g, "");
-    if (!/[a-z]/i.test(w) || /\d/.test(w)) return false;
+    if (!/[a-z]/i.test(w) || /\d/.test(w) || BRAND_SPELLINGS.has(w)) return false;
     if (/[A-Z]/.test(w.slice(1))) return false; // acronyms and brand spellings: LLM, D1, iPhone, ATHENA
     const edge = i === 0 || i === words.length - 1 || /:$/.test(words[i - 1] ?? "");
     const lower = w.toLowerCase();
@@ -97,6 +101,8 @@ describe("Title Case", () => {
     assert.deepEqual(titleCaseErrors("E-commerce Finance & Ops OS"), []);
     assert.deepEqual(titleCaseErrors("Sole builder"), ["builder"]);
     assert.deepEqual(titleCaseErrors("The Number Of Closes"), ["Of"]);
+    assert.deepEqual(titleCaseErrors("sanaioke"), []);
+    assert.deepEqual(titleCaseErrors("sanaioke party"), ["party"]);
   });
 
   it("is used for case names, tags, roles, headings, outcome labels and note titles", () => {
@@ -117,13 +123,14 @@ describe("Title Case", () => {
     assert.deepEqual(titles.filter((t) => titleCaseErrors(t).length), []);
   });
 
-  it("is used for status labels, nav, buttons and websites card titles", () => {
+  it("is used for status labels, nav, buttons, hero jobs and websites card titles", () => {
     const labels = [
       ...Object.values(STATUS_LABEL),
       ...siteConfig.nav.map((n) => n.label),
       siteConfig.ctaLabel,
       ...included.map((x) => x.title),
       ...steps.map((x) => x.title),
+      ...heroJobs.flatMap((j) => [j.title, j.cta.label, ...j.proof.map((p) => p.label)]),
     ];
     assert.deepEqual(labels.filter((l) => titleCaseErrors(l).length), []);
   });

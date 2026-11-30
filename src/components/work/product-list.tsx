@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ProductVideo } from "@/components/work/product-video";
 import { productWork } from "@/lib/work";
 
@@ -12,8 +13,12 @@ export function ProductList() {
               <div className="overflow-hidden rounded-sm border border-border">
                 <ProductVideo src={p.media.src} poster={p.media.poster} alt={p.media.alt} />
               </div>
+            ) : p.media.kind === "image" ? (
+              <div className="overflow-hidden rounded-sm border border-border">
+                <Image src={p.media.src} alt={p.media.alt} width={960} height={540} sizes="(min-width: 768px) 400px, 100vw" className="aspect-video w-full object-cover" />
+              </div>
             ) : (
-              <div className="font-wide grid aspect-video place-items-center rounded-sm border border-border bg-card text-2xl font-light text-text-secondary">
+              <div aria-hidden className="font-wide grid aspect-video place-items-center rounded-sm border border-border bg-card text-2xl font-light text-text-secondary">
                 {p.media.kind === "none" ? p.media.label : p.title}
               </div>
             )}
