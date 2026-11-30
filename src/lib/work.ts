@@ -28,17 +28,17 @@ export type CaseStudy = {
 };
 
 export const STATUS_LABEL: Record<CaseStudy["status"], string> = {
-  active: "Active engagement",
+  active: "Active Engagement",
   shipped: "Shipped",
-  "in-flight": "In flight",
-  "handed-over": "Handed over",
+  "in-flight": "In Flight",
+  "handed-over": "Handed Over",
 };
 
 export const work: CaseStudy[] = [
   {
     slug: "resale-pricing-engine",
     kind: "client",
-    tag: "Internal tool · Retail",
+    tag: "Internal Tool, Retail",
     title: "Resale Pricing Engine",
     oneLiner:
       "Internal pricing tool for a pre-loved resale retailer. Staff upload an item and photos; the system pulls comparable listings, grades condition from the images, and recommends a peso price — with review, approval, batch runs, and cost tracking built in.",
@@ -47,7 +47,7 @@ export const work: CaseStudy[] = [
     status: "handed-over",
     consent: "written",
     published: true,
-    role: "Sole builder",
+    role: "Sole Builder",
     runsOn: "Cloudflare Workers",
     media: {
       kind: "svg",
@@ -71,7 +71,7 @@ export const work: CaseStudy[] = [
         ],
       },
       {
-        heading: "What I built",
+        heading: "What I Built",
         body: [
           "An intake form takes the item's details and photos. The system gathers comparable listings, reads condition from the photos, and hands both to a deterministic pricing engine that produces the recommendation and the reasoning behind it.",
           "A review screen shows the comparables, the photo-based condition read, and the proposed price side by side. Approval is a separate step with its own decision bar. Exports go out with a history log so any price can be traced back.",
@@ -88,18 +88,18 @@ export const work: CaseStudy[] = [
       },
     ],
     outcomes: [
-      { label: "Build time", value: "6 wks" },
+      { label: "Build Time", value: "6 weeks" },
       { label: "Commits", value: "100+" },
-      { label: "Lint-enforced layers", value: "5" },
-      { label: "Floats in money math", value: "0" },
+      { label: "Lint-Enforced Layers", value: "5" },
+      { label: "Floats in Money Math", value: "0" },
     ],
     notes: [
       {
-        title: "Why the pricing math is not an LLM",
+        title: "Why the Pricing Math Is Not an LLM",
         body: "A recommendation the team can't reproduce is a recommendation they can't defend to a customer. The engine is deterministic and unit-tested; the model's only job is describing what it sees in a photo.",
       },
       {
-        title: "Why exports can't leak",
+        title: "Why Exports Can't Leak",
         body: "Some item fields are internal. Rather than filtering them out of every export, export paths are built so they never receive those fields in the first place.",
       },
       {
@@ -111,7 +111,7 @@ export const work: CaseStudy[] = [
   {
     slug: "ecommerce-finance-os",
     kind: "client",
-    tag: "Finance & Ops system · E-commerce",
+    tag: "Finance & Ops System, E-commerce",
     title: "E-commerce Finance & Ops OS",
     oneLiner:
       "Operations and finance operating system for a Metro Manila D2C brand, built on Google Sheets + Apps Script. Shopify orders land automatically, COD and courier remittances reconcile against the cash book, and a double-entry ledger closes every month behind audit gates.",
@@ -120,7 +120,7 @@ export const work: CaseStudy[] = [
     status: "handed-over",
     consent: "written",
     published: true,
-    role: "Systems & finance consultant",
+    role: "Systems & Finance Consultant",
     runsOn: "Google Workspace",
     media: {
       kind: "svg",
@@ -143,7 +143,7 @@ export const work: CaseStudy[] = [
         ],
       },
       {
-        heading: "What I built",
+        heading: "What I Built",
         body: [
           "Two Google Sheets workbooks. The Ops & Admin book is where the team works every day: order entry, deliveries, cash and e-wallet movements, expenses, courier float, physical counts, and a promotions dictionary. The Live Management View is the owner's book: journal, trial balance, profit and loss with netted platform fees, cash position, inventory and cost of goods, receivables by channel.",
           "Apps Script does the plumbing. A Shopify webhook writes new orders straight into the ops book, Manila-timezone safe, with a lock for concurrent webhooks and a fail-closed layout guard that holds a mismatched payload for replay instead of writing garbage. Remittance and COD records feed an income-event ledger; a cash-book sync posts the other side with idempotency across prefixes.",
@@ -151,7 +151,7 @@ export const work: CaseStudy[] = [
         ],
       },
       {
-        heading: "How it stays correct",
+        heading: "How It Stays Correct",
         body: [
           "A set of named audit gates runs every working session: the trial balance must balance, cross-book references must resolve, no orphan rows, one platform order ID per order, and only genuinely open orders may carry across months. A gate that can't read the current book fails loudly rather than reporting green.",
           "Every material decision is an ADR and every bug gets a root-cause entry, so the rules the books run on are written down, not remembered. New Apps Script is rehearsed against a grid-capable fake of the workbook before it's deployed. Conflicts are flagged, never overwritten.",
@@ -160,21 +160,21 @@ export const work: CaseStudy[] = [
     ],
     outcomes: [
       { label: "Sessions", value: "126" },
-      { label: "Decisions recorded", value: "334" },
-      { label: "Root-cause analyses", value: "28" },
-      { label: "Monthly closes", value: "4" },
+      { label: "Decisions Recorded", value: "334" },
+      { label: "Root-Cause Analyses", value: "28" },
+      { label: "Monthly Closes", value: "4" },
     ],
     notes: [
       {
-        title: "Why Sheets, not SaaS",
+        title: "Why Sheets, Not SaaS",
         body: "The owner can read every formula, edit any tab, and pays nothing per seat. For a team of three, an auditable spreadsheet beats a black box — as long as the automation and the gates are real.",
       },
       {
-        title: "Why two books, not three",
+        title: "Why Two Books, Not Three",
         body: "A separate Finance book made sense on paper and doubled the reconciliation surface in practice. Retiring it and letting the management view read the ops book directly removed a whole class of drift.",
       },
       {
-        title: "Why the rollover is one button",
+        title: "Why the Rollover Is One Button",
         body: "Two buttons in two projects for one operation produced a month where nobody was sure the rollover had run. Now the carry lives inside the transition, and a standalone re-sweep remains only for orders that settle mid-month.",
       },
     ],
@@ -182,7 +182,7 @@ export const work: CaseStudy[] = [
   {
     slug: "embedded-operations-automation",
     kind: "client",
-    tag: "Operations & Automation · E-commerce",
+    tag: "Operations & Automation, E-commerce",
     title: "Embedded Operations & Automation",
     oneLiner:
       "Two weeks embedded as inventory lead at a US direct-to-consumer personal-care brand: a purchasing tool that shows its working, a support inbox that clears its own noise, a knowledge base that answers only from approved articles, and an accessibility audit with a fix for every finding.",
@@ -191,7 +191,7 @@ export const work: CaseStudy[] = [
     status: "handed-over",
     consent: "none",
     published: true,
-    role: "Inventory lead (embedded)",
+    role: "Inventory Lead (Embedded)",
     runsOn: "Railway",
     media: {
       kind: "svg",
@@ -217,7 +217,7 @@ export const work: CaseStudy[] = [
         ],
       },
       {
-        heading: "Inventory and purchasing",
+        heading: "Inventory and Purchasing",
         body: [
           "A new version of the inventory tool, running on real data. It reads the 3PL's stock every 30 minutes, read-only and without keeping customer details. On its first read, the units owed to customers matched the 3PL's own count exactly. A Reorder Check shows the steps behind every number. While Amazon isn't connected, shipments to Amazon count as demand on the warehouse, so products that sell mostly there say \"order\" early, never late.",
           "On top of it, a purchase-order module covers suppliers and their terms, orders from draft to closed, rounding to minimum order quantities, boxes and pallets, and approval above a set amount, where nobody approves their own order. It also tracks shipments, receiving by the 3PL's count, payments and follow-ups. A user guide and an operations guide went with it.",
@@ -225,7 +225,7 @@ export const work: CaseStudy[] = [
         ],
       },
       {
-        heading: "Support and accessibility",
+        heading: "Support and Accessibility",
         body: [
           "870 open tickets that needed no work (ad-platform approvals and receipts, good-review alerts, deleted comments, spam) were labelled and closed in one pass. Nothing was sent to anyone, and every ticket can be reopened. Four rules now close the same noise as it arrives. The first overnight check closed 13, all correct, with no customer ticket touched.",
           "Automatic answers to product questions are built and tested, but not switched on. On 59 practice tickets the answer rules were right every time, and the one-question check caught every email that asked more than one thing. An answer goes out by itself only when it passes every check: one approved topic, one question, no existing order, the whole answer in approved facts, and nothing sensitive.",
@@ -234,7 +234,7 @@ export const work: CaseStudy[] = [
         ],
       },
       {
-        heading: "How it stays safe",
+        heading: "How It Stays Safe",
         body: [
           "Nothing customer-facing changed without the CEO's approval. New numbers ship beside the old ones with their switches off, and turning one on needs the CEO's OK.",
           "Before the purchase-order module went live, an independent review found 12 issues. Ten were fixed first, including both serious ones: cancelling an order could leave a warehouse delivery locked, and an approved large order could have its supplier or lines swapped at the same total without a new approval. The other two were left on purpose, with the reasons written down. The full test run passed 1,615 server checks and 349 screen checks, and a security check found nothing critical or high.",
@@ -243,22 +243,22 @@ export const work: CaseStudy[] = [
       },
     ],
     outcomes: [
-      { label: "Embedded", value: "2 wks" },
-      { label: "Noise tickets closed", value: "870" },
-      { label: "Ask-box test answers", value: "20/20" },
-      { label: "Automated checks passed", value: "1,964" },
+      { label: "Embedded", value: "2 weeks" },
+      { label: "Noise Tickets Closed", value: "870" },
+      { label: "Ask-Box Test Answers", value: "20/20" },
+      { label: "Automated Checks Passed", value: "1,964" },
     ],
     notes: [
       {
-        title: "Why the reorder number shows its working",
+        title: "Why the Reorder Number Shows Its Working",
         body: "If the inventory owner can't check a figure, they'll override it by gut. The Reorder Check lays out every step, and new numbers run beside the old ones, switched off, until someone has compared them.",
       },
       {
-        title: "Why the Ask box doesn't write",
+        title: "Why the Ask Box Doesn't Write",
         body: "Agents repeat what it shows to customers. So it returns passages from approved articles word for word, and says when the answer isn't there, rather than writing something that only sounds right.",
       },
       {
-        title: "Why automation started with noise",
+        title: "Why Automation Started With Noise",
         body: "Closing machine notifications can't upset a customer, and every closed ticket can be reopened. Starting there cleared the inbox safely and set up the real goal: the one-hour reply target with the agents already on the team, without hiring.",
       },
     ],

@@ -34,7 +34,7 @@ export function Footer() {
         <div className="flex flex-col items-center gap-2 md:items-start">
           <Link
             href="/"
-            className="inline-flex min-h-11 min-w-11 items-center font-display text-xl font-semibold tracking-tight text-accent-gold"
+            className="inline-flex min-h-11 min-w-11 items-center font-mark text-xl font-semibold tracking-tight text-accent-gold"
           >
             {siteConfig.logo}
           </Link>

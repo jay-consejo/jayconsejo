@@ -19,7 +19,7 @@ export function Nav() {
       <nav className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6">
         <Link
           href="/"
-          className="inline-flex min-h-11 min-w-11 items-center font-display text-2xl font-semibold tracking-tight text-accent-gold"
+          className="inline-flex min-h-11 min-w-11 items-center font-mark text-2xl font-semibold tracking-tight text-accent-gold"
         >
           {siteConfig.logo}
         </Link>

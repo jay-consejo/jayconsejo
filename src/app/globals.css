@@ -18,6 +18,9 @@
   --font-display: var(--font-display);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-display);
+  --font-mark: var(--font-mark);
+  --color-figure: var(--figure);
+  --color-input-line: var(--input-line);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -57,92 +60,99 @@
 }
 
 :root {
+  /* Graphite (D-052). Ground, sheet, rules, ink; gold is the only accent. */
   color-scheme: dark;
-  --background: #0B0B0F;
-  --foreground: #F5F0EB;
-  --surface: #1A1A20;
-  --text-secondary: #B0ADA8;
+  --font-display: var(--font-sans);
+  --background: #171A1E;
+  --foreground: #ECE6DC;
+  --surface: #22272D;
+  --text-secondary: #9FA09B;
   --accent-gold: #C8A87E;
   --accent-light: #E8D5B8;
-  --accent-dim: rgba(200, 168, 126, 0.2);
-  --border-subtle: #1A1A1F;
-  --card: #141418;
-  --card-foreground: #F5F0EB;
-  --popover: #141418;
-  --popover-foreground: #F5F0EB;
+  --accent-dim: color-mix(in oklab, #C8A87E 16%, transparent);
+  --figure: #E8D5B8;
+  --border-subtle: #262B31;
+  --card: #1D2126;
+  --card-foreground: #ECE6DC;
+  --popover: #1D2126;
+  --popover-foreground: #ECE6DC;
   --primary: #C8A87E;
-  --primary-foreground: #0B0B0F;
-  --secondary: #1A1A20;
-  --secondary-foreground: #F5F0EB;
-  --muted: #141418;
-  --muted-foreground: #6B6B73;
-  --accent: #1A1A20;
+  --primary-foreground: #171A1E;
+  --secondary: #22272D;
+  --secondary-foreground: #ECE6DC;
+  --muted: #1D2126;
+  --muted-foreground: #8E908B;
+  --accent: #22272D;
   --accent-foreground: #C8A87E;
-  --destructive: #C95A4D;
-  /* Gold for small text (captions, links). Same as accent-gold in dark. */
+  --destructive: #D46A5C;
   --accent-text: #C8A87E;
-  --border: #222228;
-  --input: #222228;
+  --border: #2F353C;
+  --input: #2F353C;
+  /* Form field outlines need 3:1 against the ground (WCAG 1.4.11). */
+  --input-line: #6A727A;
   --ring: #C8A87E;
   --chart-1: #C8A87E;
   --chart-2: #E8D5B8;
-  --chart-3: #B0ADA8;
-  --chart-4: #6B6B73;
-  --chart-5: #222228;
-  --radius: 0.75rem;
-  --sidebar: #141418;
-  --sidebar-foreground: #F5F0EB;
+  --chart-3: #9FA09B;
+  --chart-4: #8E908B;
+  --chart-5: #2F353C;
+  --radius: 0.1875rem;
+  --sidebar: #1D2126;
+  --sidebar-foreground: #ECE6DC;
   --sidebar-primary: #C8A87E;
-  --sidebar-primary-foreground: #0B0B0F;
-  --sidebar-accent: #1A1A20;
-  --sidebar-accent-foreground: #F5F0EB;
-  --sidebar-border: #222228;
+  --sidebar-primary-foreground: #171A1E;
+  --sidebar-accent: #22272D;
+  --sidebar-accent-foreground: #ECE6DC;
+  --sidebar-border: #2F353C;
   --sidebar-ring: #C8A87E;
 }
 
-/* Warm Light palette — opt-in via next-themes toggle. Dark stays default. */
+/* Drawing paper (D-052): cool grey, opt-in via the theme toggle. Dark stays default. */
 :root.light {
   color-scheme: light;
-  --background: #FAF6F0;
-  --foreground: #1A1615;
-  --surface: #F2ECE3;
-  --text-secondary: #6B625A;
-  --accent-gold: #A8886A;
-  --accent-light: #C8A87E;
-  --accent-dim: rgba(168, 136, 106, 0.14);
-  --border-subtle: #E8DFD3;
-  --card: #F5F0E8;
-  --card-foreground: #1A1615;
-  --popover: #F5F0E8;
-  --popover-foreground: #1A1615;
-  --primary: #A8886A;
-  /* Dark text on gold, as in dark mode: cream on #A8886A was 3.05:1; this is 5.5:1 (8:1 on hover). */
-  --primary-foreground: #1A1615;
-  --secondary: #F2ECE3;
-  --secondary-foreground: #1A1615;
-  --muted: #F5F0E8;
-  --muted-foreground: #8B7F73;
-  --accent: #F2ECE3;
-  --accent-foreground: #A8886A;
-  --destructive: #B84A3D;
-  /* accent-gold is too faint for small text on the warm card (2.9:1); this is 5.4:1. */
-  --accent-text: #7A5E42;
-  --border: #DFD5C7;
-  --input: #DFD5C7;
-  --ring: #A8886A;
-  --chart-1: #A8886A;
+  --background: #ECEEED;
+  --foreground: #1E2328;
+  --surface: #E2E5E4;
+  --text-secondary: #4A5157;
+  --accent-gold: #8E6E45;
+  /* Hover fill for the gold button: lighter, so its dark text keeps contrast. */
+  --accent-light: #D6BC96;
+  --accent-dim: color-mix(in oklab, #8E6E45 12%, transparent);
+  --figure: #6E5232;
+  --border-subtle: #D9DDDD;
+  --card: #F4F5F4;
+  --card-foreground: #1E2328;
+  --popover: #F4F5F4;
+  --popover-foreground: #1E2328;
+  /* Gold button with dark text, as in dark mode (D-024): 7:1. */
+  --primary: #C8A87E;
+  --primary-foreground: #1E2328;
+  --secondary: #E2E5E4;
+  --secondary-foreground: #1E2328;
+  --muted: #F4F5F4;
+  --muted-foreground: #5C6368;
+  --accent: #E2E5E4;
+  --accent-foreground: #6E5232;
+  --destructive: #A63D30;
+  /* Gold small text: 6.2:1 on the paper. */
+  --accent-text: #6E5232;
+  --border: #C5CBCD;
+  --input: #C5CBCD;
+  --input-line: #7C8488;
+  --ring: #6E5232;
+  --chart-1: #8E6E45;
   --chart-2: #C8A87E;
-  --chart-3: #6B625A;
-  --chart-4: #8B7F73;
-  --chart-5: #DFD5C7;
-  --sidebar: #F5F0E8;
-  --sidebar-foreground: #1A1615;
-  --sidebar-primary: #A8886A;
-  --sidebar-primary-foreground: #1A1615;
-  --sidebar-accent: #F2ECE3;
-  --sidebar-accent-foreground: #1A1615;
-  --sidebar-border: #DFD5C7;
-  --sidebar-ring: #A8886A;
+  --chart-3: #4A5157;
+  --chart-4: #5C6368;
+  --chart-5: #C5CBCD;
+  --sidebar: #F4F5F4;
+  --sidebar-foreground: #1E2328;
+  --sidebar-primary: #C8A87E;
+  --sidebar-primary-foreground: #1E2328;
+  --sidebar-accent: #E2E5E4;
+  --sidebar-accent-foreground: #1E2328;
+  --sidebar-border: #C5CBCD;
+  --sidebar-ring: #6E5232;
 }
 
 @layer base {
@@ -164,12 +174,12 @@
   }
 }
 
-/* Soft gold light behind a section's top edge (hero, contact). Follows the theme's accent. */
-.glow-hero {
-  background: radial-gradient(circle at 50% 20%, color-mix(in oklab, var(--accent-gold) 12%, transparent) 0%, transparent 55%);
+/* Archivo's width axis carries the voice: wide for headings and figures, narrow for small print. */
+@utility font-wide {
+  font-variation-settings: "wdth" 118;
 }
-.glow-top {
-  background: radial-gradient(circle at 50% 0%, color-mix(in oklab, var(--accent-gold) 10%, transparent) 0%, transparent 55%);
+@utility font-narrow {
+  font-variation-settings: "wdth" 80;
 }
 
 /* react-phone-number-input — theme overrides to match form fields */
@@ -178,8 +188,8 @@
   align-items: center;
   height: 3rem;
   width: 100%;
-  border-radius: 0.5rem;
-  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  border: 1px solid var(--input-line);
   background-color: var(--background);
   padding-left: 0.75rem;
   padding-right: 1rem;
@@ -193,10 +203,10 @@
   outline: none;
 }
 .jc-phone-input.PhoneInput.is-invalid {
-  border-color: color-mix(in oklab, #ef4444 70%, transparent);
+  border-color: var(--destructive);
 }
 .jc-phone-input.PhoneInput.is-invalid:focus-within {
-  box-shadow: 0 0 0 2px color-mix(in oklab, #ef4444 30%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--destructive) 30%, transparent);
 }
 .jc-phone-input .PhoneInputCountry {
   position: relative;
@@ -254,7 +264,7 @@
   background: var(--card);
   color: var(--foreground);
   border: 1px solid var(--border);
-  border-radius: 0.75rem;
+  border-radius: var(--radius);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
   padding: 0.25rem;
 }
@@ -352,74 +362,52 @@
 }
 
 /* ── Case-study motion (progressive; see components/work/scroll-effects.tsx) ── */
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: calc(var(--i, 0) * 0.07s);
-}
-[data-reveal].in {
-  opacity: 1;
-  transform: none;
-}
-.case-figure .node {
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-  transition-delay: calc(var(--i, 0) * 0.1s);
-}
-.case-figure.in .node {
-  opacity: 1;
-  transform: none;
-}
 /* Transition, not a keyframe animation: a one-shot animation leaves the line
    parked on its fill-forwards value, which Chrome resolves to 0 in
    getComputedStyle but does not always repaint — the connectors then vanish
    while every style reads as correct. Transitions settle on the real declared
-   value, and match how .node and [data-reveal] reveal in this file. */
-.case-figure .flow {
+   value, and match how .node reveals in this file. */
+/* Drawn by default (no script, print, screenshots). The viewer arms a figure that is
+   not yet visible, then adds .in when it scrolls into view, so the lines draw once. */
+.case-figure.armed .flow {
   stroke-dasharray: 400;
   stroke-dashoffset: 400;
   transition: stroke-dashoffset 1.1s cubic-bezier(0.4, 0, 0.2, 1);
-  transition-delay: calc(0.3s + var(--i, 0) * 0.15s);
+  transition-delay: calc(0.15s + var(--i, 0) * 0.12s);
 }
-.case-figure.in .flow {
+.case-figure.armed:not(.in) .flow {
+  marker-end: none;
+}
+.case-figure.armed.in .flow {
   stroke-dashoffset: 0;
 }
-/* Gold sweep that keeps circulating after the flow has drawn in: the stroke
-   wipes on from the tail, then off from the tail, so the light travels the
-   connector at the same speed however short or long the route is. The pulse
-   path carries pathLength="100" so one set of dash values fits every route. */
-.flow-pulse {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
+/* Selectable parts of a case drawing (components/work/drawing-viewer.tsx). */
+.drawing [data-note] {
+  cursor: pointer;
 }
-.case-figure.in .flow-pulse {
-  animation: pulse-flow 5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  animation-delay: calc(1.6s + var(--i, 0) * 0.3s);
+.drawing [data-note]:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
 }
-@keyframes pulse-flow {
-  0% {
-    stroke-dashoffset: 100;
-  }
-  10% {
-    stroke-dashoffset: 0;
-  }
-  22%,
-  100% {
-    stroke-dashoffset: -100;
-  }
+.drawing [data-note]:hover rect,
+.drawing [data-note]:focus-visible rect {
+  stroke: var(--accent-light);
+  stroke-opacity: 1;
+  stroke-width: 2;
+}
+.drawing [data-note][aria-pressed="true"] rect {
+  fill: var(--accent-dim);
+  stroke: var(--figure);
+  stroke-opacity: 1;
+  stroke-width: 2;
 }
 .toc-link::before {
   content: "";
   flex: none;
   width: 6px;
   height: 6px;
-  border-radius: 9999px;
   background: var(--border);
-  transition: background 0.2s ease, box-shadow 0.2s ease;
+  transition: background 0.2s ease;
 }
 .toc-link[aria-current="true"] {
   color: var(--foreground);
@@ -427,21 +415,11 @@
 }
 .toc-link[aria-current="true"]::before {
   background: var(--accent-gold);
-  box-shadow: 0 0 12px var(--accent-gold);
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal],
-  .case-figure .node {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .case-figure .flow {
+  .case-figure.armed .flow {
     stroke-dashoffset: 0;
     transition: none;
-  }
-  .flow-pulse {
-    display: none;
   }
   #reading-progress {
     display: none;

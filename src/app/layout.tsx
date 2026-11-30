@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display, Geist_Mono } from "next/font/google";
+import { Archivo, Playfair_Display, Geist_Mono } from "next/font/google";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { SofiaBubble } from "@/components/sofia-bubble";
@@ -9,17 +9,20 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
-const inter = Inter({
+// Archivo carries all text; its width axis sets headings wide and small print narrow.
+const archivo = Archivo({
   variable: "--font-sans",
   subsets: ["latin"],
   display: "swap",
+  axes: ["wdth"],
 });
 
+// Playfair is the JDC mark only.
 const playfair = Playfair_Display({
-  variable: "--font-display",
+  variable: "--font-mark",
   subsets: ["latin"],
   display: "swap",
-  style: ["normal", "italic"],
+  weight: "600",
 });
 
 const geistMono = Geist_Mono({
@@ -122,7 +125,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${playfair.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${archivo.variable} ${playfair.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
