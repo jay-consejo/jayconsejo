@@ -61,6 +61,10 @@ jobs:
           fi
           mkdir -p local
           printf '%s\n' "$DISCLOSURE_DENYLIST" > local/disclosure-denylist.txt
+          if ! grep -qvE '^[[:space:]]*(#|$)' local/disclosure-denylist.txt; then
+            echo "DISCLOSURE_DENYLIST secret has no names in it" >&2
+            exit 1
+          fi
           npm run check:disclosure
 
       - name: Production build
