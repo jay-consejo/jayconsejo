@@ -33,6 +33,27 @@ jobs:
           node-version: 24
           cache: npm
 
+      - name: Client-name check
+        # The list of private names is a repository secret, never a tracked file.
+        # It runs before any package is installed and the list is deleted in the same step,
+        # so no third-party code ever runs while the names are on disk.
+        # On pull requests from forks the secret is absent and the check can't run, so it fails closed.
+        env:
+          DISCLOSURE_DENYLIST: ${{ secrets.DISCLOSURE_DENYLIST }}
+        run: |
+          if [ -z "$DISCLOSURE_DENYLIST" ]; then
+            echo "DISCLOSURE_DENYLIST secret is not set" >&2
+            exit 1
+          fi
+          mkdir -p local
+          trap 'rm -f local/disclosure-denylist.txt' EXIT
+          printf '%s\n' "$DISCLOSURE_DENYLIST" > local/disclosure-denylist.txt
+          if ! grep -qvE '^[[:space:]]*(#|$)' local/disclosure-denylist.txt; then
+            echo "DISCLOSURE_DENYLIST secret has no names in it" >&2
+            exit 1
+          fi
+          node scripts/check-disclosure.mjs
+
       - name: Install
         # No install scripts: nothing this build needs runs one.
         run: npm ci --ignore-scripts
@@ -48,24 +69,6 @@ jobs:
 
       - name: Dependency audit (high and critical)
         run: npm audit --audit-level=high --omit=dev
-
-      - name: Client-name check
-        # The list of private names is a repository secret, never a tracked file.
-        # On pull requests from forks the secret is absent and the check can't run, so it fails closed.
-        env:
-          DISCLOSURE_DENYLIST: ${{ secrets.DISCLOSURE_DENYLIST }}
-        run: |
-          if [ -z "$DISCLOSURE_DENYLIST" ]; then
-            echo "DISCLOSURE_DENYLIST secret is not set" >&2
-            exit 1
-          fi
-          mkdir -p local
-          printf '%s\n' "$DISCLOSURE_DENYLIST" > local/disclosure-denylist.txt
-          if ! grep -qvE '^[[:space:]]*(#|$)' local/disclosure-denylist.txt; then
-            echo "DISCLOSURE_DENYLIST secret has no names in it" >&2
-            exit 1
-          fi
-          npm run check:disclosure
 
       - name: Production build
         run: npx next build
