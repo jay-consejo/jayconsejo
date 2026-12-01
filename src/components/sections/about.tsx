@@ -50,22 +50,26 @@ export function About() {
             ))}
           </dl>
 
-          <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-start">
-            <Image
-              src="/assets/portraits/jay-solana.webp"
-              alt="Jay Consejo speaking at a Solana event in the Philippines"
-              width={160}
-              height={120}
-              className="aspect-[4/3] w-40 rounded-sm border border-border object-cover"
-            />
-            <p className="max-w-prose leading-relaxed text-text-secondary">
-              Before AI software I spent years in Web3 with The BLOKC, Hiraya Network and Superteam PH, organizing
-              Solana events and leading the Blockchain Campus Conference, which took Web3 education to students across
-              Luzon, Visayas and Mindanao.
-            </p>
-          </div>
+        </div>
 
-          <figure className="mt-8 overflow-hidden rounded-sm border border-border bg-card">
+        <div className="md:col-span-4">
+          <Image
+            src="/assets/portraits/jay-solana.webp"
+            alt="Jay Consejo speaking at a Solana event in the Philippines"
+            width={640}
+            height={480}
+            sizes="(min-width: 768px) 320px, 160px"
+            className="aspect-[4/3] w-40 rounded-sm border border-border object-cover md:w-full"
+          />
+          <p className="mt-5 max-w-prose leading-relaxed text-text-secondary">
+            Before AI software I spent years in Web3 with The BLOKC, Hiraya Network and Superteam PH, organizing
+            Solana events and leading the Blockchain Campus Conference, which took Web3 education to students across
+            Luzon, Visayas and Mindanao.
+          </p>
+        </div>
+
+        <div className="md:col-span-8">
+          <figure className="overflow-hidden rounded-sm border border-border bg-card">
             <video controls playsInline preload="metadata" poster={`${R2}/bcc-2025-poster.jpg`} className="aspect-video w-full bg-background">
               <source src={`${R2}/bcc-2025-event.mp4`} type="video/mp4" />
             </video>

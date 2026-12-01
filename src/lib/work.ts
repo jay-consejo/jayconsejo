@@ -331,7 +331,7 @@ export const work: CaseStudy[] = [
     span: { from: "2026-10" },
     status: "shipped",
     published: false,
-    media: { kind: "image", src: "/work/posters/sanaioke.webp", alt: "The sanaioke home page: Pila na. Kanta na! Party karaoke with nothing to download." },
+    media: { kind: "image", src: "/work/posters/sanaioke.webp", alt: "The sanaioke wordmark: Pila na. Kanta na! Party karaoke with nothing to download." },
   },
   {
     slug: "athena",

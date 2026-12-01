@@ -52,22 +52,21 @@ export function Hero() {
               <p className="mt-6 max-w-md text-lg leading-relaxed text-text-secondary">
                 Three jobs most businesses need done. Each one was built for a real business.
               </p>
+              <div className="mt-8 flex items-center gap-4">
+                <Image
+                  src="/assets/portraits/jay-formal.jpg"
+                  alt="Jay Consejo"
+                  width={56}
+                  height={56}
+                  className="size-14 rounded-sm object-cover"
+                />
+                <p className="max-w-sm text-sm leading-snug text-text-secondary">
+                  Jay Consejo. Based in Manila, working with teams in the US and the Philippines.
+                </p>
+              </div>
             </>
           }
         />
-
-        <div className="mt-12 flex items-center gap-4">
-          <Image
-            src="/assets/portraits/jay-formal.jpg"
-            alt="Jay Consejo"
-            width={56}
-            height={56}
-            className="size-14 rounded-sm object-cover"
-          />
-          <p className="max-w-sm text-sm leading-snug text-text-secondary">
-            Jay Consejo. Based in Manila, working with teams in the US and the Philippines.
-          </p>
-        </div>
       </div>
     </section>
   );

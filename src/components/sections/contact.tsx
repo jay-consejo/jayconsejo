@@ -110,15 +110,16 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="border-t border-border px-6 py-20 md:py-28">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto grid max-w-6xl lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-14">
         <SectionHeading
+          className="lg:col-span-5"
           id="contact-title"
           title="Book a Call"
           intro="Tell Sofia, my AI assistant, about your project right here on this page. She asks a few questions and books a time with me."
         />
 
         <div
-          className={`mt-10 max-w-3xl rounded-sm border border-border bg-card md:p-10 ${callPhase === "talking" ? "p-5" : "p-8"}`}
+          className={`mt-10 max-w-3xl rounded-sm border border-border bg-card md:p-10 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:max-w-none lg:self-start ${callPhase === "talking" ? "p-5" : "p-8"}`}
         >
           {callPhase && lead ? (
             <SofiaCall call={call} lead={lead} onRetry={() => call.start(lead)} />
@@ -271,7 +272,7 @@ function FormNote() {
 /** The four steps under the card, marking where the visitor is. */
 function ProgressStrip({ current }: { current: number }) {
   return (
-    <ol className="mt-8 flex max-w-3xl flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
+    <ol className="mt-8 flex max-w-3xl flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2 lg:col-span-5 lg:row-start-2 lg:mt-10 lg:flex-col lg:items-start lg:gap-3 lg:self-start">
       {timelineSteps.map((label, i) => (
         <li
           key={label}
@@ -287,7 +288,7 @@ function ProgressStrip({ current }: { current: number }) {
             />
             {label}
           </span>
-          {i < timelineSteps.length - 1 && <span className="hidden h-px w-6 bg-border sm:inline-block" aria-hidden />}
+          {i < timelineSteps.length - 1 && <span className="hidden h-px w-6 bg-border sm:inline-block lg:hidden" aria-hidden />}
         </li>
       ))}
     </ol>
