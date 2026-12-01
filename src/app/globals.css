@@ -171,6 +171,10 @@
   html {
     @apply scroll-smooth font-sans motion-reduce:scroll-auto;
     scroll-padding-top: 5rem;
+    /* Phones: keep focused controls clear of the floating Sofia button. */
+    @media (width < 48rem) {
+      scroll-padding-bottom: 6rem;
+    }
   }
 }
 

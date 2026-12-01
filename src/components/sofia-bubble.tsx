@@ -51,7 +51,7 @@ export function SofiaBubble() {
       onClick={openContact}
       aria-label="Talk to Sofia, Jay's AI Executive Assistant"
       data-hidden={hidden || undefined}
-      className="fixed right-5 bottom-5 z-50 inline-flex size-14 items-center justify-center rounded-sm bg-primary text-primary-foreground shadow-md shadow-black/25 transition-all hover:bg-accent-light data-[hidden]:pointer-events-none data-[hidden]:translate-y-3 data-[hidden]:opacity-0 md:right-8 md:bottom-8"
+      className="fixed right-5 bottom-5 z-50 inline-flex size-14 items-center justify-center rounded-sm bg-primary text-primary-foreground border-2 border-background transition-all hover:bg-accent-light data-[hidden]:pointer-events-none data-[hidden]:translate-y-3 data-[hidden]:opacity-0 md:right-8 md:bottom-8"
     >
       <Mic className="size-6" aria-hidden />
       <span className="sr-only">Talk to Sofia</span>
