@@ -6,8 +6,6 @@ import { Mic } from "lucide-react";
 import { useSofiaState, type SofiaStatus } from "@/components/sofia-state";
 
 const HIDDEN_WHEN = new Set<SofiaStatus>(["connecting", "talking", "locked", "already_contacted", "busy", "fallback"]);
-/** Pages where the call isn't offered yet: /websites asks visitors to email instead. */
-const NO_CALL_PATHS = new Set(["/websites"]);
 
 export function SofiaBubble() {
   const { status } = useSofiaState();
@@ -28,13 +26,14 @@ export function SofiaBubble() {
   }, [pathname]);
 
   // Hidden during a call and once it has ended, so it never sits on top of the call card.
-  if (HIDDEN_WHEN.has(status) || NO_CALL_PATHS.has(pathname)) {
+  if (HIDDEN_WHEN.has(status)) {
     return null;
   }
 
   function openContact() {
-    const contact = document.getElementById("contact");
-    // Pages without the form (case studies, /work) send the visitor to the home page's form.
+    // The call form lives on the home page only. Other pages (case studies, /work, /websites,
+    // whose #contact is an email card) send the visitor there.
+    const contact = pathname === "/" ? document.getElementById("contact") : null;
     if (!contact) {
       router.push("/#contact");
       return;

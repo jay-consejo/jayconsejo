@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, Check, Mail } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
+import { SOFIA_ONLINE } from "@/lib/sofia-switch";
 import { faq, included, sampleSites, steps, WEBSITES_EMAIL, websitesMailto } from "@/lib/websites";
 
 const title = "Websites for HVAC, Plumbing & Home Services";
@@ -192,6 +194,15 @@ export default function WebsitesPage() {
             Email Jay
           </a>
           <p className="mt-4 text-sm break-all text-text-secondary">{WEBSITES_EMAIL}</p>
+          {SOFIA_ONLINE && (
+            <p className="mt-6 text-sm text-text-secondary">
+              Rather talk?{" "}
+              <Link href="/#contact" className="font-medium text-accent-text underline-offset-3 hover:underline">
+                Sofia, my AI receptionist
+              </Link>{" "}
+              can take your details by voice.
+            </p>
+          )}
         </div>
       </section>
     </>
