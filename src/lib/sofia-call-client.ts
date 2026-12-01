@@ -113,14 +113,30 @@ export function connectWebSocket(url: string, h: SocketHandlers): SocketHandle {
   return ws;
 }
 
-/** `CallDeps.sign` against the site's own endpoint. */
-export function signWithApi(form: Lead, fetchFn: typeof fetch = fetch): () => Promise<SignOutcome> {
+/**
+ * `CallDeps.sign` against the site's own endpoint. `getToken` asks the bot-check widget for a
+ * fresh one-use token on every sign (the retry and the automatic re-sign included); without
+ * it, the request goes out with no token. A widget failure never reaches the server.
+ */
+export function signWithApi(
+  form: Lead,
+  getToken?: () => Promise<string>,
+  fetchFn: typeof fetch = fetch,
+): () => Promise<SignOutcome> {
   return async () => {
+    let humanToken: string | undefined;
+    if (getToken) {
+      try {
+        humanToken = await getToken();
+      } catch {
+        return { ok: false, status: 0, code: "bot_check", message: "" };
+      }
+    }
     try {
       const res = await fetchFn("/api/sofia/sign", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify(humanToken === undefined ? form : { ...form, humanToken }),
       });
       const body = (await res.json().catch(() => ({}))) as Record<string, unknown>;
       const call = res.ok ? parseSignedCall(body) : null;
@@ -307,7 +323,7 @@ export function startCall(deps: CallDeps): CallControls {
       if (status === 400 || status === 409 || status === 429) {
         finish({ phase: "refused", status, code, message });
       } else {
-        fallback(status === 503 || code === "unavailable" ? "unavailable" : "error");
+        fallback(status === 503 || code === "unavailable" || code === "bot_check" ? "unavailable" : "error");
       }
       return false;
     }

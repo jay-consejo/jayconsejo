@@ -352,3 +352,133 @@ describe("sofia sign: offline", () => {
     assert.deepEqual(calls, []);
   });
 });
+
+describe("sofia sign: human check (Turnstile)", () => {
+  const VERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+  const TS_SECRET = "turnstile-secret-for-tests"; // gitleaks:allow (test fixture)
+  const TOKEN = "token.from.widget";
+  const env = { TURNSTILE_SECRET_KEY: TS_SECRET };
+  const passing: Route = async () =>
+    Response.json({ success: true, action: "sofia_call", hostname: "jayconsejo.com", "error-codes": [] });
+
+  it("mints a ticket once siteverify passes, posting secret, token and IP as a form", async () => {
+    let sent: RequestInit | undefined;
+    const { handle, logs } = setup({
+      env,
+      routes: { [VERIFY]: async (_u, init) => ((sent = init), passing(_u, init)) },
+    });
+    const res = await handle(request({ ...FORM, humanToken: TOKEN }));
+    assert.equal(res.status, 200);
+    assert.equal(typeof (await res.json()).ticket, "string");
+    assert.equal(sent?.method, "POST");
+    const form = new URLSearchParams(String(sent?.body));
+    assert.equal(form.get("secret"), TS_SECRET);
+    assert.equal(form.get("response"), TOKEN);
+    assert.equal(form.get("remoteip"), IP);
+    assertNoLeaks(logs, TOKEN, TS_SECRET);
+  });
+
+  it("refuses a missing token with 403 bot_check, without calling siteverify", async () => {
+    const { handle, calls } = setup({ env, routes: { [VERIFY]: passing } });
+    const res = await handle(request(FORM));
+    assert.equal(res.status, 403);
+    assert.equal((await res.json()).code, "bot_check");
+    assert.ok(!calls.some((u) => u.startsWith(VERIFY)));
+  });
+
+  it("refuses a token over 2048 characters without calling siteverify", async () => {
+    const { handle, calls } = setup({ env, routes: { [VERIFY]: passing } });
+    const res = await handle(request({ ...FORM, humanToken: "x".repeat(2049) }));
+    assert.equal(res.status, 403);
+    assert.ok(!calls.some((u) => u.startsWith(VERIFY)));
+  });
+
+  it("refuses a token siteverify rejects (fake or reused) with 403 and no ticket", async () => {
+    const { handle, logs } = setup({
+      env,
+      routes: { [VERIFY]: async () => Response.json({ success: false, "error-codes": ["timeout-or-duplicate"] }) },
+    });
+    const res = await handle(request({ ...FORM, humanToken: TOKEN }));
+    assert.equal(res.status, 403);
+    const body = await res.json();
+    assert.equal(body.code, "bot_check");
+    assert.equal(body.ticket, undefined);
+    assert.ok(logs.some((l) => l.includes("timeout-or-duplicate")));
+  });
+
+  it("refuses a passing token minted for another action", async () => {
+    const { handle } = setup({
+      env,
+      routes: { [VERIFY]: async () => Response.json({ success: true, action: "login", hostname: "jayconsejo.com" }) },
+    });
+    assert.equal((await handle(request({ ...FORM, humanToken: TOKEN }))).status, 403);
+  });
+
+  it("in production, refuses a passing token from another hostname", async () => {
+    const { handle } = setup({
+      env: { ...env, VERCEL_ENV: "production" },
+      routes: { [VERIFY]: async () => Response.json({ success: true, action: "sofia_call", hostname: "evil.example" }) },
+    });
+    assert.equal((await handle(request({ ...FORM, humanToken: TOKEN }))).status, 403);
+  });
+
+  it("fails closed with the unavailable card when siteverify can't be reached", async () => {
+    const { handle } = setup({
+      env,
+      routes: {
+        [VERIFY]: async () => {
+          throw new Error("network down");
+        },
+      },
+    });
+    const res = await handle(request({ ...FORM, humanToken: TOKEN }));
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.code, "unavailable");
+    assert.equal(body.ticket, undefined);
+  });
+
+  it("fails closed when siteverify answers non-200 or internal-error", async () => {
+    for (const route of [
+      async () => new Response("bad gateway", { status: 502 }),
+      async () => Response.json({ success: false, "error-codes": ["internal-error"] }),
+    ] as Route[]) {
+      const { handle } = setup({ env, routes: { [VERIFY]: route } });
+      const body = await (await handle(request({ ...FORM, humanToken: TOKEN }))).json();
+      assert.equal(body.code, "unavailable");
+      assert.equal(body.ticket, undefined);
+    }
+  });
+
+  it("runs before the repeat-caller check, so bots never reach the logger", async () => {
+    const { handle, calls } = setup({
+      env: { ...env, SOFIA_LOGGER_URL: LOGGER, SOFIA_LOGGER_API_KEY: "k" },
+      routes: { [VERIFY]: async () => Response.json({ success: false, "error-codes": ["invalid-input-response"] }) },
+    });
+    await handle(request({ ...FORM, humanToken: TOKEN }));
+    assert.ok(!calls.some((u) => u.startsWith(LOGGER)));
+  });
+
+  // Cloudflare's always-pass test secret answers with no action and hostname example.com.
+  const testKeyPass: Route = async () =>
+    Response.json({ success: true, hostname: "example.com", "error-codes": [], metadata: { result_with_testing_key: true } });
+
+  it("outside production, accepts Cloudflare's test-key pass (previews run on test keys)", async () => {
+    const { handle } = setup({ env: { ...env, VERCEL_ENV: "preview" }, routes: { [VERIFY]: testKeyPass } });
+    assert.equal((await handle(request({ ...FORM, humanToken: "XXXX.DUMMY.TOKEN.XXXX" }))).status, 200);
+  });
+
+  it("in production, refuses a test-key pass, so test keys can't switch the check off", async () => {
+    const { handle, logs } = setup({ env: { ...env, VERCEL_ENV: "production" }, routes: { [VERIFY]: testKeyPass } });
+    assert.equal((await handle(request({ ...FORM, humanToken: "XXXX.DUMMY.TOKEN.XXXX" }))).status, 403);
+    assert.ok(logs.some((l) => l.includes("test-key")));
+  });
+
+  it("is off when no secret is set: mints a ticket, never calls siteverify, logs that it's off", async () => {
+    const { handle, calls, logs } = setup();
+    const res = await handle(request(FORM));
+    assert.equal(res.status, 200);
+    assert.ok(!calls.some((u) => u.startsWith(VERIFY)));
+    assert.ok(logs.some((l) => l.includes("human check off")));
+  });
+});

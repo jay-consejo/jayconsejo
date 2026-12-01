@@ -7,6 +7,7 @@ import {
   type SignOutcome,
   type SocketHandle,
   type SocketHandlers,
+  signWithApi,
   startCall,
 } from "./sofia-call-client.ts";
 
@@ -567,5 +568,53 @@ describe("call client: hanging up", () => {
     const t = await live();
     t.ws.serverClose(4500);
     assert.equal(t.pageHide, null);
+  });
+});
+
+describe("call client: human check", () => {
+  function fakeFetch(seen: { body?: Record<string, unknown>; calls: number }) {
+    return (async (_url: string | URL | Request, init?: RequestInit) => {
+      seen.calls++;
+      seen.body = JSON.parse(String(init?.body));
+      return Response.json({ ticket: "t", relayUrl: RELAY, lead: LEAD, expiresAt: 1 });
+    }) as typeof fetch;
+  }
+
+  it("sends a fresh token from the widget with every sign", async () => {
+    const seen: { body?: Record<string, unknown>; calls: number } = { calls: 0 };
+    let n = 0;
+    const sign = signWithApi(LEAD, async () => `token-${++n}`, fakeFetch(seen));
+    assert.equal((await sign()).ok, true);
+    assert.equal(seen.body?.humanToken, "token-1");
+    await sign();
+    assert.equal(seen.body?.humanToken, "token-2");
+    assert.equal(seen.body?.email, LEAD.email);
+  });
+
+  it("signs without a token when there is no widget (no site key)", async () => {
+    const seen: { body?: Record<string, unknown>; calls: number } = { calls: 0 };
+    assert.equal((await signWithApi(LEAD, undefined, fakeFetch(seen))()).ok, true);
+    assert.equal(seen.body?.humanToken, undefined);
+  });
+
+  it("reports bot_check without calling the server when the widget fails", async () => {
+    const seen: { body?: Record<string, unknown>; calls: number } = { calls: 0 };
+    const outcome = await signWithApi(LEAD, async () => {
+      throw new Error("widget error");
+    }, fakeFetch(seen))();
+    assert.deepEqual(outcome, { ok: false, status: 0, code: "bot_check", message: "" });
+    assert.equal(seen.calls, 0);
+  });
+
+  it("shows the unavailable card for a bot_check refusal, from the widget or the server", async () => {
+    for (const outcome of [
+      { ok: false, status: 0, code: "bot_check", message: "" },
+      { ok: false, status: 403, code: "bot_check", message: "Not allowed." },
+    ] as SignOutcome[]) {
+      const t = setup({ signs: [outcome] });
+      await tick();
+      assert.equal(t.state?.phase, "fallback");
+      assert.equal((t.state as { reason?: string }).reason, "unavailable");
+    }
   });
 });

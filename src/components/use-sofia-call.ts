@@ -18,8 +18,11 @@ export type SofiaCall = {
   reset(): void;
 };
 
-/** `onChange` hears every state change as it happens (for the page-wide Sofia status). */
-export function useSofiaCall(onChange?: (state: CallState) => void): SofiaCall {
+/**
+ * `onChange` hears every state change as it happens (for the page-wide Sofia status).
+ * `getToken`, when given, supplies a fresh bot-check token for every sign.
+ */
+export function useSofiaCall(onChange?: (state: CallState) => void, getToken?: () => Promise<string>): SofiaCall {
   const [state, setState] = useState<CallState | null>(null);
   const [captions, setCaptions] = useState<Caption[]>([]);
   const [startedAt, setStartedAt] = useState<number | null>(null);
@@ -27,8 +30,10 @@ export function useSofiaCall(onChange?: (state: CallState) => void): SofiaCall {
   const controls = useRef<CallControls | null>(null);
   const started = useRef<number | null>(null);
   const listener = useRef(onChange);
+  const tokenSource = useRef(getToken);
   useEffect(() => {
     listener.current = onChange;
+    tokenSource.current = getToken;
   });
 
   const onState = useCallback((s: CallState) => {
@@ -57,7 +62,7 @@ export function useSofiaCall(onChange?: (state: CallState) => void): SofiaCall {
       import("@/lib/sofia-call-client")
         .then(({ startCall, signWithApi, connectWebSocket }) => {
           controls.current = startCall({
-            sign: signWithApi(lead),
+            sign: signWithApi(lead, tokenSource.current),
             audio,
             connect: connectWebSocket,
             onState,

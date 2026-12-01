@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import dynamic from "next/dynamic";
 import { CheckCircle2, Mail } from "lucide-react";
 import parsePhoneNumberFromString from "libphonenumber-js";
@@ -12,6 +12,7 @@ import { useSofiaCall } from "@/components/use-sofia-call";
 import { JAY_EMAIL } from "@/components/sections/contact-email";
 import { SectionHeading } from "@/components/section-heading";
 import type { CallState } from "@/lib/sofia-call-client";
+import { createHumanCheck, loadTurnstile, type HumanCheck } from "@/lib/turnstile";
 
 // Loaded on first use, so the call screen doesn't add to the homepage bundle.
 const SofiaCall = dynamic(() => import("@/components/sofia-call").then((m) => m.SofiaCall));
@@ -69,7 +70,22 @@ function validateLead(
   return { ok: true, lead: { name, email, whatsapp: parsed!.number } };
 }
 
+/** Public by design (it's in the page either way); unset means no bot check, e.g. local dev. */
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+
 export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) {
+  // The bot-check widget lives in a slot outside the form, because the form is replaced by
+  // the call once it starts, and a retry or re-sign still needs the widget.
+  const humanSlot = useRef<HTMLDivElement>(null);
+  const humanCheck = useRef<HumanCheck | null>(null);
+  useEffect(() => () => humanCheck.current?.remove(), []);
+  const getToken = TURNSTILE_SITE_KEY
+    ? () => {
+        if (!humanSlot.current) return Promise.reject(new Error("no slot"));
+        humanCheck.current ??= createHumanCheck(TURNSTILE_SITE_KEY, humanSlot.current);
+        return humanCheck.current.getToken();
+      }
+    : undefined;
   const { status, setStatus } = useSofiaState();
   const [lead, setLead] = useState<Lead | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -88,7 +104,7 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
       );
     }
     setStatus(STATUS_FOR[s.phase]);
-  });
+  }, getToken);
   const callPhase = call.state && call.state.phase !== "refused" ? call.state.phase : null;
   // The progress strip under the card: 0 submit, 1 talk, 2 brief. Hidden on the fallback cards.
   const stripStep =
@@ -133,7 +149,13 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+            <form
+              onSubmit={handleSubmit}
+              // Start loading the bot check early, so it's ready by the time the form is sent.
+              onFocus={TURNSTILE_SITE_KEY ? () => void loadTurnstile().catch(() => {}) : undefined}
+              className="space-y-5"
+              noValidate
+            >
               {status === "error" && errorMsg && (
                 <div
                   role="alert"
@@ -252,6 +274,8 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
               </p>
             </form>
           )}
+          {/* Empty and invisible unless Cloudflare asks the visitor for a click. */}
+          <div ref={humanSlot} />
         </div>
 
         {stripStep !== null && <ProgressStrip current={stripStep} />}
