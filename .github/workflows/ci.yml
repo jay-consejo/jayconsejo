@@ -34,7 +34,8 @@ jobs:
           cache: npm
 
       - name: Install
-        run: npm ci
+        # No install scripts: nothing this build needs runs one.
+        run: npm ci --ignore-scripts
 
       - name: Lint
         run: npm run lint

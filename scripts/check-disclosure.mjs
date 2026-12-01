@@ -38,9 +38,11 @@ for (const base of SCAN) {
     const lines = readFileSync(file, "utf8").split("\n");
     lines.forEach((line, i) => {
       const lower = line.toLowerCase();
-      for (const t of terms) {
-        if (lower.includes(t)) hits.push(`${relative(ROOT, file)}:${i + 1}  [${t}]`);
-      }
+      // Report the term by its position in the private list, never the term itself:
+      // this output can land in public CI logs.
+      terms.forEach((t, n) => {
+        if (lower.includes(t)) hits.push(`${relative(ROOT, file)}:${i + 1}  [denylist entry ${n + 1}]`);
+      });
     });
   }
 }
