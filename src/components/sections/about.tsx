@@ -59,9 +59,9 @@ export function About() {
             width={640}
             height={480}
             sizes="(min-width: 768px) 320px, 160px"
-            className="aspect-[4/3] w-40 rounded-sm border border-border object-cover md:w-full"
+            className="aspect-[4/3] w-40 rounded-sm border border-border object-cover md:w-full md:max-w-xs"
           />
-          <p className="mt-5 max-w-prose leading-relaxed text-text-secondary">
+          <p className="mt-5 max-w-prose leading-relaxed text-text-secondary md:max-w-xs">
             Before AI software I spent years in Web3 with The BLOKC, Hiraya Network and Superteam PH, organizing
             Solana events and leading the Blockchain Campus Conference, which took Web3 education to students across
             Luzon, Visayas and Mindanao.
