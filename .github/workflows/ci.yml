@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Weekly, so a new advisory against a dependency shows up even in a week with no pushes.
+    - cron: "17 1 * * 1"
 
 permissions:
   contents: read
