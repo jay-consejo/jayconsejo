@@ -13,6 +13,14 @@ function directives(policy: string): Map<string, string[]> {
 }
 
 describe("contentSecurityPolicy", () => {
+  it("allows Cloudflare Turnstile's script and frame, and nothing wider", () => {
+    const d = directives(contentSecurityPolicy({ relayUrl: "wss://sofia.jayconsejo.com/call" }));
+    const turnstile = "https://challenges.cloudflare.com";
+    assert.equal(d.get("script-src")?.filter((v) => v === turnstile).length, 1);
+    assert.deepEqual(d.get("frame-src"), [turnstile]);
+    assert.equal(d.get("connect-src")?.filter((v) => v === turnstile).length, 0);
+  });
+
   it("locks down the basics in production", () => {
     const d = directives(contentSecurityPolicy({ relayUrl: "wss://sofia.jayconsejo.com/call" }));
     assert.deepEqual(d.get("default-src"), ["'self'"]);

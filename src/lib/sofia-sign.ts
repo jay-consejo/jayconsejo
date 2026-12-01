@@ -32,6 +32,13 @@ const HEALTH_TIMEOUT_MS = 1_500;
 const OUTSIDE_TIMEOUT_MS = 5_000;
 const MIN_SECRET_LENGTH = 32;
 
+const SITEVERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+const SITEVERIFY_TIMEOUT_MS = 5_000;
+const MAX_HUMAN_TOKEN_LENGTH = 2048;
+/** Must match the action the browser widget is rendered with. */
+export const HUMAN_CHECK_ACTION = "sofia_call";
+const SITE_HOSTNAMES = ["jayconsejo.com", "www.jayconsejo.com"];
+
 const SITE_ORIGINS = ["https://jayconsejo.com", "https://www.jayconsejo.com"];
 const LOCAL_ORIGIN = "http://localhost:3000";
 
@@ -183,6 +190,72 @@ async function alreadyContacted(lead: Lead, deps: SignDeps): Promise<{ matchedOn
   }
 }
 
+type HumanCheck = { ok: true } | { ok: false; reason: "refused" | "unreachable" };
+
+/**
+ * Cloudflare Turnstile: the browser sends a one-use token from the widget, and siteverify
+ * says whether a person produced it. Off when TURNSTILE_SECRET_KEY is unset (local dev,
+ * fresh clones). When Cloudflare can't answer, no ticket goes out: the caller gets the
+ * "leave your details" card instead.
+ */
+async function verifyHuman(token: unknown, ip: string, ipKey: string, deps: SignDeps): Promise<HumanCheck> {
+  const secret = deps.env.TURNSTILE_SECRET_KEY;
+  if (!secret) {
+    deps.log("[sofia/sign] human check off (TURNSTILE_SECRET_KEY unset)");
+    return { ok: true };
+  }
+  if (typeof token !== "string" || !token || token.length > MAX_HUMAN_TOKEN_LENGTH) {
+    deps.log(`[sofia/sign] human check refused ip=${ipKey} reason=missing-or-oversized-token`);
+    return { ok: false, reason: "refused" };
+  }
+  let result: {
+    success?: boolean;
+    action?: string;
+    hostname?: string;
+    "error-codes"?: string[];
+    metadata?: { result_with_testing_key?: boolean };
+  };
+  try {
+    const res = await deps.fetch(SITEVERIFY_URL, {
+      method: "POST",
+      body: new URLSearchParams({ secret, response: token, remoteip: ip }),
+      signal: AbortSignal.timeout(SITEVERIFY_TIMEOUT_MS),
+    });
+    if (!res.ok) {
+      deps.logError(`[sofia/sign] siteverify non-200 ${res.status} ip=${ipKey}`);
+      return { ok: false, reason: "unreachable" };
+    }
+    result = await res.json();
+  } catch (err) {
+    deps.logError(`[sofia/sign] siteverify failed ip=${ipKey}`, err instanceof Error ? err.message : undefined);
+    return { ok: false, reason: "unreachable" };
+  }
+  const codes = Array.isArray(result["error-codes"]) ? result["error-codes"].map(String) : [];
+  if (codes.includes("internal-error")) {
+    deps.logError(`[sofia/sign] siteverify internal-error ip=${ipKey}`);
+    return { ok: false, reason: "unreachable" };
+  }
+  const production = deps.env.VERCEL_ENV === "production";
+  // Cloudflare's test keys (used on previews) pass with no action and a placeholder hostname.
+  // Production never accepts them: a test secret there would switch the check off.
+  const testKey = result.metadata?.result_with_testing_key === true;
+  const hostnameOk = !production || SITE_HOSTNAMES.includes(result.hostname ?? "");
+  const actionOk = result.action === HUMAN_CHECK_ACTION || (testKey && !production);
+  if (result.success !== true || (testKey && production) || !actionOk || !hostnameOk) {
+    const why =
+      result.success !== true
+        ? codes.join(",") || "not-success"
+        : testKey && production
+          ? "test-key-in-production"
+          : !hostnameOk
+            ? "hostname"
+            : "action";
+    deps.log(`[sofia/sign] human check refused ip=${ipKey} reason=${why}`);
+    return { ok: false, reason: "refused" };
+  }
+  return { ok: true };
+}
+
 async function relayHealthy(healthUrl: string, deps: SignDeps): Promise<boolean> {
   try {
     const res = await deps.fetch(healthUrl, {
@@ -235,6 +308,15 @@ export function createSignHandler(deps: SignDeps): (req: Request) => Promise<Res
         429,
         { "Retry-After": String(rate.retryAfter) },
       );
+    }
+
+    const human = await verifyHuman((body as Record<string, unknown>).humanToken, ip, ipKey, deps);
+    if (!human.ok) {
+      if (human.reason === "unreachable") {
+        // 200 like the relay health check: an expected state the page shows a card for.
+        return json({ code: "unavailable", error: "Sofia isn't available right now. Leave your details and Jay will reach out." });
+      }
+      return json({ code: "bot_check", error: "Not allowed." }, 403);
     }
 
     const contacted = await alreadyContacted(lead, deps);

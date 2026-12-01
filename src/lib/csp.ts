@@ -8,6 +8,8 @@ const PHONE_FLAGS = "https://purecatamphetamine.github.io/country-flag-icons/";
 // Cloudflare injects its Web Analytics beacon at the edge; the script's path is versioned
 // (/beacon.min.js/v…), so the host is allowed. It reports to this site's /cdn-cgi/rum ('self').
 const CLOUDFLARE_BEACON = "https://static.cloudflareinsights.com";
+// Cloudflare Turnstile, the bot check on the call form: its script, and the iframe it renders.
+const TURNSTILE = "https://challenges.cloudflare.com";
 
 // The Nova call socket's origin, from SOFIA_RELAY_URL (e.g. wss://host/call → wss://host).
 function relayOrigin(relayUrl: string | undefined): string {
@@ -21,12 +23,13 @@ function relayOrigin(relayUrl: string | undefined): string {
 export function contentSecurityPolicy({ relayUrl, dev = false }: { relayUrl?: string; dev?: boolean }): string {
   const directives: Record<string, string[]> = {
     "default-src": ["'self'"],
-    "script-src": ["'self'", "'unsafe-inline'", CLOUDFLARE_BEACON, ...(dev ? ["'unsafe-eval'"] : [])],
+    "script-src": ["'self'", "'unsafe-inline'", CLOUDFLARE_BEACON, TURNSTILE, ...(dev ? ["'unsafe-eval'"] : [])],
     "style-src": ["'self'", "'unsafe-inline'"],
     "img-src": ["'self'", "data:", "blob:", R2, PHONE_FLAGS],
     "media-src": ["'self'", "blob:", R2],
     "font-src": ["'self'"],
     "connect-src": ["'self'", relayOrigin(relayUrl)],
+    "frame-src": [TURNSTILE],
     "worker-src": ["'self'"],
     "object-src": ["'none'"],
     "base-uri": ["'self'"],
