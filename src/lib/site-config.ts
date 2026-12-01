@@ -4,7 +4,7 @@ export const siteConfig = {
   jobTitle: "AI, Web & Systems Builder",
   title: "Jay Consejo | AI, Web Apps & Systems Builder",
   description:
-    "Jay Consejo builds internal tools, finance and ops systems, and AI products for small companies. 3 client systems in production, 3 products shipped. Based in Manila, working with teams in the US and the Philippines.",
+    "Jay Consejo builds internal tools, finance and ops systems, and AI products for small companies. 3 client systems in production. Based in Manila, working with teams in the US and the Philippines.",
   url: "https://jayconsejo.com",
   /** The one public contact address, used everywhere on the site. */
   email: "hello@jayconsejo.com",
@@ -14,8 +14,6 @@ export const siteConfig = {
   /** Single source for every headline number on the site. */
   stats: {
     clientSystems: 3,
-    products: 3,
-    agents: 18,
   },
   keywords: [
     "ai integration for business",

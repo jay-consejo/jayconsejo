@@ -1,5 +1,5 @@
 import { Hero } from "@/components/sections/hero";
-import { Process } from "@/components/sections/process";
+import { HowIShip } from "@/components/sections/how-i-ship";
 import { About } from "@/components/sections/about";
 import { Contact } from "@/components/sections/contact";
 import { ContactEmail } from "@/components/sections/contact-email";
@@ -33,7 +33,7 @@ export default function Home() {
           <ProductList />
         </div>
       </section>
-      <Process />
+      <HowIShip />
       <About />
       {SOFIA_ONLINE ? <Contact /> : <ContactEmail />}
     </>

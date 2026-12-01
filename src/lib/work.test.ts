@@ -15,16 +15,23 @@ describe("headline numbers", () => {
 
   it("match the hard-coded copy that repeats them", () => {
     assert.match(siteConfig.description, new RegExp(`\\b${n} client systems in production\\b`));
-    const processCopy = readFileSync(new URL("../components/sections/process.tsx", import.meta.url), "utf8");
-    assert.match(processCopy, new RegExp(`\\b${WORDS[n]} client systems shipped\\b`));
+    const homeCopy = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
+    assert.match(homeCopy, new RegExp(`\\b${WORDS[n][0].toUpperCase()}${WORDS[n].slice(1)} Client Systems\\b`));
   });
 });
 
-describe("product count", () => {
-  it("counts the shipped products, and the description repeats it", () => {
-    const shipped = productWork.filter((w) => w.status === "shipped").length;
-    assert.equal(siteConfig.stats.products, shipped);
-    assert.match(siteConfig.description, new RegExp(`\\b${shipped} products shipped\\b`));
+describe("products", () => {
+  it("list only work that is live or being built (paused work stays off the site)", () => {
+    assert.ok(productWork.length > 0);
+    for (const p of productWork) {
+      assert.ok(["shipped", "live-alpha", "in-development"].includes(p.status), `${p.slug}: ${p.status}`);
+    }
+  });
+
+  it("don't claim a product count anywhere it could go stale", () => {
+    assert.doesNotMatch(siteConfig.description, /\bproducts? (shipped|live)\b/);
+    const og = readFileSync(new URL("../app/opengraph-image.tsx", import.meta.url), "utf8");
+    assert.doesNotMatch(og, /products? (shipped|live)/);
   });
 });
 

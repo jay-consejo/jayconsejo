@@ -7,13 +7,13 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpengraphImage() {
-  const { clientSystems, products } = siteConfig.stats;
+  const { clientSystems } = siteConfig.stats;
   return new ImageResponse(
     (
       <OgFrame
         label={siteConfig.name}
         headline="I build the systems small companies run on."
-        footer={`jayconsejo.com   ${clientSystems} client systems in production, ${products} products shipped`}
+        footer={`jayconsejo.com   ${clientSystems} client systems in production`}
       />
     ),
     { ...size },

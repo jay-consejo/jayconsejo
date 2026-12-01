@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Mail, Mic } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { SOFIA_ONLINE } from "@/lib/sofia-switch";
 import { faq, included, sampleSites, steps, WEBSITES_EMAIL, websitesMailto } from "@/lib/websites";
@@ -35,6 +35,23 @@ const mailto = websitesMailto();
 const h2 = "font-wide text-3xl leading-tight font-light tracking-tight text-foreground sm:text-4xl";
 const primaryCta =
   "inline-flex h-12 items-center justify-center gap-2 rounded-sm bg-primary px-6 text-base font-semibold text-primary-foreground transition-colors hover:bg-accent-light";
+const secondaryCta =
+  "inline-flex h-12 items-center justify-center gap-2 rounded-sm border border-border px-6 text-base font-semibold text-foreground transition-colors hover:border-accent-gold";
+
+/** Sofia takes the first conversation (she knows this offer and quotes no prices); email stays one click away. */
+function MainCta({ className = "" }: { className?: string }) {
+  return SOFIA_ONLINE ? (
+    <Link href="/#contact" className={`${primaryCta} ${className}`}>
+      <Mic className="size-5" aria-hidden />
+      Talk to Sofia
+    </Link>
+  ) : (
+    <a href={mailto} className={`${primaryCta} ${className}`}>
+      <Mail className="size-5" aria-hidden />
+      Email Jay
+    </a>
+  );
+}
 
 export default function WebsitesPage() {
   return (
@@ -55,19 +72,23 @@ export default function WebsitesPage() {
             {siteConfig.name}, who builds software systems for growing businesses, so the basics are done right.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-            <a href={mailto} className={primaryCta}>
-              <Mail className="size-5" aria-hidden />
-              Email Jay
-            </a>
-            <a
-              href="#samples"
-              className="inline-flex h-12 items-center justify-center rounded-sm border border-border px-6 text-base font-semibold text-foreground transition-colors hover:border-accent-gold"
-            >
+            <MainCta />
+            <a href="#samples" className={secondaryCta}>
               See Sample Sites
             </a>
           </div>
           <p className="mt-5 text-sm text-text-secondary">
-            Email your business name and what you need. I reply within 24 hours.
+            {SOFIA_ONLINE ? (
+              <>
+                Sofia, my AI receptionist, takes your details by voice and books a call with me. Rather write?{" "}
+                <a href={mailto} className="font-medium text-accent-text underline-offset-3 hover:underline">
+                  Email me
+                </a>
+                .
+              </>
+            ) : (
+              "Email your business name and what you need. I reply within 24 hours."
+            )}
           </p>
         </div>
       </section>
@@ -187,22 +208,20 @@ export default function WebsitesPage() {
             Tell Me About Your Business
           </h2>
           <p className="mx-auto mt-4 max-w-md text-text-secondary">
-            Your business name, what you do and where. I&apos;ll reply within 24 hours about a free preview and a quote that fits.
+            {SOFIA_ONLINE
+              ? "Tell Sofia your business name, what you do and where, and she books a call with me about a free preview and a quote that fits. Rather write? I reply within 24 hours."
+              : "Your business name, what you do and where. I'll reply within 24 hours about a free preview and a quote that fits."}
           </p>
-          <a href={mailto} className={`${primaryCta} mt-8 w-full max-w-xs`}>
-            <Mail className="size-5" aria-hidden />
-            Email Jay
-          </a>
+          <div className="mt-8 flex flex-col items-center gap-3">
+            <MainCta className="w-full max-w-xs" />
+            {SOFIA_ONLINE && (
+              <a href={mailto} className={`${secondaryCta} w-full max-w-xs`}>
+                <Mail className="size-5" aria-hidden />
+                Email Jay
+              </a>
+            )}
+          </div>
           <p className="mt-4 text-sm break-all text-text-secondary">{WEBSITES_EMAIL}</p>
-          {SOFIA_ONLINE && (
-            <p className="mt-6 text-sm text-text-secondary">
-              Rather talk?{" "}
-              <Link href="/#contact" className="font-medium text-accent-text underline-offset-3 hover:underline">
-                Sofia, my AI receptionist
-              </Link>{" "}
-              can take your details by voice.
-            </p>
-          )}
         </div>
       </section>
     </>

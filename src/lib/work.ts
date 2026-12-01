@@ -1,5 +1,3 @@
-const R2 = "https://pub-f0ac1ec148884b718fc28632174966a4.r2.dev";
-
 export type CaseMedia =
   /** `poster` is a frame from the video itself, shown until it plays (and when it can't). */
   | { kind: "video"; src: string; poster: string; alt: string }
@@ -7,7 +5,9 @@ export type CaseMedia =
   | { kind: "image"; src: string; alt: string }
   /** No public demo yet: the row shows the name on a plain sheet. */
   | { kind: "none"; label: string }
-  | { kind: "svg"; diagram: "pricing" | "finance" | "embedded"; alt: string };
+  | { kind: "svg"; diagram: "pricing" | "finance" | "embedded"; alt: string }
+  /** A product drawing that isn't a client case figure. */
+  | { kind: "drawing"; drawing: "omega"; alt: string };
 
 export type CaseStudy = {
   slug: string;
@@ -17,7 +17,7 @@ export type CaseStudy = {
   oneLiner: string;
   stack: string[];
   span: { from: string; to?: string };
-  status: "active" | "shipped" | "in-flight" | "handed-over";
+  status: "active" | "shipped" | "live-alpha" | "in-development" | "handed-over";
   /** Client cases only: none | verbal | written. Products are Jay's own. */
   consent?: "none" | "verbal" | "written";
   published: boolean;
@@ -41,7 +41,8 @@ export type CaseStudy = {
 export const STATUS_LABEL: Record<CaseStudy["status"], string> = {
   active: "Active Engagement",
   shipped: "Shipped",
-  "in-flight": "In Flight",
+  "live-alpha": "Live Alpha",
+  "in-development": "In Development",
   "handed-over": "Handed Over",
 };
 
@@ -53,8 +54,8 @@ export const work: CaseStudy[] = [
     title: "Resale Pricing Engine",
     oneLiner:
       "Internal pricing tool for a pre-loved resale retailer. Staff upload an item and photos; the system pulls comparable listings, grades condition from the images, and recommends a peso price. Review, approval, batch runs and cost tracking are built in.",
-    stack: ["Next.js 15", "Cloudflare Workers", "D1 + Drizzle", "R2", "Playwright"],
-    span: { from: "2026-07", to: "2026-09" },
+    stack: ["Next.js 16", "Cloudflare Workers", "D1 + Drizzle", "R2", "Playwright"],
+    span: { from: "2026-07", to: "2026-10" },
     status: "handed-over",
     consent: "written",
     published: true,
@@ -69,7 +70,7 @@ export const work: CaseStudy[] = [
       alt: "Flow: item and photos, comparable listings, condition read, deterministic pricing engine, review, approval, export",
     },
     summary:
-      "A six-week build that turned pricing from a per-person judgment call into a repeatable, auditable workflow. By late October it held 1,423 items, 663 of them priced and signed off.",
+      "A six-week build that turned pricing from a per-person judgment call into a repeatable, auditable workflow. By December 2026 it held 1,479 items: 1,128 priced and 1,066 of them signed off.",
     sections: [
       {
         heading: "Context",
@@ -97,13 +98,13 @@ export const work: CaseStudy[] = [
         body: [
           "The codebase is layered (domain, ports, adapters, services, app), and the layering is machine-enforced: an ESLint boundary rule fails the build if a route imports a database module directly. Vendor SDKs live in adapters only, bound at a single composition root.",
           "Money is stored and computed as integer centavos. The pricing figures come from pure domain code, never from a language model; models only read photos. Fields marked private are excluded from export paths by construction, not filtered out afterwards.",
-          "Deployed to Cloudflare Workers through the OpenNext adapter, with D1 for data and private R2 buckets behind signed URLs for photos. One verify command runs boundary lint, typecheck, unit tests, and Playwright end-to-end before anything merges.",
+          "Deployed to Cloudflare Workers through the OpenNext adapter, with D1 for data and private R2 buckets behind signed URLs for photos. One verify command runs boundary lint, typecheck, unit tests, and Playwright end-to-end before anything merges; by October the suite held 1,802 unit tests.",
         ],
       },
     ],
     outcomes: [
       { label: "Build Time", value: "6 weeks" },
-      { label: "Items Priced and Signed Off", value: "663" },
+      { label: "Items Priced and Signed Off", value: "1,066" },
       { label: "AI Cost per Item", value: "7¢" },
       { label: "Floats in Money Math", value: "0" },
     ],
@@ -179,7 +180,7 @@ export const work: CaseStudy[] = [
         heading: "From Sheets to a Web App",
         body: [
           "Once the rules were proven in Sheets, I moved the books into a web app built for the team: orders, courier cash remittances, cash, inventory and the double-entry ledger in one place, with module access set per person, two-factor sign-in and a 49-article help centre.",
-          "Seven months of books, May to November 2026, were replayed from the Sheets into the app in one transaction. The trial balance nets to 0.00 at every month end, and each remaining difference from the Sheets is named and accepted. Orders went live in the app on November 27, and from December 1 the team stopped using Sheets for money work. A test checks that no customer data is written to the server logs.",
+          "Seven months of books, May to November 2026, were replayed from the Sheets into the app in one transaction. The trial balance nets to 0.00 at every month end, and each remaining difference from the Sheets is named and accepted. Orders went live in the app on November 27, and from December 1 the team stopped using Sheets for money work. A test checks that no customer data is written to the server logs. The app went out in 50 tagged releases in its first two weeks, each in an agreed window after a backup, so any one of them can be undone.",
         ],
       },
     ],
@@ -293,58 +294,35 @@ export const work: CaseStudy[] = [
     ],
   },
   {
-    slug: "murmura-studio",
-    kind: "product",
-    tag: "AI Video Production",
-    title: "Murmura Studio",
-    oneLiner:
-      "AI video production for YouTube. Automates research, scripting, voiceover, rendering, publishing.",
-    stack: ["Next.js 16", "AI SDK", "Anthropic", "Remotion", "ElevenLabs"],
-    span: { from: "2026-02" },
-    status: "shipped",
-    published: false,
-    media: { kind: "video", src: `${R2}/murmura-ad-final.mp4`, poster: "/work/posters/murmura.webp", alt: "Murmura Studio showreel" },
-  },
-  {
-    slug: "daily-decoded",
-    kind: "product",
-    tag: "AI News Brief",
-    title: "Daily Decoded",
-    url: "https://dailydecoded.news",
-    oneLiner:
-      "A daily news brief. It scans 20+ trusted sources and sends 10 stories, each with why it matters to you, at the time you pick. A cascade from Gemini to Vertex, Groq and Claude keeps the cost low.",
-    stack: ["Python", "FastAPI", "Supabase", "Multi-LLM", "SendGrid"],
-    span: { from: "2026-01" },
-    status: "shipped",
-    published: false,
-    media: { kind: "video", src: `${R2}/ddn-ad-final.mp4`, poster: "/work/posters/decoded-daily-news.webp", alt: "Daily Decoded showreel" },
-  },
-  {
     slug: "sanaioke",
     kind: "product",
     tag: "Party Karaoke",
     title: "sanaioke",
     url: "https://sanaioke.com",
     oneLiner:
-      "Party karaoke with nothing to download. Guests scan a code and queue songs from their own phones, even while someone is singing, every song ends with a score, and a host cheers each singer on.",
+      "Party karaoke with nothing to download. Guests scan a code and queue songs from their own phones, even while someone is singing, every song ends with a score, and a host cheers each singer on. Live in alpha since November 2026.",
     stack: ["Next.js", "Cloudflare Workers", "Supabase Realtime", "Better Auth", "YouTube Player"],
     span: { from: "2026-10" },
-    status: "shipped",
+    status: "live-alpha",
     published: false,
-    media: { kind: "image", src: "/work/posters/sanaioke.webp", alt: "The sanaioke wordmark: Pila na. Kanta na! Party karaoke with nothing to download." },
+    media: { kind: "image", src: "/work/posters/sanaioke-wordmark.webp", alt: "The sanaioke wordmark: Pila na. Kanta na! Party karaoke with nothing to download." },
   },
   {
-    slug: "athena",
+    slug: "project-omega",
     kind: "product",
-    tag: "Autonomous Dev Substrate",
-    title: "ATHENA",
+    tag: "Governed AI Agents",
+    title: "Project Omega",
     oneLiner:
-      "A self-hosted team of 18 AI agents in 3 groups. For each sprint ticket a planner, a coder and a reviewer take turns, and the result is a pull request.",
-    stack: ["Codex GPT-5.5", "DeepSeek", "Claude Opus", "Ollama", "18 Agents"],
-    span: { from: "2026-04" },
-    status: "in-flight",
+      "A platform where AI agents do business work, like outreach drafts and website builds, under rules the owner signs. Every action is checked against a written policy, spending has fuses that stop a run at 1.75 times its expected cost, an agent earns more freedom only after 60 checked decisions, and every action lands in a log that can't be edited. No agent sets its own permissions. Over 6,900 automated tests check the rules.",
+    stack: ["Next.js 16", "PostgreSQL", "Sandboxed Containers", "Signed Policies"],
+    span: { from: "2026-10" },
+    status: "in-development",
     published: false,
-    media: { kind: "none", label: "ATHENA" },
+    media: {
+      kind: "drawing",
+      drawing: "omega",
+      alt: "Flow: the owner signs the rules; an agent asks, a policy check and a budget fuse decide, then it acts and the action is logged",
+    },
   },
 ];
 
