@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Weekly, so a new advisory against a dependency shows up even in a week with no pushes.
+    - cron: "17 1 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, types, tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # The build reads this for the Content-Security-Policy; a placeholder is enough to build.
+      SOFIA_RELAY_URL: wss://relay.invalid/call
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Client-name check
+        # The list of private names is a repository secret, never a tracked file.
+        # It runs before any package is installed and the list is deleted in the same step,
+        # so no third-party code ever runs while the names are on disk.
+        # On pull requests from forks the secret is absent and the check can't run, so it fails closed.
+        env:
+          DISCLOSURE_DENYLIST: ${{ secrets.DISCLOSURE_DENYLIST }}
+        run: |
+          if [ -z "$DISCLOSURE_DENYLIST" ]; then
+            echo "DISCLOSURE_DENYLIST secret is not set" >&2
+            exit 1
+          fi
+          mkdir -p local
+          trap 'rm -f local/disclosure-denylist.txt' EXIT
+          printf '%s\n' "$DISCLOSURE_DENYLIST" > local/disclosure-denylist.txt
+          if ! grep -qvE '^[[:space:]]*(#|$)' local/disclosure-denylist.txt; then
+            echo "DISCLOSURE_DENYLIST secret has no names in it" >&2
+            exit 1
+          fi
+          node scripts/check-disclosure.mjs
+
+      - name: Install
+        # No install scripts: nothing this build needs runs one.
+        run: npm ci --ignore-scripts
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Dependency audit (high and critical)
+        run: npm audit --audit-level=high --omit=dev
+
+      - name: Production build
+        run: npx next build

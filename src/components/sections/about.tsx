@@ -1,14 +1,28 @@
 import Image from "next/image";
 import { SectionHeading } from "@/components/section-heading";
-import { siteConfig } from "@/lib/site-config";
 
 const R2 = "https://pub-f0ac1ec148884b718fc28632174966a4.r2.dev";
 
 const capabilities = [
   { group: "Systems", items: "Next.js, React, TypeScript, Python, FastAPI, tRPC" },
-  { group: "AI & Voice", items: "Anthropic, Vercel AI SDK, Amazon Nova Sonic, multi-model cascades" },
+  {
+    group: "AI & Voice",
+    items: "Anthropic, Vercel AI SDK, Amazon Nova Sonic, multi-model cascades, governed agents with spend caps",
+  },
+  {
+    group: "AI Video",
+    items:
+      "Script-to-publish video pipelines, AI voiceover, image-to-video, custom character models, Remotion, YouTube analytics",
+  },
+  {
+    group: "Data Pipelines",
+    items: "News collection from 20+ sources, summaries across several models, scheduled jobs on Google Cloud Run",
+  },
   { group: "Finance & Ops", items: "Google Sheets and Apps Script, Shopify APIs, double-entry books" },
-  { group: "Infrastructure", items: "Cloudflare Workers, D1 and R2, Vercel, Railway, Supabase, PostgreSQL, Playwright" },
+  {
+    group: "Infrastructure",
+    items: "Cloudflare Workers, D1 and R2, Vercel, Railway, Supabase, PostgreSQL, Playwright, Docker",
+  },
 ];
 
 export function About() {
@@ -36,8 +50,7 @@ export function About() {
               sense.
             </p>
             <p>
-              I work alone, with {siteConfig.stats.agents} AI agents doing the checking and the grunt work. You talk to
-              me, and the person you talk to writes the code.
+              I work alone, with AI agents doing the checking and the grunt work. You talk to me, and the person you talk to writes the code.
             </p>
           </div>
 

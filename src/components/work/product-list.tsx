@@ -1,8 +1,9 @@
 import Image from "next/image";
 import { ProductVideo } from "@/components/work/product-video";
-import { productWork } from "@/lib/work";
+import { OmegaDrawing } from "@/components/work/case-diagram";
+import { STATUS_LABEL, productWork } from "@/lib/work";
 
-/** Jay's own products: a short reel (plays only when asked) beside a plain description. */
+/** Jay's own products, each with where it stands today, beside a plain description. */
 export function ProductList() {
   return (
     <ul className="mt-10 divide-y divide-border border-y border-border">
@@ -17,6 +18,12 @@ export function ProductList() {
               <div className="overflow-hidden rounded-sm border border-border">
                 <Image src={p.media.src} alt={p.media.alt} width={960} height={540} sizes="(min-width: 768px) 400px, 100vw" className="aspect-video w-full object-cover" />
               </div>
+            ) : p.media.kind === "drawing" ? (
+              <div className="overflow-hidden rounded-sm border border-border" role="img" aria-label={p.media.alt}>
+                <div aria-hidden>
+                  <OmegaDrawing />
+                </div>
+              </div>
             ) : (
               <div aria-hidden className="font-wide grid aspect-video place-items-center rounded-sm border border-border bg-card text-2xl font-light text-text-secondary">
                 {p.media.kind === "none" ? p.media.label : p.title}
@@ -24,6 +31,7 @@ export function ProductList() {
             )}
           </div>
           <div className="md:col-span-7 lg:col-span-8">
+            <div className="flex flex-wrap items-center gap-3">
             <h3 className="text-xl font-semibold text-foreground">
               {p.url ? (
                 <a
@@ -39,6 +47,14 @@ export function ProductList() {
                 p.title
               )}
             </h3>
+            <span
+              className={`font-narrow rounded-sm border px-2 py-0.5 text-sm ${
+                p.status === "live-alpha" ? "border-accent-gold text-accent-text" : "border-border text-text-secondary"
+              }`}
+            >
+              {STATUS_LABEL[p.status]}
+            </span>
+            </div>
             <p className="font-narrow mt-1 text-sm text-text-secondary">{p.tag}</p>
             <p className="mt-3 max-w-prose leading-relaxed text-text-secondary">{p.oneLiner}</p>
             <p className="font-narrow mt-3 text-sm text-text-secondary">Built with {p.stack.join(", ")}</p>
