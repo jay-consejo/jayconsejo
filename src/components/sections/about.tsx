@@ -7,7 +7,7 @@ const capabilities = [
   { group: "Systems", items: "Next.js, React, TypeScript, Python, FastAPI, tRPC" },
   {
     group: "AI & Voice",
-    items: "Anthropic, Vercel AI SDK, Amazon Nova Sonic, multi-model cascades, governed agents with spend caps",
+    items: "Anthropic, Vercel AI SDK, Amazon Nova Sonic, automatic fallback between AI models, governed agents with spend caps",
   },
   {
     group: "AI Video",
