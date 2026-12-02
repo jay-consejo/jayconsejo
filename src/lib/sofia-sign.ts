@@ -23,7 +23,8 @@ export type SignDeps = {
   online?: boolean;
 };
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** No leading = + - @: the lead lands in Google Sheets, which reads those as a formula. */
+const EMAIL_REGEX = /^[^\s@=+\-][^\s@]*@[^\s@]+\.[^\s@]+$/;
 const CONTROL_CHARS = /\p{Cc}/u;
 const MAX_NAME_LENGTH = 80;
 const MAX_EMAIL_LENGTH = 254;

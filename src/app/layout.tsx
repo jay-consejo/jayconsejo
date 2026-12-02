@@ -7,6 +7,7 @@ import { SofiaStateProvider } from "@/components/sofia-state";
 import { SOFIA_ONLINE } from "@/lib/sofia-switch";
 import { ThemeProvider } from "@/components/theme-provider";
 import { siteConfig } from "@/lib/site-config";
+import { jsonLd } from "@/lib/json-ld";
 import "./globals.css";
 
 // Archivo carries all text; its width axis sets headings wide and small print narrow.
@@ -133,17 +134,17 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(personSchema) }}
         />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(professionalServiceSchema),
+            __html: jsonLd(professionalServiceSchema),
           }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(websiteSchema) }}
         />
         <ThemeProvider
           attribute="class"

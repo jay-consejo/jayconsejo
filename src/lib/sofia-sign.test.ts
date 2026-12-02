@@ -176,6 +176,15 @@ describe("sofia sign", () => {
     assert.equal((await handle(request({ ...FORM, whatsapp: "123" }))).status, 400);
   });
 
+  it("refuses an email that a spreadsheet would read as a formula", async () => {
+    const { handle } = setup();
+    for (const email of ["=cmd@example.com", "+sum@example.com", "-1@example.com", "@x@example.com"]) {
+      const res = await handle(request({ ...FORM, email }));
+      assert.equal(res.status, 400, email);
+      assert.equal((await res.json()).error, "Please enter a valid email.");
+    }
+  });
+
   it("caps the name at 80 and the email at 254 characters", async () => {
     const at = (n: number) => "a".repeat(n - "@example.com".length) + "@example.com";
     const cases: [Record<string, string>, number, string?][] = [
