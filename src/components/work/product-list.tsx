@@ -38,7 +38,7 @@ export function ProductList() {
                   href={p.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline decoration-border underline-offset-4 transition-colors hover:decoration-accent-gold"
+                  className="inline-flex min-h-11 items-center underline decoration-border underline-offset-4 transition-colors hover:decoration-accent-gold"
                 >
                   {p.title}
                   <span className="sr-only"> (opens in a new tab)</span>

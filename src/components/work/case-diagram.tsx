@@ -423,10 +423,12 @@ function EmbeddedTall() {
 }
 
 /** Project Omega's governance loop, sized for a 16:9 product tile. Static: no selectable parts. */
-export function OmegaDrawing() {
+const OMEGA_TITLE = "Every Action, Checked";
+
+function OmegaWide() {
   const m = "arrow-omega";
   return (
-    <Frame marker={m} title="Every Action, Checked" w={480} h={270}>
+    <Frame marker={m} title={OMEGA_TITLE} w={480} h={270}>
       <Box x={130} y={44} w={116} h={40} fs={12} label="Owner Signs Rules" />
       <Box x={24} y={122} w={96} h={48} label="Agent Asks" />
       <Box x={140} y={122} w={96} h={48} label="Policy Check" accent />
@@ -439,6 +441,40 @@ export function OmegaDrawing() {
       <Arrow marker={m} d="M352 146 H370" />
       <Arrow marker={m} d="M414 170 V202" />
     </Frame>
+  );
+}
+
+/** The same flow stacked, so its labels stay readable in a phone-width column. */
+function OmegaTall() {
+  const m = "arrow-omega-t";
+  return (
+    <Frame marker={m} title={OMEGA_TITLE} w={320} h={356}>
+      <Box x={30} y={46} w={176} h={44} label="Agent Asks" />
+      <Arrow marker={m} d="M118 90 V106" />
+      <Box x={30} y={108} w={176} h={44} label="Policy Check" accent />
+      <Box x={222} y={108} w={68} h={44} label="Owner" sub="signs rules" />
+      <Arrow marker={m} d="M222 130 H208" />
+      <Arrow marker={m} d="M118 152 V168" />
+      <Box x={30} y={170} w={176} h={44} label="Budget Fuse" sub="stops at 1.75×" />
+      <Arrow marker={m} d="M118 214 V230" />
+      <Box x={30} y={232} w={176} h={44} label="Act" />
+      <Arrow marker={m} d="M118 276 V292" />
+      <Box x={30} y={294} w={176} h={44} label="Action Ledger" />
+    </Frame>
+  );
+}
+
+/** Project Omega's drawing: stacked below `sm`, landscape from `sm` up (like CaseFigure). */
+export function OmegaDrawing() {
+  return (
+    <>
+      <div className="sm:hidden">
+        <OmegaTall />
+      </div>
+      <div className="max-sm:hidden">
+        <OmegaWide />
+      </div>
+    </>
   );
 }
 

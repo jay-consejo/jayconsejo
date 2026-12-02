@@ -90,7 +90,7 @@ export function titleCaseErrors(text: string): string[] {
   return words.filter((raw, i) => {
     const w = raw.replace(/^[("'‘“]+|[)"'’”,.:;!?]+$/g, "");
     if (!/[a-z]/i.test(w) || /\d/.test(w) || BRAND_SPELLINGS.has(w)) return false;
-    if (/[A-Z]/.test(w.slice(1))) return false; // acronyms and brand spellings: LLM, D1, iPhone, ATHENA
+    if (/[A-Z]/.test(w.slice(1))) return false; // acronyms and brand spellings: LLM, D1, iPhone, PDFs
     const edge = i === 0 || i === words.length - 1 || /:$/.test(words[i - 1] ?? "");
     const lower = w.toLowerCase();
     if (MINOR.has(lower) && !edge) return w !== lower;
