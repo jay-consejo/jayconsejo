@@ -425,21 +425,22 @@ function EmbeddedTall() {
 /** Project Omega's governance loop, sized for a 16:9 product tile. Static: no selectable parts. */
 const OMEGA_TITLE = "Every Action, Checked";
 
+/** Sized near 1:1 for the product column (~280–360 px wide), so labels stay ~12 px. */
 function OmegaWide() {
   const m = "arrow-omega";
   return (
-    <Frame marker={m} title={OMEGA_TITLE} w={480} h={270}>
-      <Box x={130} y={44} w={116} h={40} fs={12} label="Owner Signs Rules" />
-      <Box x={24} y={122} w={96} h={48} label="Agent Asks" />
-      <Box x={140} y={122} w={96} h={48} label="Policy Check" accent />
-      <Box x={256} y={122} w={96} h={48} label="Budget Fuse" sub="stops at 1.75×" />
-      <Box x={372} y={122} w={84} h={48} label="Act" />
-      <Box x={356} y={204} w={116} h={40} fs={12} label="Action Ledger" />
-      <Arrow marker={m} d="M188 84 V120" />
-      <Arrow marker={m} d="M120 146 H138" />
-      <Arrow marker={m} d="M236 146 H254" />
-      <Arrow marker={m} d="M352 146 H370" />
-      <Arrow marker={m} d="M414 170 V202" />
+    <Frame marker={m} title={OMEGA_TITLE} w={360} h={236}>
+      <Box x={124} y={44} w={132} h={40} label="Owner Signs Rules" />
+      <Box x={16} y={110} w={104} h={44} label="Agent Asks" />
+      <Box x={140} y={110} w={100} h={44} label="Policy Check" accent />
+      <Box x={260} y={110} w={88} h={44} label="Budget Fuse" sub="stops at 1.75×" />
+      <Box x={260} y={180} w={88} h={40} label="Act" />
+      <Box x={112} y={180} w={128} h={40} label="Action Ledger" />
+      <Arrow marker={m} d="M190 84 V108" />
+      <Arrow marker={m} d="M120 132 H138" />
+      <Arrow marker={m} d="M240 132 H258" />
+      <Arrow marker={m} d="M304 154 V178" />
+      <Arrow marker={m} d="M260 200 H242" />
     </Frame>
   );
 }

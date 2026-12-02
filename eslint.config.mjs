@@ -12,8 +12,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Local-only dirs (worktrees, tracking, proposals) — never lint targets.
-    ".claude/**",
+    // Local-only dirs (tracking, proposals) — never lint targets.
     "local/**",
     "design-proposals/**",
   ]),

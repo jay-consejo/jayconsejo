@@ -9,6 +9,7 @@ import { CaseRail } from "@/components/work/case-rail";
 import { ScrollEffects } from "@/components/work/scroll-effects";
 import { clientWork, getCase, publishedWork, toId } from "@/lib/work";
 import { siteConfig } from "@/lib/site-config";
+import { jsonLd } from "@/lib/json-ld";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -56,7 +57,7 @@ export default async function CasePage({ params }: Props) {
     <article className="px-6 pt-32 pb-24 md:pb-32">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(schema) }}
       />
       <ScrollEffects />
 

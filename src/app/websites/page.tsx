@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check, Mail, Mic } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
+import { jsonLd } from "@/lib/json-ld";
 import { SOFIA_ONLINE } from "@/lib/sofia-switch";
 import { faq, included, sampleSites, steps, WEBSITES_EMAIL, websitesMailto } from "@/lib/websites";
 
@@ -58,7 +59,7 @@ export default function WebsitesPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(schema) }}
       />
 
       <section className="px-6 pt-32 pb-16 md:pt-40 md:pb-24">
