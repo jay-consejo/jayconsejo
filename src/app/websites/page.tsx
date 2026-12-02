@@ -173,8 +173,13 @@ export default function WebsitesPage() {
           <ol className="mt-12 grid gap-6 md:grid-cols-3">
             {steps.map((step, i) => (
               <li key={step.title} className="rounded-sm border border-border bg-card p-7">
-                <span className="font-narrow text-sm text-accent-text">Step {i + 1}</span>
-                <h3 className="mt-3 text-xl font-semibold text-foreground">{step.title}</h3>
+                <h3 className="text-xl font-semibold text-foreground">
+                  <span className="font-narrow mr-2.5 inline-flex size-7 items-center justify-center rounded-sm border border-accent-gold align-[0.1em] text-sm font-normal text-accent-text">
+                    {i + 1}
+                    <span className="sr-only">.</span>
+                  </span>
+                  {step.title}
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-text-secondary">{step.body}</p>
               </li>
             ))}

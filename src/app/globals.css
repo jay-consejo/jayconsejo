@@ -403,10 +403,17 @@
   stroke: var(--figure);
   stroke-width: 2;
 }
+.drawing [data-note] .selected-mark {
+  display: none;
+}
+/* Selected reads apart from the gold-edged emphasised parts: a stronger fill and a corner notch. */
 .drawing [data-note][aria-pressed="true"] rect {
-  fill: var(--accent-dim);
+  fill: color-mix(in oklab, var(--accent-gold) 26%, var(--card));
   stroke: var(--figure);
   stroke-width: 2.5;
+}
+.drawing [data-note][aria-pressed="true"] .selected-mark {
+  display: inline;
 }
 .toc-link::before {
   content: "";

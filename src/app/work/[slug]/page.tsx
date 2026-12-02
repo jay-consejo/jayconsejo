@@ -154,7 +154,7 @@ export default async function CasePage({ params }: Props) {
             </div>
           </div>
 
-          <CaseRail item={item} />
+          <CaseRail item={item} hasDrawing={item.media.kind === "svg" && sheet > 0} />
         </div>
       </div>
     </article>

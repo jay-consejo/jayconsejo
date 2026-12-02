@@ -45,10 +45,12 @@ export function HowIShip() {
               key={s.title}
               className="border-b border-border p-5 last:border-b-0 sm:odd:border-r sm:nth-last-2:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0"
             >
-              <span aria-hidden className="font-narrow text-sm text-accent-text">
-                {i + 1}
-              </span>
-              <h3 className="mt-1 text-lg font-semibold text-foreground">{s.title}</h3>
+              <h3 className="text-lg font-semibold text-foreground">
+                <span aria-hidden className="font-narrow mr-2.5 inline-flex size-7 items-center justify-center rounded-sm border border-accent-gold align-[0.1em] text-sm font-normal text-accent-text">
+                  {i + 1}
+                </span>
+                {s.title}
+              </h3>
               <p className="mt-2 text-sm leading-relaxed text-text-secondary">{s.body}</p>
               <p className="mt-4 border-t border-dashed border-border pt-3 text-sm leading-snug text-foreground">
                 <span className="font-narrow block text-accent-text">Gate</span>

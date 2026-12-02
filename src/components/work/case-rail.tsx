@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BOOK_CALL_LINE } from "@/lib/sofia-switch";
-import { formatSpan, toId, type CaseStudy } from "@/lib/work";
+import { glanceFor } from "@/lib/drawings";
+import { toId, type CaseStudy } from "@/lib/work";
 
 function Card({
   title,
@@ -19,13 +20,13 @@ function Card({
   );
 }
 
-export function CaseRail({ item }: { item: CaseStudy }) {
+export function CaseRail({ item, hasDrawing }: { item: CaseStudy; hasDrawing: boolean }) {
   const toc = [
     ...(item.sections?.map((s) => s.heading) ?? []),
     ...(item.outcomes ? ["Engineering Outcomes"] : []),
     ...(item.notes ? ["Decision Notes"] : []),
   ];
-  const glance = item.outcomes?.slice(0, 2) ?? [];
+  const { outcomes: glance, facts } = glanceFor(item, hasDrawing);
 
   return (
     <aside className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
@@ -56,22 +57,16 @@ export function CaseRail({ item }: { item: CaseStudy }) {
             ))}
           </div>
         )}
-        <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-3.5 gap-y-1.5 text-sm">
-          {item.role && (
-            <>
-              <dt className="text-text-secondary">Role</dt>
-              <dd className="text-foreground">{item.role}</dd>
-            </>
-          )}
-          <dt className="text-text-secondary">Dates</dt>
-          <dd className="text-foreground">{formatSpan(item.span)}</dd>
-          {item.runsOn && (
-            <>
-              <dt className="text-text-secondary">Runs On</dt>
-              <dd className="text-foreground">{item.runsOn}</dd>
-            </>
-          )}
-        </dl>
+        {facts.length > 0 && (
+          <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-3.5 gap-y-1.5 text-sm">
+            {facts.map((f) => (
+              <div key={f.label} className="contents">
+                <dt className="text-text-secondary">{f.label}</dt>
+                <dd className="text-foreground">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </Card>
 
       <div className="rounded-sm border border-border bg-card p-5">
