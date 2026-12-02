@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import dynamic from "next/dynamic";
-import { CheckCircle2, Mail } from "lucide-react";
+import { CheckCircle2, ChevronDown, Mail } from "lucide-react";
 import parsePhoneNumberFromString from "libphonenumber-js";
 import PhoneInput, { type Country } from "react-phone-number-input";
 import "react-phone-number-input/style.css";
@@ -11,7 +11,7 @@ import { useSofiaState, type SofiaStatus } from "@/components/sofia-state";
 import { useSofiaCall } from "@/components/use-sofia-call";
 import { JAY_EMAIL } from "@/components/sections/contact-email";
 import { SectionHeading } from "@/components/section-heading";
-import type { CallState } from "@/lib/sofia-call-client";
+import type { CallState, LeadForm } from "@/lib/sofia-call-client";
 import { createHumanCheck, loadTurnstile, type HumanCheck } from "@/lib/turnstile";
 
 // Loaded on first use, so the call screen doesn't add to the homepage bundle.
@@ -36,10 +36,16 @@ const timelineSteps = [
   "Meeting With Jay",
 ];
 
-type Lead = { name: string; whatsapp: string; email: string };
-type FieldErrors = Partial<Record<keyof Lead, string>>;
+type Lead = LeadForm;
+type FieldErrors = Partial<Record<"name" | "whatsapp" | "email" | "company" | "website" | "industry" | "industryOther", string>>;
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** The same list the server accepts (D-060); "Other" asks for the visitor's own words. */
+const INDUSTRIES = ["E-commerce / online store", "Startup / SaaS", "Agency", "Local service business", "Finance / accounting"];
+const OTHER = "Other";
+
+const INPUT_CLASS =
+  "mt-2 flex h-12 w-full rounded-sm border border-input-line bg-background px-4 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus-visible:border-accent-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold/30 aria-[invalid=true]:border-destructive/70 aria-[invalid=true]:focus-visible:ring-destructive/30";
 
 type ValidationResult =
   | { ok: true; lead: Lead }
@@ -66,8 +72,30 @@ function validateLead(
       "Please enter a valid WhatsApp number.";
   }
 
+  const company = String(formData.get("company") ?? "").trim();
+  const website = String(formData.get("website") ?? "").trim();
+  const industry = String(formData.get("industry") ?? "");
+  const industryOther = String(formData.get("industryOther") ?? "").trim();
+  if (company.length < 2) errors.company = "Please enter your company name.";
+  if (website && (/\s/.test(website) || !website.includes("."))) {
+    errors.website = "Please enter a valid website, or leave it blank.";
+  }
+  if (!industry) errors.industry = "Please choose your industry.";
+  else if (industry === OTHER && industryOther.length < 2) errors.industryOther = "Please tell us your industry.";
+
   if (Object.keys(errors).length > 0) return { ok: false, errors };
-  return { ok: true, lead: { name, email, whatsapp: parsed!.number } };
+  return {
+    ok: true,
+    lead: {
+      name,
+      email,
+      whatsapp: parsed!.number,
+      company,
+      website,
+      industry,
+      ...(industry === OTHER ? { industryOther } : {}),
+    },
+  };
 }
 
 /** Public by design (it's in the page either way); unset means no bot check, e.g. local dev. */
@@ -92,6 +120,7 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
   const [serverMessage, setServerMessage] = useState<string | null>(null);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [whatsapp, setWhatsapp] = useState<string>(lead?.whatsapp ?? "");
+  const [industry, setIndustry] = useState<string>(lead?.industry ?? "");
   const call = useSofiaCall((s) => {
     if (s.phase === "refused") {
       if (s.status === 409) {
@@ -244,6 +273,122 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
                     </p>
                   )}
                 </div>
+              </div>
+              <div className="grid gap-5 md:grid-cols-2">
+                <div>
+                  <label htmlFor="company" className="text-sm font-medium text-foreground">
+                    Company
+                  </label>
+                  <input
+                    id="company"
+                    name="company"
+                    type="text"
+                    required
+                    minLength={2}
+                    maxLength={100}
+                    autoComplete="organization"
+                    defaultValue={lead?.company ?? ""}
+                    aria-invalid={errors.company ? true : undefined}
+                    aria-describedby={errors.company ? "company-error" : undefined}
+                    placeholder="e.g. Santos Bakery"
+                    className={INPUT_CLASS}
+                  />
+                  {errors.company && (
+                    <p id="company-error" className="mt-1.5 text-xs text-destructive">
+                      {errors.company}
+                    </p>
+                  )}
+                </div>
+                <div>
+                  <label htmlFor="website" className="text-sm font-medium text-foreground">
+                    Company Website <span className="font-normal text-text-secondary">(optional)</span>
+                  </label>
+                  <input
+                    id="website"
+                    name="website"
+                    type="text"
+                    inputMode="url"
+                    maxLength={200}
+                    autoComplete="url"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    defaultValue={lead?.website ?? ""}
+                    aria-invalid={errors.website ? true : undefined}
+                    aria-describedby={errors.website ? "website-error" : undefined}
+                    placeholder="santosbakery.com"
+                    className={INPUT_CLASS}
+                  />
+                  {errors.website && (
+                    <p id="website-error" className="mt-1.5 text-xs text-destructive">
+                      {errors.website}
+                    </p>
+                  )}
+                </div>
+              </div>
+              <div className="grid gap-5 md:grid-cols-2">
+                <div>
+                  <label htmlFor="industry" className="text-sm font-medium text-foreground">
+                    Industry
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="industry"
+                      name="industry"
+                      required
+                      value={industry}
+                      onChange={(e) => setIndustry(e.target.value)}
+                      aria-invalid={errors.industry ? true : undefined}
+                      aria-describedby={errors.industry ? "industry-error" : undefined}
+                      className={`${INPUT_CLASS} appearance-none pr-10 ${industry ? "" : "text-muted-foreground"}`}
+                    >
+                      <option value="" disabled>
+                        Choose one
+                      </option>
+                      {INDUSTRIES.map((label) => (
+                        <option key={label} value={label} className="text-foreground">
+                          {label}
+                        </option>
+                      ))}
+                      <option value={OTHER} className="text-foreground">
+                        Other
+                      </option>
+                    </select>
+                    <ChevronDown
+                      aria-hidden
+                      className="pointer-events-none absolute top-1/2 right-3 mt-1 size-4 -translate-y-1/2 text-text-secondary"
+                    />
+                  </div>
+                  {errors.industry && (
+                    <p id="industry-error" className="mt-1.5 text-xs text-destructive">
+                      {errors.industry}
+                    </p>
+                  )}
+                </div>
+                {industry === OTHER && (
+                  <div>
+                    <label htmlFor="industryOther" className="text-sm font-medium text-foreground">
+                      Your Industry
+                    </label>
+                    <input
+                      id="industryOther"
+                      name="industryOther"
+                      type="text"
+                      required
+                      minLength={2}
+                      maxLength={60}
+                      defaultValue={lead?.industryOther ?? ""}
+                      aria-invalid={errors.industryOther ? true : undefined}
+                      aria-describedby={errors.industryOther ? "industryOther-error" : undefined}
+                      placeholder="e.g. Dental clinic"
+                      className={INPUT_CLASS}
+                    />
+                    {errors.industryOther && (
+                      <p id="industryOther-error" className="mt-1.5 text-xs text-destructive">
+                        {errors.industryOther}
+                      </p>
+                    )}
+                  </div>
+                )}
               </div>
 
               <div className="flex gap-3 rounded-sm border border-border bg-surface p-4">

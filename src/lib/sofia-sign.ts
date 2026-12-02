@@ -28,6 +28,14 @@ const EMAIL_REGEX = /^[^\s@=+\-][^\s@]*@[^\s@]+\.[^\s@]+$/;
 const CONTROL_CHARS = /\p{Cc}/u;
 const MAX_NAME_LENGTH = 80;
 const MAX_EMAIL_LENGTH = 254;
+const MAX_COMPANY_LENGTH = 100;
+const MAX_INDUSTRY_LENGTH = 60;
+const MAX_WEBSITE_LENGTH = 200;
+/** Sheets reads a cell starting with one of these as a formula. */
+const FORMULA_START = /^[=+\-@]/;
+/** The form's industry choices (D-060). "Other" carries the visitor's own words. */
+export const INDUSTRIES = ["E-commerce / online store", "Startup / SaaS", "Agency", "Local service business", "Finance / accounting"] as const;
+const OTHER_INDUSTRY = "Other";
 const HEALTH_TIMEOUT_MS = 1_500;
 /** check_contact: give up and let the call go ahead instead of holding the caller. */
 const OUTSIDE_TIMEOUT_MS = 5_000;
@@ -71,6 +79,56 @@ export class RateLimiter {
 
 type Validated = { ok: true; lead: Lead } | { ok: false; error: string };
 
+const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+
+/** "" for a blank field, the address with https:// added when it has no scheme, or null if it isn't a web address. */
+export function normalizeWebsite(raw: string): string | null {
+  if (!raw) return "";
+  if (raw.length > MAX_WEBSITE_LENGTH || CONTROL_CHARS.test(raw) || /\s/.test(raw)) return null;
+  let url: URL;
+  try {
+    url = new URL(/^[a-z][a-z0-9+.-]*:/i.test(raw) ? raw : `https://${raw}`);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+  if (url.username || url.password) return null;
+  if (!/^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(url.hostname)) return null;
+  const path = url.pathname === "/" ? "" : url.pathname;
+  return `${url.protocol}//${url.host}${path}${url.search}`;
+}
+
+type Prospect = { ok: true; company: string; website: string; industry: string } | { ok: false; error: string };
+
+function validateProspect(d: Record<string, unknown>): Prospect {
+  const company = str(d.company);
+  if (company.length < 2 || CONTROL_CHARS.test(company) || FORMULA_START.test(company)) {
+    return { ok: false, error: "Please enter your company name." };
+  }
+  if (company.length > MAX_COMPANY_LENGTH) {
+    return { ok: false, error: `Please keep your company name to ${MAX_COMPANY_LENGTH} characters or fewer.` };
+  }
+  const website = normalizeWebsite(str(d.website));
+  if (website === null) return { ok: false, error: "Please enter a valid website, or leave it blank." };
+  const choice = str(d.industry);
+  let industry: string;
+  if ((INDUSTRIES as readonly string[]).includes(choice)) {
+    industry = choice;
+  } else if (choice === OTHER_INDUSTRY) {
+    const other = str(d.industryOther);
+    if (other.length < 2 || CONTROL_CHARS.test(other) || FORMULA_START.test(other)) {
+      return { ok: false, error: "Please tell us your industry." };
+    }
+    if (other.length > MAX_INDUSTRY_LENGTH) {
+      return { ok: false, error: `Please keep your industry to ${MAX_INDUSTRY_LENGTH} characters or fewer.` };
+    }
+    industry = `${OTHER_INDUSTRY}: ${other}`;
+  } else {
+    return { ok: false, error: "Please choose your industry." };
+  }
+  return { ok: true, company, website, industry };
+}
+
 export function validateLead(data: unknown): Validated {
   if (!data || typeof data !== "object") {
     return { ok: false, error: "Please check your info." };
@@ -93,7 +151,10 @@ export function validateLead(data: unknown): Validated {
   if (!parsed?.isValid()) {
     return { ok: false, error: "Please enter a valid phone number with country code." };
   }
-  return { ok: true, lead: { name: n, email: e, whatsapp: parsed.number } };
+  const prospect = validateProspect(data as Record<string, unknown>);
+  if (!prospect.ok) return { ok: false, error: prospect.error };
+  const { company, website, industry } = prospect;
+  return { ok: true, lead: { name: n, email: e, whatsapp: parsed.number, company, website, industry } };
 }
 
 function getIp(req: Request): string {
