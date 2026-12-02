@@ -113,7 +113,7 @@ export default async function CasePage({ params }: Props) {
             {item.outcomes && (
               <section id={toId("Engineering Outcomes")} className="mt-16 scroll-mt-32">
                 <h2 className={h2}>Engineering Outcomes</h2>
-                <dl className="mt-6 grid grid-cols-2 gap-x-6 md:grid-cols-4 lg:grid-cols-2">
+                <dl className="mt-6 grid grid-cols-2 gap-x-6 md:grid-cols-4 lg:grid-cols-2 [&>*:last-child:nth-child(odd)]:col-span-2 md:[&>*:last-child:nth-child(odd)]:col-span-1 lg:[&>*:last-child:nth-child(odd)]:col-span-2">
                   {item.outcomes.map((o) => (
                     <div key={o.label} className="flex flex-col-reverse border-t border-border py-5">
                       <dt className="mt-2 text-sm text-text-secondary">{o.label}</dt>

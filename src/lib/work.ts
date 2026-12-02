@@ -106,12 +106,11 @@ export const work: CaseStudy[] = [
       { label: "Build Time", value: "6 weeks" },
       { label: "Items Priced and Signed Off", value: "1,066" },
       { label: "AI Cost per Item", value: "7¢" },
-      { label: "Floats in Money Math", value: "0" },
     ],
     notes: [
       {
         title: "Why the Pricing Math Is Not an LLM",
-        body: "A recommendation the team can't reproduce is a recommendation they can't defend to a customer. The engine is deterministic and unit-tested; the model's only job is describing what it sees in a photo.",
+        body: "A recommendation the team can't reproduce is a recommendation they can't defend to a customer. The engine is deterministic and unit-tested, and money is whole centavos, so there are no floats in the math.",
       },
       {
         title: "Why Exports Can't Leak",
@@ -187,7 +186,7 @@ export const work: CaseStudy[] = [
     outcomes: [
       { label: "Unbooked Orders Found", value: "138" },
       { label: "Months Moved Off Sheets", value: "7" },
-      { label: "Root-Cause Analyses", value: "28" },
+      { label: "Unbooked Revenue Found", value: "₱1.44M" },
       { label: "Monthly Closes", value: "3" },
     ],
     notes: [
