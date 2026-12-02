@@ -30,6 +30,7 @@ function Box({ x, y, w = 128, h = 52, label, sub, accent, i = 0, fs = 12, note }
         stroke="var(--accent-gold)"
         strokeWidth={accent ? 1.5 : 1}
       />
+      {note && <path className="selected-mark" d={`M${x} ${y} h14 L${x} ${y + 14} z`} fill="var(--accent-gold)" />}
       <text
         x={x + w / 2}
         y={y + (sub ? h / 2 - 4 : h / 2 + 1)}
@@ -48,7 +49,7 @@ function Box({ x, y, w = 128, h = 52, label, sub, accent, i = 0, fs = 12, note }
           y={y + h / 2 + 12}
           textAnchor="middle"
           dominantBaseline="middle"
-          fontSize={10}
+          fontSize={11}
           fill="var(--text-secondary)"
         >
           {sub}
@@ -493,8 +494,9 @@ const TALL: Record<DiagramId, () => React.JSX.Element> = {
 };
 
 /**
- * A case drawing. Stacked layout below `sm` so the whole flow is readable at
- * 375px without sideways scrolling; landscape from `sm` up.
+ * A case drawing. Stacked layout below 720px so the whole flow is readable at
+ * 375px without sideways scrolling and every part stays at least 44px tall;
+ * landscape from 720px up (narrower, the landscape parts shrink under 44px).
  *
  * The connectors' draw-in is a CSS transition, not a keyframe animation (see
  * the `.case-figure .flow` rules in globals.css for why). Keep it that way.
@@ -504,10 +506,10 @@ export function CaseFigure({ id }: { id: DiagramId }) {
   const Wide = WIDE[id];
   return (
     <>
-      <div className="sm:hidden">
+      <div className="mx-auto max-w-105 min-[720px]:hidden">
         <Tall />
       </div>
-      <div className="max-sm:hidden">
+      <div className="max-[720px]:hidden">
         <Wide />
       </div>
     </>

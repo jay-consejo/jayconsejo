@@ -189,12 +189,31 @@ export const drawings: Record<DiagramId, Drawing> = {
 };
 
 /** The corner block of a drawing: which sheet it is, who built it, how long it took, where it runs. */
+const BUILT_LABELS = ["Build Time", "Embedded"];
+
 export function titleBlockFor(item: CaseStudy, sheet: number): { label: string; value: string }[] {
-  const built = item.outcomes?.find((o) => o.label === "Build Time" || o.label === "Embedded")?.value;
+  const built = item.outcomes?.find((o) => BUILT_LABELS.includes(o.label))?.value;
   return [
     { label: `Drawing ${sheet} of 3`, value: item.title },
     { label: "Role", value: item.role ?? "" },
     { label: built ? "Built In" : "Dates", value: built ?? formatSpan(item.span) },
     { label: "Runs On", value: item.runsOn ?? "" },
   ];
+}
+
+type Fact = { label: string; value: string };
+
+/**
+ * The case page side panel. With a drawing on the page, its title block already shows
+ * role, build time or dates and where it runs, so the panel keeps only what is left.
+ */
+export function glanceFor(item: CaseStudy, hasDrawing: boolean): { outcomes: Fact[]; facts: Fact[] } {
+  const all = item.outcomes ?? [];
+  const builtShown = hasDrawing && all.some((o) => BUILT_LABELS.includes(o.label));
+  const outcomes = (hasDrawing ? all.filter((o) => !BUILT_LABELS.includes(o.label)) : all).slice(0, 2);
+  const facts: Fact[] = [];
+  if (!hasDrawing && item.role) facts.push({ label: "Role", value: item.role });
+  if (!hasDrawing || builtShown) facts.push({ label: "Dates", value: formatSpan(item.span) });
+  if (!hasDrawing && item.runsOn) facts.push({ label: "Runs On", value: item.runsOn });
+  return { outcomes, facts };
 }

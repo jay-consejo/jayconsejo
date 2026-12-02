@@ -7,7 +7,8 @@ type TitleBlockItem = { label: string; value: string };
 
 /**
  * Wraps a server-rendered case drawing. Parts carrying `data-note` are buttons:
- * click, Enter or Space opens that part's note below the drawing. The title block
+ * click, Enter or Space opens that part's note below the drawing (the hint sits above it,
+ * so a phone visitor reads it before scrolling past). The title block
  * underneath reads like the corner of an engineering drawing.
  */
 export function DrawingViewer({
@@ -69,6 +70,9 @@ export function DrawingViewer({
 
   return (
     <figure ref={figureRef} className="case-figure drawing m-0 overflow-hidden rounded-sm border border-border bg-card">
+      <p className="font-narrow m-0 border-b border-border px-5 py-2.5 text-xs text-text-secondary" aria-hidden>
+        Select a part of the drawing to read why it was built that way.
+      </p>
       <div
         onClick={(e) => pick(e.target)}
         onKeyDown={(e) => {
@@ -84,9 +88,6 @@ export function DrawingViewer({
         {children}
       </div>
       <div ref={noteRef} aria-live="polite" className="min-h-36 scroll-mb-6 border-t border-border px-5 py-4">
-        <p className="font-narrow mb-2 text-xs text-text-secondary" aria-hidden>
-          Select a part of the drawing to read why it was built that way.
-        </p>
         <p className="font-semibold text-foreground">{note.title}</p>
         <p className="mt-1.5 max-w-prose text-sm leading-relaxed text-text-secondary">{note.body}</p>
       </div>
