@@ -38,6 +38,15 @@ describe("privacyCopy", () => {
     assert.match(privacyCopy({ online: true }).retention.join(" "), /audio recording, the written transcript[^.]*12 months/);
   });
 
+  // F-009: the call form asks for company, website and industry, and Jay prepares from public information.
+  it("lists the company details the call form asks for, and the research done with them", () => {
+    const c = privacyCopy({ online: true });
+    assert.match(c.collected.join(" "), /company name, company website \(if you give one\) and industry/);
+    assert.match(c.call.join(" "), /company name, website and industry/);
+    assert.match(c.use.join(" "), /publicly available information about your company/);
+    assert.doesNotMatch(allText(false), /industry/);
+  });
+
   it("never claims nothing is shared with third parties", () => {
     for (const online of [false, true]) {
       assert.doesNotMatch(allText(online), /(do not|never) (sell, rent, or )?share/i);

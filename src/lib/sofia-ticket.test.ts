@@ -22,7 +22,7 @@ describe("sofia ticket: shared vectors", () => {
   it("has the expected cases", () => {
     assert.deepEqual(
       vectors.map((v) => v.name),
-      ["plain lead", "mixed-case email with spaces", "phone with punctuation", "non-ASCII name", "IPv6 caller"],
+      ["plain lead", "mixed-case email with spaces", "phone with punctuation", "non-ASCII name", "IPv6 caller", "prospect details"],
     );
   });
 

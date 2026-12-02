@@ -591,6 +591,21 @@ describe("call client: human check", () => {
     assert.equal(seen.body?.email, LEAD.email);
   });
 
+  // F-009: the form's prospect details go to the server, and the vetted copy comes back for the relay.
+  it("sends the prospect details and keeps the vetted ones the server returns", async () => {
+    const vetted = { ...LEAD, company: "Reyes Studio", website: "https://reyes.studio", industry: "Other: Dental clinic" };
+    let body: Record<string, unknown> = {};
+    const fetchFn = (async (_url: string | URL | Request, init?: RequestInit) => {
+      body = JSON.parse(String(init?.body));
+      return Response.json({ ticket: "t", relayUrl: RELAY, lead: { ...vetted, extra: "dropped" }, expiresAt: 1 });
+    }) as typeof fetch;
+    const out = await signWithApi({ ...LEAD, company: "Reyes Studio", website: "reyes.studio", industry: "Other", industryOther: "Dental clinic" }, undefined, fetchFn)();
+    assert.equal(body.industryOther, "Dental clinic");
+    assert.equal(body.company, "Reyes Studio");
+    assert.ok(out.ok);
+    assert.deepEqual(out.call.lead, vetted);
+  });
+
   it("signs without a token when there is no widget (no site key)", async () => {
     const seen: { body?: Record<string, unknown>; calls: number } = { calls: 0 };
     assert.equal((await signWithApi(LEAD, undefined, fakeFetch(seen))()).ok, true);

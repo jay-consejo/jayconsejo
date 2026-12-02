@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createCallAudio } from "@/lib/sofia-audio";
-import type { CallControls, CallState, Caption, Lead } from "@/lib/sofia-call-client";
+import type { CallControls, CallState, Caption, LeadForm } from "@/lib/sofia-call-client";
 
 export type SofiaCall = {
   state: CallState | null;
@@ -12,7 +12,7 @@ export type SofiaCall = {
   /** Length of the finished call in seconds, for the thanks card. */
   lengthSec: number | null;
   /** Call from the click or submit handler itself, before any `await`. */
-  start(lead: Lead): void;
+  start(lead: LeadForm): void;
   hangup(): void;
   setMuted(muted: boolean): void;
   reset(): void;
@@ -49,7 +49,7 @@ export function useSofiaCall(onChange?: (state: CallState) => void, getToken?: (
   }, []);
 
   const start = useCallback(
-    (lead: Lead) => {
+    (lead: LeadForm) => {
       controls.current?.hangup();
       // Created here, inside the user's gesture, so iOS lets it play.
       const audio = createCallAudio();

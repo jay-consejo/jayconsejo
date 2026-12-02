@@ -6,7 +6,8 @@ import { createHmac, randomBytes } from "node:crypto";
  * order, and a MAC over the base64url body string. `sofia-ticket.vectors.json` pins this.
  */
 
-export type TicketLead = { name: string; email: string; whatsapp: string };
+/** company, website and industry come from the F-009 form fields; a lead without them hashes as before. */
+export type TicketLead = { name: string; email: string; whatsapp: string; company?: string; website?: string; industry?: string };
 
 export type TicketPayload = {
   v: 1;
@@ -24,11 +25,9 @@ const hmac = (secret: string, data: string) => createHmac("sha256", secret).upda
 
 /** Keyed hash of the vetted lead, so the browser can't swap details after the server checked them. */
 export function leadHash(lead: TicketLead, secret: string): string {
-  const canonical = [
-    lead.name.trim(),
-    lead.email.trim().toLowerCase(),
-    lead.whatsapp.replace(/[^\d+]/g, ""),
-  ].join("\n");
+  const base = [lead.name.trim(), lead.email.trim().toLowerCase(), lead.whatsapp.replace(/[^\d+]/g, "")];
+  const extra = [lead.company ?? "", lead.website ?? "", lead.industry ?? ""].map((v) => v.trim());
+  const canonical = (extra.some(Boolean) ? [...base, ...extra] : base).join("\n");
   return b64(hmac(secret, `lead:${canonical}`));
 }
 

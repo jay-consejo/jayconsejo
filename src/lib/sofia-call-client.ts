@@ -9,7 +9,9 @@
  * 4. send mic audio only after the relay says `ready`.
  */
 
-export type Lead = { name: string; email: string; whatsapp: string };
+export type Lead = { name: string; email: string; whatsapp: string; company?: string; website?: string; industry?: string };
+/** What the form sends to the server: the lead plus the free text behind an "Other" industry. */
+export type LeadForm = Lead & { industryOther?: string };
 export type SignedCall = { ticket: string; relayUrl: string; lead: Lead; expiresAt: number };
 export type SignOutcome =
   | { ok: true; call: SignedCall }
@@ -119,7 +121,7 @@ export function connectWebSocket(url: string, h: SocketHandlers): SocketHandle {
  * it, the request goes out with no token. A widget failure never reaches the server.
  */
 export function signWithApi(
-  form: Lead,
+  form: LeadForm,
   getToken?: () => Promise<string>,
   fetchFn: typeof fetch = fetch,
 ): () => Promise<SignOutcome> {
@@ -159,7 +161,16 @@ function parseSignedCall(b: Record<string, unknown>): SignedCall | null {
     ticket: b.ticket,
     relayUrl: b.relayUrl,
     expiresAt: b.expiresAt,
-    lead: { name: lead.name, email: lead.email, whatsapp: lead.whatsapp },
+    lead: {
+      name: lead.name,
+      email: lead.email,
+      whatsapp: lead.whatsapp,
+      // F-009: sent back exactly as vetted, because the ticket's hash covers them.
+      ...(["company", "website", "industry"] as const).reduce<Partial<Lead>>((out, key) => {
+        if (typeof lead[key] === "string") out[key] = lead[key] as string;
+        return out;
+      }, {}),
+    },
   };
 }
 

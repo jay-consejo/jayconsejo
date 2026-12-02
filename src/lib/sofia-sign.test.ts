@@ -12,8 +12,23 @@ const RELAY = "wss://relay.example.test/call";
 const HEALTH = "https://relay.example.test/health";
 const LOGGER = "https://logger.example.test/exec";
 
-const FORM = { name: "  Ana Reyes ", email: " Ana@Example.com ", whatsapp: "0917 123 4567" };
-const VETTED = { name: "Ana Reyes", email: "Ana@Example.com", whatsapp: "+639171234567" };
+// F-009: company and industry are required, the website optional.
+const FORM = {
+  name: "  Ana Reyes ",
+  email: " Ana@Example.com ",
+  whatsapp: "0917 123 4567",
+  company: " Reyes Studio ",
+  website: "reyes.studio",
+  industry: "Agency",
+};
+const VETTED = {
+  name: "Ana Reyes",
+  email: "Ana@Example.com",
+  whatsapp: "+639171234567",
+  company: "Reyes Studio",
+  website: "https://reyes.studio",
+  industry: "Agency",
+};
 
 type Route = (url: string, init?: RequestInit) => Promise<Response>;
 
@@ -174,6 +189,69 @@ describe("sofia sign", () => {
     assert.equal(res.status, 400);
     assert.equal((await res.json()).error, "Please enter a valid email.");
     assert.equal((await handle(request({ ...FORM, whatsapp: "123" }))).status, 400);
+  });
+
+  it("asks for the company and industry, and takes Other with the visitor's own words", async () => {
+    const cases: [Record<string, string>, number, string?][] = [
+      [{ company: "" }, 400, "Please enter your company name."],
+      [{ company: "A" }, 400, "Please enter your company name."],
+      [{ company: "C".repeat(101) }, 400, "Please keep your company name to 100 characters or fewer."],
+      [{ company: "C".repeat(100) }, 200],
+      [{ industry: "" }, 400, "Please choose your industry."],
+      [{ industry: "Crypto" }, 400, "Please choose your industry."],
+      [{ industry: "Other", industryOther: "" }, 400, "Please tell us your industry."],
+      [{ industry: "Other", industryOther: "D".repeat(61) }, 400, "Please keep your industry to 60 characters or fewer."],
+      [{ industry: "Other", industryOther: "Dental clinic" }, 200],
+    ];
+    for (const [over, status, error] of cases) {
+      const { handle, calls } = setup();
+      const res = await handle(request({ ...FORM, ...over }));
+      assert.equal(res.status, status, JSON.stringify(over).slice(0, 60));
+      if (error) {
+        assert.equal((await res.json()).error, error);
+        assert.deepEqual(calls, [], "nothing outside is called for a refused lead");
+      }
+    }
+    const { handle } = setup();
+    const data = await (await handle(request({ ...FORM, industry: "Other", industryOther: " Dental clinic " }))).json();
+    assert.equal(data.lead.industry, "Other: Dental clinic");
+  });
+
+  it("takes a blank website, adds https:// to a bare one, and refuses one that isn't a web address", async () => {
+    const ok: [string, string][] = [
+      ["", ""],
+      ["  ", ""],
+      ["reyes.studio", "https://reyes.studio"],
+      ["https://www.reyes.studio/", "https://www.reyes.studio"],
+      ["http://reyes.studio/about", "http://reyes.studio/about"],
+    ];
+    for (const [website, expected] of ok) {
+      const { handle } = setup();
+      const res = await handle(request({ ...FORM, website }));
+      assert.equal(res.status, 200, website);
+      assert.equal((await res.json()).lead.website, expected, website);
+    }
+    for (const website of ["not a site", "localhost", "javascript:alert(1)", "ftp://reyes.studio", "https://user:pw@reyes.studio", "w".repeat(201) + ".com"]) {
+      const { handle } = setup();
+      const res = await handle(request({ ...FORM, website }));
+      assert.equal(res.status, 400, website.slice(0, 40));
+      assert.equal((await res.json()).error, "Please enter a valid website, or leave it blank.");
+    }
+  });
+
+  it("refuses a company or industry that a spreadsheet would read as a formula, or with control characters", async () => {
+    for (const over of [{ company: "=HYPERLINK(1)" }, { company: "+Acme" }, { company: "Acme\u0000Co" }, { industry: "Other", industryOther: "@cmd" }]) {
+      const { handle } = setup();
+      assert.equal((await handle(request({ ...FORM, ...over }))).status, 400, JSON.stringify(over));
+    }
+  });
+
+  it("binds the prospect details into the ticket and keeps them out of the logs", async () => {
+    const { handle, logs } = setup();
+    const data = await (await handle(request(FORM))).json();
+    assert.equal(decodeTicket(data.ticket).payload.leadHash, leadHash(VETTED, SECRET));
+    assert.notEqual(leadHash(VETTED, SECRET), leadHash({ ...VETTED, company: "Other Co" }, SECRET));
+    assertNoLeaks(logs, VETTED.company, "reyes.studio");
   });
 
   it("refuses an email that a spreadsheet would read as a formula", async () => {
