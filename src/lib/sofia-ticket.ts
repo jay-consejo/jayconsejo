@@ -6,8 +6,11 @@ import { createHmac, randomBytes } from "node:crypto";
  * order, and a MAC over the base64url body string. `sofia-ticket.vectors.json` pins this.
  */
 
-/** company, website and industry come from the F-009 form fields; a lead without them hashes as before. */
-export type TicketLead = { name: string; email: string; whatsapp: string; company?: string; website?: string; industry?: string };
+/**
+ * company, website and industry come from the F-009 form fields; a lead without them hashes as before.
+ * lane is set when the caller started from the websites page.
+ */
+export type TicketLead = { name: string; email: string; whatsapp: string; company?: string; website?: string; industry?: string; lane?: "websites" };
 
 export type TicketPayload = {
   v: 1;
@@ -27,7 +30,9 @@ const hmac = (secret: string, data: string) => createHmac("sha256", secret).upda
 export function leadHash(lead: TicketLead, secret: string): string {
   const base = [lead.name.trim(), lead.email.trim().toLowerCase(), lead.whatsapp.replace(/[^\d+]/g, "")];
   const extra = [lead.company ?? "", lead.website ?? "", lead.industry ?? ""].map((v) => v.trim());
-  const canonical = (extra.some(Boolean) ? [...base, ...extra] : base).join("\n");
+  // The website lane adds one prefixed line, only when set. Line counts (3, 4, 6, 7) keep the forms apart.
+  const lane = lead.lane === "websites" ? ["lane:websites"] : [];
+  const canonical = [...base, ...(extra.some(Boolean) ? extra : []), ...lane].join("\n");
   return b64(hmac(secret, `lead:${canonical}`));
 }
 

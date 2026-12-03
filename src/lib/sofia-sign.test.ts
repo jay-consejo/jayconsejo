@@ -109,6 +109,17 @@ describe("sofia sign", () => {
     assertNoLeaks(logs, IP, SECRET, VETTED.email, data.ticket);
   });
 
+  it("keeps the website lane in the vetted lead and the ticket hash, and drops any other lane (F-010)", async () => {
+    const web = await (await setup().handle(request({ ...FORM, lane: "websites" }))).json();
+    assert.equal(web.lead.lane, "websites");
+    assert.equal(decodeTicket(web.ticket).payload.leadHash, leadHash({ ...VETTED, lane: "websites" }, SECRET));
+    for (const lane of ["WEBSITES", "hack", "systems", ["websites"], 1]) {
+      const data = await (await setup().handle(request({ ...FORM, lane }))).json();
+      assert.equal("lane" in data.lead, false, String(lane));
+      assert.equal(decodeTicket(data.ticket).payload.leadHash, leadHash(VETTED, SECRET), String(lane));
+    }
+  });
+
   it("refuses other origins and requests with no origin", async () => {
     const refused: Record<string, string>[] = [{ origin: "https://evil.example" }, {}, { origin: "http://localhost:3000" }];
     for (const headers of refused) {

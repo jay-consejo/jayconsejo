@@ -6,6 +6,7 @@ import { siteConfig } from "@/lib/site-config";
 import { jsonLd } from "@/lib/json-ld";
 import { SOFIA_ONLINE } from "@/lib/sofia-switch";
 import { faq, included, sampleSites, steps, WEBSITES_EMAIL, websitesMailto } from "@/lib/websites";
+import { contactHrefFrom } from "@/lib/sofia-lane";
 
 const title = "Websites for HVAC, Plumbing & Home Services";
 const description =
@@ -42,7 +43,7 @@ const secondaryCta =
 /** Sofia takes the first conversation (she knows this offer and quotes no prices); email stays one click away. */
 function MainCta({ className = "" }: { className?: string }) {
   return SOFIA_ONLINE ? (
-    <Link href="/#contact" className={`${primaryCta} ${className}`}>
+    <Link href={contactHrefFrom("/websites")} className={`${primaryCta} ${className}`}>
       <Mic className="size-5" aria-hidden />
       Talk to Sofia
     </Link>

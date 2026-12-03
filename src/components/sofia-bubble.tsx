@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Mic } from "lucide-react";
 import { useSofiaState, type SofiaStatus } from "@/components/sofia-state";
+import { contactHrefFrom } from "@/lib/sofia-lane";
 
 const HIDDEN_WHEN = new Set<SofiaStatus>(["connecting", "talking", "locked", "already_contacted", "busy", "fallback"]);
 
@@ -35,7 +36,7 @@ export function SofiaBubble() {
     // whose #contact is an email card) send the visitor there.
     const contact = pathname === "/" ? document.getElementById("contact") : null;
     if (!contact) {
-      router.push("/#contact");
+      router.push(contactHrefFrom(pathname));
       return;
     }
     contact.scrollIntoView({ behavior: "smooth", block: "start" });

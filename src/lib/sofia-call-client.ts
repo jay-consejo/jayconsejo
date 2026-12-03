@@ -9,7 +9,7 @@
  * 4. send mic audio only after the relay says `ready`.
  */
 
-export type Lead = { name: string; email: string; whatsapp: string; company?: string; website?: string; industry?: string };
+export type Lead = { name: string; email: string; whatsapp: string; company?: string; website?: string; industry?: string; lane?: "websites" };
 /** What the form sends to the server: the lead plus the free text behind an "Other" industry. */
 export type LeadForm = Lead & { industryOther?: string };
 export type SignedCall = { ticket: string; relayUrl: string; lead: Lead; expiresAt: number };
@@ -170,6 +170,7 @@ function parseSignedCall(b: Record<string, unknown>): SignedCall | null {
         if (typeof lead[key] === "string") out[key] = lead[key] as string;
         return out;
       }, {}),
+      ...(lead.lane === "websites" ? { lane: "websites" as const } : {}),
     },
   };
 }
