@@ -10,6 +10,7 @@ import {
   signWithApi,
   startCall,
 } from "./sofia-call-client.ts";
+import { laneFrom } from "./sofia-lane.ts";
 
 const LEAD = { name: "Ana Reyes", email: "ana@example.com", whatsapp: "+639171234567" };
 const RELAY = "wss://relay.example.test/call";
@@ -606,6 +607,22 @@ describe("call client: human check", () => {
     assert.deepEqual(out.call.lead, vetted);
   });
 
+  it("sends the website lane and keeps it only as the server vetted it (F-010)", async () => {
+    let body: Record<string, unknown> = {};
+    const reply = (lane: unknown) =>
+      (async (_url: string | URL | Request, init?: RequestInit) => {
+        body = JSON.parse(String(init?.body));
+        return Response.json({ ticket: "t", relayUrl: RELAY, lead: { ...LEAD, lane }, expiresAt: 1 });
+      }) as typeof fetch;
+    const out = await signWithApi({ ...LEAD, lane: "websites" }, undefined, reply("websites"))();
+    assert.equal(body.lane, "websites");
+    assert.ok(out.ok);
+    assert.equal(out.call.lead.lane, "websites");
+    const odd = await signWithApi(LEAD, undefined, reply("systems"))();
+    assert.ok(odd.ok);
+    assert.equal("lane" in odd.call.lead, false);
+  });
+
   it("signs without a token when there is no widget (no site key)", async () => {
     const seen: { body?: Record<string, unknown>; calls: number } = { calls: 0 };
     assert.equal((await signWithApi(LEAD, undefined, fakeFetch(seen))()).ok, true);
@@ -633,3 +650,14 @@ describe("call client: human check", () => {
     }
   });
 });
+
+describe("call client: lane (F-010)", () => {
+  it("reads the website lane from the page address, and nothing else", () => {
+    assert.equal(laneFrom("?lane=websites"), "websites");
+    assert.equal(laneFrom("?utm_source=x&lane=websites"), "websites");
+    for (const search of ["", "?lane=", "?lane=WEBSITES", "?lane=hack", "?lane=websites%20", "?other=websites"]) {
+      assert.equal(laneFrom(search), undefined, search);
+    }
+  });
+});
+

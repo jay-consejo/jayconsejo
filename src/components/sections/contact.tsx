@@ -12,6 +12,7 @@ import { useSofiaCall } from "@/components/use-sofia-call";
 import { JAY_EMAIL } from "@/components/sections/contact-email";
 import { SectionHeading } from "@/components/section-heading";
 import type { CallState, LeadForm } from "@/lib/sofia-call-client";
+import { laneFrom } from "@/lib/sofia-lane";
 import { createHumanCheck, loadTurnstile, type HumanCheck } from "@/lib/turnstile";
 
 // Loaded on first use, so the call screen doesn't add to the homepage bundle.
@@ -147,10 +148,12 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
       return;
     }
     setErrors({});
-    setLead(result.lead);
+    const lane = laneFrom(window.location.search);
+    const next = lane ? { ...result.lead, lane } : result.lead;
+    setLead(next);
     setErrorMsg(null);
     // Before any await: the call's audio has to start inside this gesture.
-    call.start(result.lead);
+    call.start(next);
   }
 
   return (

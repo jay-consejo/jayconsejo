@@ -42,7 +42,7 @@ const secondaryCta =
 /** Sofia takes the first conversation (she knows this offer and quotes no prices); email stays one click away. */
 function MainCta({ className = "" }: { className?: string }) {
   return SOFIA_ONLINE ? (
-    <Link href="/#contact" className={`${primaryCta} ${className}`}>
+    <Link href="/?lane=websites#contact" className={`${primaryCta} ${className}`}>
       <Mic className="size-5" aria-hidden />
       Talk to Sofia
     </Link>

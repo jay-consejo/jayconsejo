@@ -154,7 +154,9 @@ export function validateLead(data: unknown): Validated {
   const prospect = validateProspect(data as Record<string, unknown>);
   if (!prospect.ok) return { ok: false, error: prospect.error };
   const { company, website, industry } = prospect;
-  return { ok: true, lead: { name: n, email: e, whatsapp: parsed.number, company, website, industry } };
+  // The page the caller started from. Only the one known value counts; anything else is dropped, not refused.
+  const lane = (data as Record<string, unknown>).lane === "websites" ? { lane: "websites" as const } : {};
+  return { ok: true, lead: { name: n, email: e, whatsapp: parsed.number, company, website, industry, ...lane } };
 }
 
 function getIp(req: Request): string {
