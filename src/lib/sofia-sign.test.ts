@@ -305,11 +305,13 @@ describe("sofia sign", () => {
 
   it("returns 409 for a recent caller, checked against the vetted phone number", async () => {
     let checked = "";
+    let init: RequestInit | undefined;
     const { handle, logs, calls } = setup({
       env: { SOFIA_LOGGER_URL: LOGGER, SOFIA_LOGGER_API_KEY: "logger-key-value" },
       routes: {
-        [LOGGER]: async (url) => {
+        [LOGGER]: async (url, i) => {
           checked = url;
+          init = i;
           return Response.json({ has_recent_call: true, last_call_duration_sec: 45, matched_on: "email" });
         },
       },
@@ -317,7 +319,16 @@ describe("sofia sign", () => {
     const res = await handle(request(FORM));
     assert.equal(res.status, 409);
     assert.equal((await res.json()).code, "already_contacted");
-    assert.equal(new URL(checked).searchParams.get("whatsapp"), VETTED.whatsapp);
+    // Audit L5: email, number and key go in a POST body, never in the URL.
+    assert.equal(checked, LOGGER, "no query string");
+    assert.equal(init?.method, "POST");
+    const sent = JSON.parse(String(init?.body));
+    assert.deepEqual(sent, {
+      action: "check_contact",
+      api_key: "logger-key-value",
+      email: VETTED.email,
+      whatsapp: VETTED.whatsapp,
+    });
     assert.ok(!calls.includes(HEALTH), "no relay probe after a 409");
     assertNoLeaks(logs, IP, "logger-key-value");
   });
