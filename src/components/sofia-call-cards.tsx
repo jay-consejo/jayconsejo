@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { CircleCheck, Clock, CloudOff, Mail, MicOff, PhoneOff, RotateCcw } from "lucide-react";
+import { CalendarDays, CircleCheck, Clock, CloudOff, Mail, MicOff, PhoneOff, RotateCcw } from "lucide-react";
 import type { CallState, Lead } from "@/lib/sofia-call-client";
 import { siteConfig } from "@/lib/site-config";
 
@@ -31,10 +31,30 @@ export function CallCards({ state, lead, startedAt, lengthSec, onRetry }: Props)
           <CircleCheck className="size-6.5" />
         </Badge>
         <h3 className="font-wide text-2xl font-light text-foreground">Thanks, {lead.name}!</h3>
-        <p className="mx-auto mt-2.5 max-w-lg text-text-secondary">
-          Jay has your brief and will reach out within 24 hours. Booked a time? The invite is on its way to{" "}
-          {lead.email}.
-        </p>
+        {state.pickTime ? (
+          <>
+            <p className="mx-auto mt-2.5 max-w-lg text-text-secondary">
+              Jay has your brief. The calendar was down during our call, so pick a time that suits you:
+            </p>
+            <div className="mt-5.5 flex justify-center">
+              <a
+                href={siteConfig.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 min-w-45 items-center justify-center gap-2 rounded-sm bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-accent-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
+              >
+                <CalendarDays className="size-5" aria-hidden />
+                Pick a time
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+          </>
+        ) : (
+          <p className="mx-auto mt-2.5 max-w-lg text-text-secondary">
+            Jay has your brief and will reach out within 24 hours. Booked a time? The invite is on its way to{" "}
+            {lead.email}.
+          </p>
+        )}
         {lengthSec !== null && (
           <p className="mt-4.5 text-sm text-text-secondary">
             Call length <b className="font-medium text-foreground tabular-nums">{formatLength(lengthSec)}</b>
