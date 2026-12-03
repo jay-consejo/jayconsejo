@@ -5,3 +5,8 @@
 export function laneFrom(search: string): "websites" | undefined {
   return new URLSearchParams(search).get("lane") === "websites" ? "websites" : undefined;
 }
+
+/** Where a "Talk to Sofia" link points from a page: from /websites it carries the lane. */
+export function contactHrefFrom(pathname: string): string {
+  return pathname === "/websites" ? "/?lane=websites#contact" : "/#contact";
+}

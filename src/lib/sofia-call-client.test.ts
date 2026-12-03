@@ -10,7 +10,7 @@ import {
   signWithApi,
   startCall,
 } from "./sofia-call-client.ts";
-import { laneFrom } from "./sofia-lane.ts";
+import { contactHrefFrom, laneFrom } from "./sofia-lane.ts";
 
 const LEAD = { name: "Ana Reyes", email: "ana@example.com", whatsapp: "+639171234567" };
 const RELAY = "wss://relay.example.test/call";
@@ -659,5 +659,11 @@ describe("call client: lane (F-010)", () => {
       assert.equal(laneFrom(search), undefined, search);
     }
   });
-});
 
+  it("points Talk to Sofia links from /websites at the form with the lane, and nowhere else", () => {
+    assert.equal(contactHrefFrom("/websites"), "/?lane=websites#contact");
+    for (const path of ["/", "/work", "/work/resale-pricing-engine", "/websites/x", "/privacy"]) {
+      assert.equal(contactHrefFrom(path), "/#contact", path);
+    }
+  });
+});

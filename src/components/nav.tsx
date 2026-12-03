@@ -8,6 +8,7 @@ import { siteConfig } from "@/lib/site-config";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { websitesMailto } from "@/lib/websites";
 import { SOFIA_ONLINE } from "@/lib/sofia-switch";
+import { contactHrefFrom } from "@/lib/sofia-lane";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
@@ -17,7 +18,7 @@ export function Nav() {
   const cta = !onWebsites
     ? { href: siteConfig.ctaHref, label: siteConfig.ctaLabel }
     : SOFIA_ONLINE
-      ? { href: siteConfig.ctaHref, label: "Talk to Sofia" }
+      ? { href: contactHrefFrom("/websites"), label: "Talk to Sofia" }
       : { href: websitesMailto(), label: "Email Jay" };
 
   return (
