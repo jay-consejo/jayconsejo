@@ -351,6 +351,29 @@ describe("call client: relay events", () => {
     assert.equal(t.ws.frames().length, 0);
   });
 
+  it("calendar_down marks the thanks card to offer the booking link", async () => {
+    const t = await live();
+    t.ws.msg({ type: "calendar_down" });
+    assert.equal(t.state?.phase, "talking", "the call goes on");
+    t.ws.msg({ type: "ended", reason: "goodbye" });
+    assert.deepEqual(t.state, { phase: "ended", reason: "goodbye", pickTime: true });
+  });
+
+  it("calendar_down still offers the booking link when the caller hangs up", async () => {
+    const t = await live();
+    t.ws.msg({ type: "calendar_down" });
+    t.call.hangup();
+    t.ws.serverClose(4000, "caller");
+    assert.deepEqual(t.state, { phase: "ended", reason: "caller", pickTime: true });
+  });
+
+  it("calendar_down never turns an error into a thanks card", async () => {
+    const t = await live();
+    t.ws.msg({ type: "calendar_down" });
+    t.ws.msg({ type: "ended", reason: "error" });
+    assert.deepEqual(t.state, { phase: "fallback", reason: "error", retry: true });
+  });
+
   it("ended error goes to the fallback", async () => {
     const t = await live();
     t.ws.msg({ type: "ended", reason: "error" });

@@ -36,7 +36,8 @@ export type CallState =
       /** The relay's own turn hint. */
       turn: "listening" | "speaking" | null;
     }
-  | { phase: "ended"; reason: EndReason }
+  /** `pickTime`: the calendar was down during the call, so the thanks card offers the booking link. */
+  | { phase: "ended"; reason: EndReason; pickTime?: true }
   | { phase: "busy" }
   /** `retry`: the call never started or lasted under 30 s, so offering "Try again" is fair. */
   | { phase: "fallback"; reason: FallbackReason; retry: boolean };
@@ -185,6 +186,7 @@ export function startCall(deps: CallDeps): CallControls {
   let ending = false; // the call is over; waiting for Sofia's last words or the relay's close
   let hangingUp = false;
   let pendingEnd: EndReason | null = null;
+  let calendarDown = false;
   let readyTimer: Timer | null = null;
   let resigned = false;
   let ws: SocketHandle | null = null;
@@ -228,7 +230,7 @@ export function startCall(deps: CallDeps): CallControls {
   /** The one way a call stops: settle the state, then release the socket and the audio. */
   function finish(state: CallState) {
     if (done) return;
-    emit(state);
+    emit(state.phase === "ended" && calendarDown ? { ...state, pickTime: true } : state);
     done = true;
     clearTimers();
     unsubscribePageHide?.();
@@ -300,6 +302,9 @@ export function startCall(deps: CallDeps): CallControls {
         return;
       case "interrupted":
         audio.flush();
+        return;
+      case "calendar_down":
+        calendarDown = true;
         return;
       case "ended":
         if (m.reason === "error") return fallback("error");

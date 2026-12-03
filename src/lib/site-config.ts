@@ -8,6 +8,8 @@ export const siteConfig = {
   url: "https://jayconsejo.com",
   /** The one public contact address, used everywhere on the site. */
   email: "hello@jayconsejo.com",
+  /** Jay's booking page, offered on the thanks card when the calendar was down during a call. */
+  bookingUrl: "https://calendar.app.google/zStueyoeYqoic4DKA",
   /** The company behind the services (footer, privacy page). Never add its tax ids. */
   legalEntity: "GIGATT 888 LLC",
   legalEntityState: "Wyoming",
