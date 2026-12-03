@@ -224,12 +224,18 @@ async function alreadyContacted(lead: Lead, deps: SignDeps): Promise<{ matchedOn
   const loggerApiKey = deps.env.SOFIA_LOGGER_API_KEY;
   if (!loggerUrl || !loggerApiKey) return null;
   try {
-    const checkUrl = new URL(loggerUrl);
-    checkUrl.searchParams.set("action", "check_contact");
-    checkUrl.searchParams.set("api_key", loggerApiKey);
-    checkUrl.searchParams.set("email", lead.email);
-    checkUrl.searchParams.set("whatsapp", lead.whatsapp);
-    const res = await deps.fetch(checkUrl.toString(), {
+    // POST so the email, number and key stay out of URLs (and out of request logs). Apps Script
+    // answers a POST with a 302 to its reply, which fetch follows as a GET. text/plain keeps
+    // it a simple request; the script reads the raw body either way.
+    const res = await deps.fetch(loggerUrl, {
+      method: "POST",
+      headers: { "content-type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "check_contact",
+        api_key: loggerApiKey,
+        email: lead.email,
+        whatsapp: lead.whatsapp,
+      }),
       redirect: "follow",
       signal: AbortSignal.timeout(OUTSIDE_TIMEOUT_MS),
     });
