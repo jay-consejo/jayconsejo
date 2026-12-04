@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { CheckCircle2, ChevronDown, Mail } from "lucide-react";
 import parsePhoneNumberFromString from "libphonenumber-js";
 import PhoneInput, { type Country } from "react-phone-number-input";
@@ -12,6 +13,7 @@ import { useSofiaCall } from "@/components/use-sofia-call";
 import { JAY_EMAIL } from "@/components/sections/contact-email";
 import { SectionHeading } from "@/components/section-heading";
 import type { CallState, LeadForm } from "@/lib/sofia-call-client";
+import { CALL_CONSENT } from "@/lib/privacy-copy";
 import { laneFrom } from "@/lib/sofia-lane";
 import { createHumanCheck, loadTurnstile, type HumanCheck } from "@/lib/turnstile";
 
@@ -399,11 +401,21 @@ export function Contact({ defaultCountry = "US" }: { defaultCountry?: string }) 
                 <div>
                   <FormNote />
                   <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-                    Your browser will ask to use your microphone. The call is recorded so I can follow up.
+                    Your browser will ask to use your microphone.
                   </p>
                 </div>
               </div>
 
+              <p className="text-center text-xs leading-relaxed text-text-secondary">
+                {CALL_CONSENT.text}{" "}
+                <Link
+                  href="/privacy"
+                  className="font-medium whitespace-nowrap text-accent-text underline underline-offset-3"
+                >
+                  {CALL_CONSENT.link}
+                </Link>
+                .
+              </p>
               <button
                 type="submit"
                 className="inline-flex h-12 w-full items-center justify-center rounded-sm bg-primary px-6 text-base font-semibold text-primary-foreground transition-colors hover:bg-accent-light"
