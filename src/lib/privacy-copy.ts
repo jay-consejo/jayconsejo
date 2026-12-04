@@ -103,7 +103,7 @@ export function privacyCopy({ online }: { online: boolean }): PrivacyCopy {
       "When your data leaves your country, we rely on each provider's standard contractual terms and data processing agreements to protect it, and we stay responsible for it.",
     ],
     retention: [
-      "Emails, and the details you send us in them, are kept for 12 months and then deleted.",
+      "Emails, and the details you send us in them, are kept while we discuss or do work together. If no work follows, we delete them within 12 months of our last exchange.",
       ...(online
         ? [
             "Call records, meaning the audio recording, the written transcript, the summary and the details saved from a call, are kept for 12 months after the call and then deleted. Deleted files stay in Google Drive's trash for up to 30 days before they are gone for good.",

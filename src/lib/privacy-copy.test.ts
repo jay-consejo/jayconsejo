@@ -106,7 +106,7 @@ describe("privacyCopy legal notice", () => {
     it(`sets a fixed retention for emails (${label})`, () => {
       const text = c.retention.join(" ");
       assert.doesNotMatch(text, /as long as we need/);
-      assert.match(text, /Emails[^.]*12 months/);
+      assert.match(text, /no work follows, we delete them within 12 months/);
       if (online) {
         assert.match(text, /trash for up to 30 days/);
         assert.match(text, /logs are kept for 30 days/);
