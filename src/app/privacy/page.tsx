@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { JAY_EMAIL } from "@/components/sections/contact-email";
 import { privacyCopy } from "@/lib/privacy-copy";
 import { SOFIA_ONLINE } from "@/lib/sofia-switch";
+import { splitTokens } from "@/lib/split-tokens";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -26,7 +27,7 @@ const COOKIE = "cf_clearance";
 
 /** A paragraph of policy copy: the contact address becomes a mail link, the cookie name code. */
 function Paragraph({ text }: { text: string }) {
-  const parts = text.split(new RegExp(`(${JAY_EMAIL.replace(/\./g, "\\.")}|${COOKIE})`));
+  const parts = splitTokens(text, [JAY_EMAIL, COOKIE]);
   return (
     <p className="mt-2">
       {parts.map((part, i) =>
