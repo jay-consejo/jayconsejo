@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { JAY_EMAIL } from "@/components/sections/contact-email";
 import { privacyCopy } from "@/lib/privacy-copy";
 import { SOFIA_ONLINE } from "@/lib/sofia-switch";
-import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -11,14 +11,40 @@ export const metadata: Metadata = {
 
 const copy = privacyCopy({ online: SOFIA_ONLINE });
 
-const emailLink = (
-  <a
-    href={`mailto:${JAY_EMAIL}`}
-    className="font-medium text-foreground underline underline-offset-4"
-  >
-    {JAY_EMAIL}
-  </a>
-);
+function EmailLink() {
+  return (
+    <a
+      href={`mailto:${JAY_EMAIL}`}
+      className="font-medium text-foreground underline underline-offset-4"
+    >
+      {JAY_EMAIL}
+    </a>
+  );
+}
+
+const COOKIE = "cf_clearance";
+
+/** A paragraph of policy copy: the contact address becomes a mail link, the cookie name code. */
+function Paragraph({ text }: { text: string }) {
+  const parts = text.split(new RegExp(`(${JAY_EMAIL.replace(/\./g, "\\.")}|${COOKIE})`));
+  return (
+    <p className="mt-2">
+      {parts.map((part, i) =>
+        part === JAY_EMAIL ? <EmailLink key={i} /> : part === COOKIE ? <code key={i}>{part}</code> : part,
+      )}
+    </p>
+  );
+}
+
+function Section({ title, paragraphs, children }: { title: string; paragraphs?: string[]; children?: ReactNode }) {
+  return (
+    <section>
+      <h2 className="text-xl font-semibold text-foreground">{title}</h2>
+      {paragraphs?.map((p) => <Paragraph key={p} text={p} />)}
+      {children}
+    </section>
+  );
+}
 
 export default function PrivacyPage() {
   return (
@@ -26,69 +52,15 @@ export default function PrivacyPage() {
       <div className="mx-auto max-w-3xl">
         <h1 className="font-wide text-3xl font-light tracking-tight sm:text-4xl">Privacy Policy</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Last updated: November 2026
+          Last updated: {copy.updated}
         </p>
 
         <div className="mt-8 space-y-8 text-muted-foreground">
-          <section>
-            <h2 className="text-xl font-semibold text-foreground">Who We Are</h2>
-            <p className="mt-2">
-              This site and its services are run by {siteConfig.name} through{" "}
-              {siteConfig.legalEntity}, a {siteConfig.legalEntityState} limited liability
-              company. &ldquo;We&rdquo; and &ldquo;us&rdquo; in this policy mean both.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-xl font-semibold text-foreground">
-              Information We Collect
-            </h2>
-            {copy.collected.map((p) => (
-              <p key={p} className="mt-2">
-                {p}
-              </p>
-            ))}
-          </section>
-
-          {copy.call.length > 0 && (
-            <section>
-              <h2 className="text-xl font-semibold text-foreground">
-                Calls with Sofia
-              </h2>
-              {copy.call.map((p) => (
-                <p key={p} className="mt-2">
-                  {p}
-                </p>
-              ))}
-            </section>
-          )}
-
-          <section>
-            <h2 className="text-xl font-semibold text-foreground">
-              Analytics and Security
-            </h2>
-            <p className="mt-2">
-              This site runs through Cloudflare. Cloudflare Web Analytics counts
-              page views and measures how fast pages load, along with the
-              referring site, browser, device type and country. It does not use
-              cookies or local storage, and it does not build a profile of you.
-            </p>
-            <p className="mt-2">
-              Cloudflare also checks that visitors are not automated bots. That
-              check sets one cookie, <code>cf_clearance</code>, which records that
-              your browser passed. It is not used for analytics or advertising.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-xl font-semibold text-foreground">
-              How We Use Your Information
-            </h2>
-            {copy.use.map((p) => (
-              <p key={p} className="mt-2">
-                {p}
-              </p>
-            ))}
+          <Section title="Who We Are" paragraphs={copy.controller} />
+          <Section title="Information We Collect" paragraphs={copy.collected} />
+          {copy.call.length > 0 && <Section title="Calls with Sofia" paragraphs={copy.call} />}
+          <Section title="Analytics and Security" paragraphs={copy.analytics} />
+          <Section title="How We Use Your Information" paragraphs={copy.use}>
             <ul className="mt-2 list-disc space-y-1 pl-6">
               {copy.providers.map((s) => (
                 <li key={s.name}>
@@ -97,37 +69,19 @@ export default function PrivacyPage() {
                 </li>
               ))}
             </ul>
-          </section>
-
-          <section>
-            <h2 className="text-xl font-semibold text-foreground">
-              Data Retention
-            </h2>
-            {copy.retention.map((p) => (
-              <p key={p} className="mt-2">
-                {p}
-              </p>
-            ))}
-          </section>
-
-          <section>
-            <h2 className="text-xl font-semibold text-foreground">
-              Your Rights
-            </h2>
-            <p className="mt-2">
-              You have the right to access, correct, or delete the personal data
-              we hold about you. To exercise these rights, email us at the
-              address below.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-xl font-semibold text-foreground">Contact</h2>
+          </Section>
+          <Section title="Where Your Data Is Processed" paragraphs={copy.transfers} />
+          <Section title="Data Retention" paragraphs={copy.retention} />
+          <Section title="Your Rights" paragraphs={copy.rights} />
+          <Section title="Data Breaches" paragraphs={copy.breach} />
+          <Section title="Children" paragraphs={copy.children} />
+          <Section title="Complaints" paragraphs={copy.complaints} />
+          <Section title="Contact">
             <p className="mt-2">
               For questions about this privacy policy or your data, email{" "}
-              {emailLink}.
+              <EmailLink />.
             </p>
-          </section>
+          </Section>
         </div>
       </div>
     </div>
