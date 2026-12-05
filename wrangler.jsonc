@@ -4,6 +4,12 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-25",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // Serves the apex over its existing proxied DNS record. www redirects to the apex
+  // with a zone redirect rule; http goes to https with the zone's Always Use HTTPS.
+  "routes": [{ "pattern": "jayconsejo.com/*", "zone_name": "jayconsejo.com" }],
+  // Kept on for branch preview URLs.
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
