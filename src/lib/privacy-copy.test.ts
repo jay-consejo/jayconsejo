@@ -22,10 +22,19 @@ describe("privacyCopy", () => {
 
   it("names every service that handles a call once Sofia is online", () => {
     const text = allText(true);
-    for (const name of ["Amazon Bedrock", "Nova Sonic", "Mistral", "Google Sheets", "Google Docs", "Google Drive", "Google Calendar", "Apps Script", "Cloudflare", "Vercel"]) {
+    for (const name of ["Amazon Bedrock", "Nova Sonic", "Mistral", "Google Sheets", "Google Docs", "Google Drive", "Google Calendar", "Apps Script", "Cloudflare"]) {
       assert.ok(text.includes(name), `missing ${name}`);
     }
   });
+
+  for (const online of [true, false]) {
+    it(`names Cloudflare as the host and no longer names Vercel (${online ? "online" : "offline"})`, () => {
+      const c = privacyCopy({ online });
+      const cloudflare = c.providers.find((p) => p.name === "Cloudflare");
+      assert.match(cloudflare?.use ?? "", /hosts/);
+      assert.doesNotMatch(allText(online), /Vercel/);
+    });
+  }
 
   it("says calls are transcribed and summarized by AI, and how long records are kept", () => {
     const text = allText(true);
@@ -132,7 +141,8 @@ describe("privacyCopy legal notice", () => {
       assert.match(c.collected.join(" "), /IP address/);
       assert.match(c.analytics.join(" "), /IP address/);
       if (online) {
-        assert.match(c.collected.join(" "), /country code/);
+        // The phone country defaults to US; nothing reads the visitor's country from their IP.
+        assert.doesNotMatch(c.collected.join(" "), /country from your IP|country code/);
         assert.match(c.collected.join(" "), /never logs your IP address[^.]*\. It keeps only a one-way hash/);
         assert.match(c.collected.join(" "), /do not ask for health or financial details/);
       }
