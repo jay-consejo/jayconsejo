@@ -14,5 +14,13 @@
   ],
   // next/image resizing. Over the free monthly allowance, new sizes fail; nothing is billed.
   "images": { "binding": "IMAGES" },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Non-secret settings, kept here because each deploy replaces dashboard variables.
+  // Secrets (ticket, logger, Turnstile) are set in the dashboard and survive deploys.
+  // Preview versions share these, so they run as production and refuse their own origins.
+  "vars": {
+    "APP_ENV": "production",
+    "CLIENT_IP_HEADER": "cf-connecting-ip",
+    "SOFIA_RELAY_URL": "wss://sofia.jayconsejo.com/call"
+  }
 }
