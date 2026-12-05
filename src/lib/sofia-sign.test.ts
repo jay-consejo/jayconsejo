@@ -340,7 +340,7 @@ describe("sofia sign", () => {
       email: VETTED.email,
       whatsapp: VETTED.whatsapp,
     });
-    assert.ok(!calls.includes(HEALTH), "no relay probe after a 409");
+    assert.ok(!calls.some((u) => u === HEALTH), "no relay probe after a 409");
     assertNoLeaks(logs, IP, "logger-key-value");
   });
 
