@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Cloudflare Worker build output (OpenNext, Wrangler).
+    ".open-next/**",
+    ".wrangler/**",
     // Local-only dirs (tracking, proposals) — never lint targets.
     "local/**",
     "design-proposals/**",

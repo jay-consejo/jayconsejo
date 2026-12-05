@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jayconsejo",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-25",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // Lets the worker call itself for cache revalidation (OpenNext).
+    { "binding": "WORKER_SELF_REFERENCE", "service": "jayconsejo" }
+  ],
+  // next/image resizing. Over the free monthly allowance, new sizes fail; nothing is billed.
+  "images": { "binding": "IMAGES" },
+  "observability": { "enabled": true }
+}

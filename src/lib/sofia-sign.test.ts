@@ -193,6 +193,75 @@ describe("sofia sign", () => {
     });
   });
 
+  describe("APP_ENV previews (any host)", () => {
+    const PREVIEW = "https://abc123-jayconsejo.example.workers.dev";
+    const ENV = { APP_ENV: "preview", PREVIEW_ORIGINS: `${PREVIEW}, https://branch-jayconsejo.example.workers.dev` };
+
+    it("accepts exactly the listed preview origins", async () => {
+      for (const origin of [PREVIEW, "https://branch-jayconsejo.example.workers.dev"]) {
+        const { handle } = setup({ env: ENV });
+        assert.equal((await handle(request(FORM, { origin }))).status, 200, origin);
+      }
+    });
+
+    it("refuses lookalikes, plain http and unlisted previews", async () => {
+      for (const origin of [
+        "http://abc123-jayconsejo.example.workers.dev",
+        `${PREVIEW}.evil.example`,
+        "https://x.abc123-jayconsejo.example.workers.dev",
+        "https://other-jayconsejo.example.workers.dev",
+      ]) {
+        const { handle, calls } = setup({ env: ENV });
+        assert.equal((await handle(request(FORM, { origin }))).status, 403, origin);
+        assert.deepEqual(calls, [], origin);
+      }
+    });
+
+    it("ignores PREVIEW_ORIGINS in production, explicit or by default", async () => {
+      for (const env of [{ ...ENV, APP_ENV: "production" }, { ...ENV, APP_ENV: undefined }]) {
+        const { handle } = setup({ env });
+        assert.equal((await handle(request(FORM, { origin: PREVIEW }))).status, 403);
+        assert.equal((await handle(request(FORM, { origin: SITE }))).status, 200);
+      }
+    });
+
+    it("lets an explicit APP_ENV=production override a Vercel preview", async () => {
+      const { handle } = setup({
+        env: { APP_ENV: "production", VERCEL_ENV: "preview", VERCEL_URL: "jayconsejo-abc123xyz-team.vercel.app" },
+      });
+      assert.equal((await handle(request(FORM, { origin: "https://jayconsejo-abc123xyz-team.vercel.app" }))).status, 403);
+    });
+  });
+
+  describe("client IP header", () => {
+    const CF = { CLIENT_IP_HEADER: "cf-connecting-ip" };
+    const cfRequest = (ip: string | null, xff: string) =>
+      request(FORM, { origin: SITE, "x-forwarded-for": xff, ...(ip ? { "cf-connecting-ip": ip } : {}) });
+
+    it("keys the ticket and the limit on the configured header, not a spoofable x-forwarded-for", async () => {
+      const { handle } = setup({ env: CF });
+      const res = await handle(cfRequest(IP, "198.51.100.1"));
+      assert.equal(res.status, 200);
+      assert.equal(decodeTicket((await res.json()).ticket).payload.ipHash, ipHash(IP, SECRET));
+      // Rotating x-forwarded-for doesn't buy more tries: 2 more pass, the 4th is limited.
+      for (const xff of ["198.51.100.2", "198.51.100.3"]) assert.equal((await handle(cfRequest(IP, xff))).status, 200);
+      assert.equal((await handle(cfRequest(IP, "198.51.100.4"))).status, 429);
+    });
+
+    it("never falls back to x-forwarded-for when the configured header is missing", async () => {
+      const { handle } = setup({ env: CF });
+      const res = await handle(cfRequest(null, `${IP}, 10.0.0.1`));
+      assert.equal(res.status, 200);
+      assert.notEqual(decodeTicket((await res.json()).ticket).payload.ipHash, ipHash(IP, SECRET));
+    });
+
+    it("keeps the x-forwarded-for first hop when no header is configured (Vercel)", async () => {
+      const { handle } = setup();
+      const res = await handle(cfRequest("198.51.100.9", `${IP}, 10.0.0.1`));
+      assert.equal(decodeTicket((await res.json()).ticket).payload.ipHash, ipHash(IP, SECRET));
+    });
+  });
+
   it("rejects bad JSON and bad details with 400", async () => {
     const { handle } = setup();
     assert.equal((await handle(request("{not json"))).status, 400);
@@ -574,6 +643,28 @@ describe("sofia sign: human check (Turnstile)", () => {
 
   it("outside production, accepts Cloudflare's test-key pass (previews run on test keys)", async () => {
     const { handle } = setup({ env: { ...env, VERCEL_ENV: "preview" }, routes: { [VERIFY]: testKeyPass } });
+    assert.equal((await handle(request({ ...FORM, humanToken: "XXXX.DUMMY.TOKEN.XXXX" }))).status, 200);
+  });
+
+  it("with no environment marker (a new host), treats the site as production and refuses a test-key pass", async () => {
+    const { handle, logs } = setup({ env, routes: { [VERIFY]: testKeyPass } });
+    assert.equal((await handle(request({ ...FORM, humanToken: "XXXX.DUMMY.TOKEN.XXXX" }))).status, 403);
+    assert.ok(logs.some((l) => l.includes("test-key")));
+  });
+
+  it("accepts a test-key pass only when APP_ENV says preview or development", async () => {
+    for (const APP_ENV of ["preview", "development"]) {
+      const { handle } = setup({ env: { ...env, APP_ENV }, routes: { [VERIFY]: testKeyPass } });
+      assert.equal((await handle(request({ ...FORM, humanToken: "XXXX.DUMMY.TOKEN.XXXX" }))).status, 200, APP_ENV);
+    }
+    for (const APP_ENV of ["production", "prod", "staging"]) {
+      const { handle } = setup({ env: { ...env, APP_ENV }, routes: { [VERIFY]: testKeyPass } });
+      assert.equal((await handle(request({ ...FORM, humanToken: "XXXX.DUMMY.TOKEN.XXXX" }))).status, 403, APP_ENV);
+    }
+  });
+
+  it("in local development (NODE_ENV=development, no marker), accepts a test-key pass", async () => {
+    const { handle } = setup({ env: { ...env, NODE_ENV: "development" }, routes: { [VERIFY]: testKeyPass } });
     assert.equal((await handle(request({ ...FORM, humanToken: "XXXX.DUMMY.TOKEN.XXXX" }))).status, 200);
   });
 

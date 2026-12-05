@@ -67,3 +67,7 @@ next-env.d.ts
 /shoot.mjs
 /shoot-routes.mjs
 /render-branding.mjs
+
+# Cloudflare (OpenNext) build output
+/.open-next
+/.wrangler

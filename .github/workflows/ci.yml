@@ -73,5 +73,8 @@ jobs:
       - name: Dependency audit (high and critical)
         run: npm audit --audit-level=high --omit=dev
 
-      - name: Production build
-        run: npx next build
+      - name: Production build (Next.js, packed as the Cloudflare Worker)
+        run: npx opennextjs-cloudflare build
+
+      - name: Worker size (free plan limit)
+        run: npm run cf:size

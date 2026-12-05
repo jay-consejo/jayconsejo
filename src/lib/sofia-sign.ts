@@ -159,10 +159,31 @@ export function validateLead(data: unknown): Validated {
   return { ok: true, lead: { name: n, email: e, whatsapp: parsed.number, company, website, industry, ...lane } };
 }
 
-function getIp(req: Request): string {
+/**
+ * The caller's IP. CLIENT_IP_HEADER names the one header the host sets and the caller can't
+ * (cf-connecting-ip on Cloudflare); when it's set, nothing else is read, so a missing header
+ * gives "unknown" rather than a value the caller chose. Unset keeps the Vercel rule.
+ */
+function getIp(req: Request, env: SignDeps["env"]): string {
+  const header = env.CLIENT_IP_HEADER?.trim();
+  if (header) return req.headers.get(header)?.trim() || "unknown";
   const xff = req.headers.get("x-forwarded-for");
   if (xff) return xff.split(",")[0]?.trim() || "unknown";
   return req.headers.get("x-real-ip") ?? "unknown";
+}
+
+type AppEnv = "production" | "preview" | "development";
+
+/**
+ * Which environment this is. An explicit APP_ENV wins; then Vercel's own marker; with neither,
+ * production (local `next dev` aside). Unknown values count as production, so a host that
+ * forgets the marker gets the strict rules, never the test-key ones.
+ */
+function appEnv(env: SignDeps["env"]): AppEnv {
+  const marker = env.APP_ENV ?? env.VERCEL_ENV;
+  if (marker === "preview" || marker === "development") return marker;
+  if (marker === undefined && env.NODE_ENV === "development") return "development";
+  return "production";
 }
 
 function shortHash(value: string): string {
@@ -194,12 +215,14 @@ function isLoopback(relayUrl: string): boolean {
 }
 
 /**
- * A Vercel preview's own addresses: its deployment URL and its branch URL, exactly. Empty
- * outside a preview, so production never accepts a vercel.app origin.
+ * A preview's own addresses, exactly: the PREVIEW_ORIGINS list, plus a Vercel preview's
+ * deployment and branch URLs. Empty outside a preview, so production never accepts them.
  */
 function previewOrigins(env: SignDeps["env"]): string[] {
-  if (env.VERCEL_ENV !== "preview") return [];
-  return [env.VERCEL_URL, env.VERCEL_BRANCH_URL].filter((host): host is string => !!host).map((host) => `https://${host}`);
+  if (appEnv(env) !== "preview") return [];
+  const listed = (env.PREVIEW_ORIGINS ?? "").split(",").map((o) => o.trim()).filter((o) => o.startsWith("https://"));
+  const vercel = env.APP_ENV === undefined ? [env.VERCEL_URL, env.VERCEL_BRANCH_URL] : [];
+  return [...listed, ...vercel.filter((host): host is string => !!host).map((host) => `https://${host}`)];
 }
 
 /**
@@ -305,7 +328,7 @@ async function verifyHuman(token: unknown, ip: string, ipKey: string, deps: Sign
     deps.logError(`[sofia/sign] siteverify internal-error ip=${ipKey}`);
     return { ok: false, reason: "unreachable" };
   }
-  const production = deps.env.VERCEL_ENV === "production";
+  const production = appEnv(deps.env) === "production";
   // Cloudflare's test keys (used on previews) pass with no action and a placeholder hostname.
   // Production never accepts them: a test secret there would switch the check off.
   const testKey = result.metadata?.result_with_testing_key === true;
@@ -368,7 +391,7 @@ export function createSignHandler(deps: SignDeps): (req: Request) => Promise<Res
     }
     const { lead } = validation;
 
-    const ip = getIp(req);
+    const ip = getIp(req, deps.env);
     const ipKey = shortHash(ip);
     const rate = deps.limiter.hit(ip, deps.now());
     if (!rate.ok) {
