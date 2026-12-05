@@ -60,8 +60,8 @@ export function privacyCopy({ online }: { online: boolean }): PrivacyCopy {
           ]
         : []),
       online
-        ? "Cloudflare and Vercel see your IP address when you use the site, to deliver pages and stop bots. The call form uses the country from your IP address to preselect your phone country code. The call server never logs your IP address. It keeps only a one-way hash of it, to limit repeat calls and abuse."
-        : "Cloudflare and Vercel see your IP address when you use the site, to deliver pages and stop bots.",
+        ? "Cloudflare sees your IP address when you use the site, to deliver pages and stop bots. The call server never logs your IP address. It keeps only a one-way hash of it, to limit repeat calls and abuse."
+        : "Cloudflare sees your IP address when you use the site, to deliver pages and stop bots.",
       "We do not collect data automatically through cookies or tracking scripts, except as described under Analytics and Security below.",
     ],
     call: online
@@ -77,8 +77,7 @@ export function privacyCopy({ online }: { online: boolean }): PrivacyCopy {
       "Cloudflare also checks that visitors are not automated bots. That check sets one cookie, cf_clearance, which records that your browser passed. It is not used for analytics or advertising. Cloudflare receives your IP address for both.",
     ],
     providers: [
-      { name: "Vercel", use: "hosts this website." },
-      { name: "Cloudflare", use: "delivers the site, measures traffic and blocks bots (see Analytics and Security)." },
+      { name: "Cloudflare", use: "hosts and delivers the site, measures traffic and blocks bots (see Analytics and Security)." },
       { name: "Google (Gmail)", use: "receives your emails." },
       ...(online
         ? [
@@ -98,8 +97,8 @@ export function privacyCopy({ online }: { online: boolean }): PrivacyCopy {
     ],
     transfers: [
       online
-        ? "We are based in the Philippines, and the services we use process your data in the United States and other countries. The call server and Amazon Bedrock (Nova Sonic for the voice, Mistral Large 3 for the summary) run in the AWS us-west-2 region in Oregon, United States. Google (Gmail, Sheets, Docs, Drive, Calendar and Apps Script), Cloudflare (site delivery, bot checks and Web Analytics) and Vercel (hosting) process data in the United States and around the world."
-        : "We are based in the Philippines, and the services we use process your data in the United States and other countries. Google (Gmail), Cloudflare (site delivery, bot checks and Web Analytics) and Vercel (hosting) process data in the United States and around the world.",
+        ? "We are based in the Philippines, and the services we use process your data in the United States and other countries. The call server and Amazon Bedrock (Nova Sonic for the voice, Mistral Large 3 for the summary) run in the AWS us-west-2 region in Oregon, United States. Google (Gmail, Sheets, Docs, Drive, Calendar and Apps Script) and Cloudflare (hosting, site delivery, bot checks and Web Analytics) process data in the United States and around the world."
+        : "We are based in the Philippines, and the services we use process your data in the United States and other countries. Google (Gmail) and Cloudflare (hosting, site delivery, bot checks and Web Analytics) process data in the United States and around the world.",
       "When your data leaves your country, we rely on each provider's standard contractual terms and data processing agreements to protect it, and we stay responsible for it.",
     ],
     retention: [
