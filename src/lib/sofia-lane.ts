@@ -6,7 +6,12 @@ export function laneFrom(search: string): "websites" | undefined {
   return new URLSearchParams(search).get("lane") === "websites" ? "websites" : undefined;
 }
 
-/** Where a "Talk to Sofia" link points from a page: from /websites it carries the lane. */
+/** /samples is the websites page under its own address, so its visits can be counted apart. */
+export function isWebsitesPath(pathname: string): boolean {
+  return pathname === "/websites" || pathname === "/samples";
+}
+
+/** Where a "Talk to Sofia" link points from a page: from the websites page it carries the lane. */
 export function contactHrefFrom(pathname: string): string {
-  return pathname === "/websites" ? "/?lane=websites#contact" : "/#contact";
+  return isWebsitesPath(pathname) ? "/?lane=websites#contact" : "/#contact";
 }
