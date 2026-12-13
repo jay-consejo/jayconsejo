@@ -8,13 +8,13 @@ import { siteConfig } from "@/lib/site-config";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { websitesMailto } from "@/lib/websites";
 import { SOFIA_ONLINE } from "@/lib/sofia-switch";
-import { contactHrefFrom } from "@/lib/sofia-lane";
+import { contactHrefFrom, isWebsitesPath } from "@/lib/sofia-lane";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
-  // /websites leads with Sofia (same as its page CTA) and falls back to email while she's offline;
+  // The websites page leads with Sofia (same as its page CTA) and falls back to email while she's offline;
   // elsewhere the default CTA leads to the homepage call form.
-  const onWebsites = usePathname() === "/websites";
+  const onWebsites = isWebsitesPath(usePathname());
   const cta = !onWebsites
     ? { href: siteConfig.ctaHref, label: siteConfig.ctaLabel }
     : SOFIA_ONLINE
